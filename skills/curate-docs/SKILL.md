@@ -408,7 +408,8 @@ is mechanical (§1).
 
 The project's documentation review task is the record every pass reuses. File or
 find it with one idempotent command (same `--source` and title return the existing id
-as `action: "reused"`):
+as `action: "reused"`; a review whose title was shortened keeps "Documentation review"
+as its `long_title`, and still matches):
 
     tasks -C <checkout> add "Documentation review" --source curate-docs --tag docs \
       -p 3 --size s --complexity low --process direct \

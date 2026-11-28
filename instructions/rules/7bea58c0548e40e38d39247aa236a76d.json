@@ -21,12 +21,12 @@
         },
         "evidence_quality": [
           {
-            "source": "session-737a5757-83af-4e31-9fdd-4ce70dd9e6f1-origin.jsonl",
-            "quality": "originating-request/proposal"
+            "quality": "originating-request/proposal",
+            "source": "session-737a5757-83af-4e31-9fdd-4ce70dd9e6f1-origin.jsonl"
           },
           {
-            "source": "session-01a158ff-0fbd-7203-aca5-281026150307.jsonl",
-            "quality": "later-restatement"
+            "quality": "later-restatement",
+            "source": "session-01a158ff-0fbd-7203-aca5-281026150307.jsonl"
           }
         ]
       },
@@ -216,6 +216,21 @@
       "locator": null,
       "sha256": "7a5b7de86855b1fbb40a540d1d82b0acbcfd61c1523d23a8434244c9d0b3924a",
       "text": "- A report that relays the user's request, or carries more than one ask about one\n  issue, is still one command (distinct issues still get one report each), with a body\n  (`-b`, one line on a recurrence) of a few concrete sentences covering what applies:\n  each distinct outcome asked for, in tool terms; the action that hit the friction; what\n  happened against what was expected; and any constraint that matters. Mark what the\n  user asked apart from your reading of it, and write the body to stand without the\n  transcript. Like the title, it describes the tool, never the project, even when it\n  relays the user's words (the rule below).\n"
+    },
+    {
+      "clauses": [
+        {
+          "id": "clause:6b4b8fc1589d479bb71fa26829e0a09d",
+          "offset": 581,
+          "overlaps": [],
+          "parent_sha256": "40f8a11ed9e937274c5e71b6e78c0d61586d823c5e29451eff7a2a4789127879",
+          "sha256": "2810faa8e7ee4909c0a0949f6b786873a8c9afc86d4964178d7c7b3d1c57a28d",
+          "text": "write the body to stand without the\n  transcript. "
+        }
+      ],
+      "locator": null,
+      "sha256": "40f8a11ed9e937274c5e71b6e78c0d61586d823c5e29451eff7a2a4789127879",
+      "text": "- A report that relays the user's request, or carries more than one ask about one\n  issue, is still one command (distinct issues still get one report each), with a body\n  (`-b`, one line on a recurrence) of a few concrete sentences covering what applies:\n  each distinct outcome asked for, in tool terms; the action that hit the friction,\n  quoting the tool's message and the refused command form verbatim (project names and\n  paths removed); what happened against\n  what was expected; and any constraint that matters. Mark what the\n  user asked apart from your reading of it, and write the body to stand without the\n  transcript. Like the title, it describes the tool, never the project, even when it\n  relays the user's words (the rule below).\n"
     }
   ],
   "schema": 1,
@@ -235,15 +250,15 @@
       ]
     },
     {
-      "id": "final-review-origin-correction",
       "cutoff": "2026-10-29T19:10:41.953458+00:00",
-      "recorder": "codex",
-      "scope": "Third named transcript candidate for this contribution: followed the737a5757 session explicitly named by the01a158 relay; read native original request200 and preserved contiguous response/filing context through313. Corrects the original-source classification and event time from frozen7640707 while retaining that revision and the later relay.",
       "exclusions": [
         "No archive-wide or other-host scan.",
         "API request blob198 is an unstamped duplicate, not the originating-event locator.",
         "No new adoption, rule wording, applicability or effectiveness claim."
       ],
+      "id": "final-review-origin-correction",
+      "recorder": "codex",
+      "scope": "Third named transcript candidate for this contribution: followed the737a5757 session explicitly named by the01a158 relay; read native original request200 and preserved contiguous response/filing context through313. Corrects the original-source classification and event time from frozen7640707 while retaining that revision and the later relay.",
       "unresolved": [
         "The exact tool-only body mechanism remains the agent contribution; the human goal is scoped to the existing durability clause."
       ]

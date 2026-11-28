@@ -138,6 +138,21 @@
       "locator": null,
       "sha256": "1ce3670322c87c3079d5cdcb9df7b6bf8f27bc28219384ec1152d1d0312d12e9",
       "text": "- Friction, a gap, or a notable success in the shared tooling goes to the project that\n  owns it, at the moment, in one command; then carry on:\n  `tasks feedback --project <owner> \"<one line about the tool>\" --category <friction|gap|idea|positive>`.\n  \"Feedback owners\" under Projects below lists who owns what; the tasks skill has the\n  mechanics (`-b`, `--recur`, `--new`, following up).\n"
+    },
+    {
+      "clauses": [
+        {
+          "id": "clause:ffb53fd6e0914415af30b11d1dcf18c3",
+          "offset": 0,
+          "overlaps": [],
+          "parent_sha256": "afbd84087b0e273dd1391e123bb34cd28c637187b1645deb99400ebc576bed66",
+          "sha256": "904e4bd50edf26e63121700fe84c48318581056ef18265e44029a598846b8045",
+          "text": "- Friction, a gap, or a notable success in the shared tooling goes to the project that\n  owns it, "
+        }
+      ],
+      "locator": null,
+      "sha256": "afbd84087b0e273dd1391e123bb34cd28c637187b1645deb99400ebc576bed66",
+      "text": "- Friction, a gap, or a notable success in the shared tooling goes to the project that\n  owns it, at the moment; then carry on. First search open work in every project for\n  the command, hook name or message the tool printed, verbatim\n  (`tasks search \"<text>\" --all-projects`), since the filing check matches only\n  near-identical titles in one project and earlier reports of the same issue are often\n  paraphrased or filed under another owner. When one covers it, join it: an open\n  feedback task with `tasks feedback --project <its prefix> --recur <id> \u2026`, an\n  ordinary task with a `tasks note`. Otherwise file one command:\n  `tasks feedback --project <owner> \"<one line about the tool>\" --category <friction|gap|idea|positive>`.\n  \"Feedback owners\" under Projects below lists who owns what; the tasks skill has the\n  mechanics (`-b`, `--recur`, `--new`, following up).\n"
     }
   ],
   "schema": 1,

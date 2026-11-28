@@ -1,7 +1,7 @@
 {
   "artifact": {
     "path": "instructions/AGENTS.md",
-    "sha256": "d06f1c4c2e13e6165099f22fd3eb7f23b93397165e3a9fdeef963ba771644167"
+    "sha256": "1ddc41aec0d948b1b26bb49658b8b1546d8a3942c93327688ef8868e2dc222f1"
   },
   "assembler": {
     "path": "bin/assemble-instructions",
@@ -1756,13 +1756,13 @@
         }
       ],
       "id": "feedback",
-      "length": 3771,
+      "length": 4361,
       "offset": 83825,
       "owner": "lore",
       "provenance_date": "2026-10-05",
       "rationale": "Preserve immediate redacted feedback routing.",
-      "rendered_sha256": "0666b354346e74574884d54bc5c9c3d58d5fc2ed8d80958ab545d1fe15be2cc5",
-      "revision": "596131cbb50b7f49e704d77d4a0fe9aa23779fea",
+      "rendered_sha256": "f96fda17fd36ef424bda995e5cc190567c923023516b1eae5effc9e619ae4091",
+      "revision": "65e482becc354074a29f017aadc51285c29f02e5",
       "rules": [
         {
           "clauses": [
@@ -1774,31 +1774,31 @@
             }
           ],
           "id": "rule:09d96981ac844d2fbfcb375c3bd77994",
-          "length": 390,
+          "length": 876,
           "offset": 83838,
           "record": "instructions/rules/09d96981ac844d2fbfcb375c3bd77994.json",
-          "sha256": "1ce3670322c87c3079d5cdcb9df7b6bf8f27bc28219384ec1152d1d0312d12e9"
+          "sha256": "afbd84087b0e273dd1391e123bb34cd28c637187b1645deb99400ebc576bed66"
         },
         {
           "clauses": [
             {
               "id": "clause:6b4b8fc1589d479bb71fa26829e0a09d",
               "length": 50,
-              "offset": 84705,
+              "offset": 85295,
               "sha256": "2810faa8e7ee4909c0a0949f6b786873a8c9afc86d4964178d7c7b3d1c57a28d"
             }
           ],
           "id": "rule:7bea58c0548e40e38d39247aa236a76d",
-          "length": 642,
-          "offset": 84228,
+          "length": 746,
+          "offset": 84714,
           "record": "instructions/rules/7bea58c0548e40e38d39247aa236a76d.json",
-          "sha256": "7a5b7de86855b1fbb40a540d1d82b0acbcfd61c1523d23a8434244c9d0b3924a"
+          "sha256": "40f8a11ed9e937274c5e71b6e78c0d61586d823c5e29451eff7a2a4789127879"
         },
         {
           "clauses": [],
           "id": "rule:3626fd73a87c4d438ac6a0b6c3ffbf27",
           "length": 548,
-          "offset": 84870,
+          "offset": 85460,
           "record": "instructions/rules/3626fd73a87c4d438ac6a0b6c3ffbf27.json",
           "sha256": "205c2488d87522c9438bc3f39a4237d49e6da542ab2973afe763339da05fbd0a"
         },
@@ -1806,7 +1806,7 @@
           "clauses": [],
           "id": "rule:406df98201e14fe9b3a736887d7010b2",
           "length": 422,
-          "offset": 85418,
+          "offset": 86008,
           "record": "instructions/rules/406df98201e14fe9b3a736887d7010b2.json",
           "sha256": "fc86ef066af165d26278556711e2a8bb5e4d3d476dc16c76662993920e7e79ee"
         },
@@ -1814,7 +1814,7 @@
           "clauses": [],
           "id": "rule:a5554bc873f348648268c912ee06b92a",
           "length": 187,
-          "offset": 85840,
+          "offset": 86430,
           "record": "instructions/rules/a5554bc873f348648268c912ee06b92a.json",
           "sha256": "632fc9610a54d1733619928268e9f91970581eb8e5723a1cc7d127697278eddd"
         },
@@ -1823,31 +1823,31 @@
             {
               "id": "clause:54fba52a1dea4929be2ac3f6ca6d5593",
               "length": 29,
-              "offset": 86027,
+              "offset": 86617,
               "sha256": "a3b3174eedeb538371ea7fb1e99b9043f07ef980687067db9828d13ca48e1976"
             },
             {
               "id": "clause:4c12bb3fedd34f6c9ed29bc3259fe322",
               "length": 140,
-              "offset": 86056,
+              "offset": 86646,
               "sha256": "d8628dfe27c4aa81f8d3931d08447462860f240cd539cb5f0717fa571f84b1f2"
             },
             {
               "id": "clause:802676e4beba4c1199ddb706b914f1f0",
               "length": 178,
-              "offset": 86196,
+              "offset": 86786,
               "sha256": "6ad5d6b927c4ffd636a24ef8de2371fbc52526fdded1542a09e353032d3ec179"
             },
             {
               "id": "clause:725271de6beb455ba2e1666cf879e304",
               "length": 157,
-              "offset": 86374,
+              "offset": 86964,
               "sha256": "f2148327007251895eaf31bea7442ee4cf837019e3af6f71afd07fadf610e2a4"
             }
           ],
           "id": "rule:92d0731cd46d4f88913d0e99ac92ec52",
           "length": 504,
-          "offset": 86027,
+          "offset": 86617,
           "record": "instructions/rules/92d0731cd46d4f88913d0e99ac92ec52.json",
           "sha256": "249e30507c2d8a066841447c34c4f9d650cef3aba77ef5b470f8cc1588ceb399"
         },
@@ -1856,13 +1856,13 @@
             {
               "id": "clause:66d48b23511f4e5383f003b2969ef3ab",
               "length": 14,
-              "offset": 86731,
+              "offset": 87321,
               "sha256": "d27f2cf8b1a0045036f9d3c3a8cf4208d3a82c204ef99984764c9a2c930dfcde"
             }
           ],
           "id": "rule:bd35453d8e704d1c8905187a28adc47f",
           "length": 390,
-          "offset": 86531,
+          "offset": 87121,
           "record": "instructions/rules/bd35453d8e704d1c8905187a28adc47f.json",
           "sha256": "7f2b2b1a0ad70dd0d474dacb61aef8240aea3e2a8486735fb20a4aeb45fd8e9c"
         },
@@ -1871,13 +1871,13 @@
             {
               "id": "clause:c62c65f5359c4a5a9d5ee035d02428cb",
               "length": 26,
-              "offset": 87139,
+              "offset": 87729,
               "sha256": "dfede53a514c268465ca70bae8ffc33100fe66227c164d6520364cfc622ade25"
             }
           ],
           "id": "rule:10ed8d349aee4d89b942d408f1e43176",
           "length": 336,
-          "offset": 86921,
+          "offset": 87511,
           "record": "instructions/rules/10ed8d349aee4d89b942d408f1e43176.json",
           "sha256": "d4520122fc9a0296dd18f6a9eda5eafe71a96ba318dd9f72e64d84b946b1eccb"
         },
@@ -1886,18 +1886,18 @@
             {
               "id": "clause:70653632e57b429680dd121d82cceefd",
               "length": 23,
-              "offset": 87277,
+              "offset": 87867,
               "sha256": "25b2e13217bda21628bd33502ea4e76d3c4a2d786a138606e377baf8133acf9c"
             }
           ],
           "id": "rule:5478cf24c27543bfb7d7f9186b9e6199",
           "length": 339,
-          "offset": 87257,
+          "offset": 87847,
           "record": "instructions/rules/5478cf24c27543bfb7d7f9186b9e6199.json",
           "sha256": "c917a530d6ff62973996ac1246a7b1eb1d310b22c33f36bdcb793984a1fef41e"
         }
       ],
-      "sha256": "d7ce515d767343be159876e2237eaeb5101067e17ac54986440b9dde8ed95020",
+      "sha256": "a3f36488b9d5c0d7d185f63ee54c61717097654004ee5708ae493214ffe29321",
       "source": "instructions/fragments/feedback.md"
     },
     {
@@ -1921,7 +1921,7 @@
       "generated": "tasks-resolve",
       "id": "projects",
       "length": 5383,
-      "offset": 87597,
+      "offset": 88187,
       "owner": "lore",
       "provenance_date": "2026-10-05",
       "rationale": "Name every project and feedback owner from its records entry, through the tasks resolver.",

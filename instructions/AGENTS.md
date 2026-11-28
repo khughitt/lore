@@ -1034,15 +1034,23 @@ for outcome measures. Preserve original eligibility, assignments and review coun
 ## Feedback
 
 - Friction, a gap, or a notable success in the shared tooling goes to the project that
-  owns it, at the moment, in one command; then carry on:
+  owns it, at the moment; then carry on. First search open work in every project for
+  the command, hook name or message the tool printed, verbatim
+  (`tasks search "<text>" --all-projects`), since the filing check matches only
+  near-identical titles in one project and earlier reports of the same issue are often
+  paraphrased or filed under another owner. When one covers it, join it: an open
+  feedback task with `tasks feedback --project <its prefix> --recur <id> …`, an
+  ordinary task with a `tasks note`. Otherwise file one command:
   `tasks feedback --project <owner> "<one line about the tool>" --category <friction|gap|idea|positive>`.
   "Feedback owners" under Projects below lists who owns what; the tasks skill has the
   mechanics (`-b`, `--recur`, `--new`, following up).
 - A report that relays the user's request, or carries more than one ask about one
   issue, is still one command (distinct issues still get one report each), with a body
   (`-b`, one line on a recurrence) of a few concrete sentences covering what applies:
-  each distinct outcome asked for, in tool terms; the action that hit the friction; what
-  happened against what was expected; and any constraint that matters. Mark what the
+  each distinct outcome asked for, in tool terms; the action that hit the friction,
+  quoting the tool's message and the refused command form verbatim (project names and
+  paths removed); what happened against
+  what was expected; and any constraint that matters. Mark what the
   user asked apart from your reading of it, and write the body to stand without the
   transcript. Like the title, it describes the tool, never the project, even when it
   relays the user's words (the rule below).

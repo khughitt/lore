@@ -38,7 +38,7 @@ files and read on their own. Each operation needs only what it reads:
 
 | Operation | Needs |
 | --- | --- |
-| `python3 bin/lore context check`: the shipped corpus against its selection rules | Python only: no tracker, registry or records |
+| `python3 bin/lore context check`: the shipped corpus against its selection rules | Python and Git: no tracker, registry or records |
 | `just test-full`: the self-contained suite | `just setup`; live-tracker cases need tasks unless `LORE_TEST_LIVE_TASKS=unavailable` skips them |
 | `./bin/lore profile …` and the `SessionStart` hook (`hooks/claude-profile`) | [tasks](https://github.com/khughitt/tasks) with `lore` registered in the host registry, and private profile values in lore's records directory |
 | `just assemble`, `bin/assemble-instructions check` and `just check` | tasks with `lore` and `ops` registered (its resolver supplies the generated Projects fragment), plus the evidence catalog's owners and records at their pinned commits |

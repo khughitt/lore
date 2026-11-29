@@ -192,3 +192,11 @@ def test_check_reports_an_unreadable_fragment(delivery):
     r=cli(w,'check')
     assert r.returncode!=0 and 'Traceback' not in r.stderr
     assert 'profile work: fragment unreadable' in r.stdout+r.stderr
+
+
+def test_check_scans_the_records_store_fragment(delivery):
+    w=delivery
+    (w.corpus/'profiles/records-store.md').write_text('# Records store\n{{store}}\n')
+    r=cli(w,'check')
+    assert r.returncode!=0
+    assert 'records store: fragment placeholder {{store}}' in r.stdout+r.stderr

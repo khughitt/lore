@@ -99,10 +99,11 @@ missing fragment remains a visible warning; an unreadable selected fragment fail
 rendering without a successful export.
 
 A fragment names a typed key's resolved value as `{{design_docs}}`, `{{gh_account}}`,
-`{{pr_draft}}` or `{{git_identity}}`; rendering replaces each with the value the
-`profile:` line reports, so shipped prose carries the reader's own account rather
-than a fixed one. Any other `{{…}}` fails rendering without a successful export, and
-`profile check` reports it. Linked notes and listings are delivered as written.
+`{{pr_draft}}` or `{{git_identity}}`; rendering replaces each with the resolved value
+`profile explain` shows (`design_docs` as its raw value, such as `records`), so
+shipped prose carries the reader's own account rather than a fixed one. Any other
+`{{…}}` fails rendering without a successful export, and `profile check` reports it
+in every profile's fragment and in `profiles/records-store.md`. Linked notes and listings are delivered as written.
 
 ## Records store
 

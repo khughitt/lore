@@ -169,6 +169,21 @@
       "locator": null,
       "sha256": "305a22e2d0136ee9e6edc2dde31eee5eeba8a75397df50cebc0585c76f6a59d5",
       "text": "- Before committing to an extended run (a benchmark, capture, experiment, or sweep that\n  takes more than a few minutes, and above all one that needs the user off the machine),\n  first run the smallest version that exercises every gate end to end through its\n  verdict, one case per check, plus one stop and resume (or recovery), and read the\n  result; before admitting the full run, record what its dominant phase cost, finishing\n  and cleanup included. Build the full run from resumable or incremental stages, parallel\n  where they fit, whose completed output survives a stop; a monolithic run or a rebuild\n  from scratch states why. Give each phase its own limit, sized from the pilot and\n  covering its finishing and cleanup, and set any outer limit (a controller's wait, a\n  quiet-window budget) to cover them: an outer limit never stops a healthy phase that is\n  still within its own. When a long run is refused or\n  aborted partway, analyze the parts it completed before changing the environment and\n  retrying; a second failure with no established cause goes to the user (Decisions).\n  When asking for the machine, name the pilot and what it showed.\n"
+    },
+    {
+      "clauses": [
+        {
+          "id": "clause:42955d8f19624c6fb3e3899c83c70bfb",
+          "offset": 0,
+          "overlaps": [],
+          "parent_sha256": "51e9af649211b7ead6d864bde6ae0b216e00a4ca3e1c47e6ab12051337279162",
+          "sha256": "690caf278319e399488dd295fde73238afaaca0d748e4aa71c23af236f40f918",
+          "text": "- Before committing to an extended run (a benchmark, capture, experiment, or sweep that\n  takes more than a few minutes, and above all one that needs the user off the machine),\n  first run the smallest version that exercises every gate end to end through its\n  verdict, one case per check,"
+        }
+      ],
+      "locator": null,
+      "sha256": "51e9af649211b7ead6d864bde6ae0b216e00a4ca3e1c47e6ab12051337279162",
+      "text": "- Before committing to an extended run (a benchmark, capture, experiment, or sweep that\n  takes more than a few minutes, and above all one that needs the user off the machine),\n  first run the smallest version that exercises every gate end to end through its\n  verdict, one case per check, plus one stop and resume (or recovery), and read the\n  result; before admitting the full run, record what the pilot's dominant phase cost,\n  finishing and cleanup included. Build the full run from resumable or incremental\n  stages, parallel where they fit, whose completed output survives a stop; a monolithic\n  run or a rebuild from scratch states why. Give each phase its own limit, sized from the\n  pilot and covering its finishing and cleanup, and set any outer limit (a controller's\n  wait, the idle-host window the user granted) to cover them, splitting or handing off a\n  phase no harness limit can cover as the rule above says: an outer limit never stops a\n  healthy phase that is still within its own. When a long run is refused or\n  aborted partway, analyze the parts it completed before changing the environment and\n  retrying; a second failure with no established cause goes to the user (Decisions).\n  When asking for the machine, name the pilot and what it showed.\n"
     }
   ],
   "schema": 1,

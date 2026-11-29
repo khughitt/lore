@@ -34,14 +34,22 @@ just setup
 existing link there, so run it only when you mean to point the host's hook at this checkout.
 
 Checks use Python 3.11+, uv, Git and just. The corpus, profiles and skills are plain
-files and read on their own. Live delivery, the `SessionStart` hook (`hooks/claude-profile`),
-and the repository gates (`just check` and `bin/assemble-instructions check`) require
-[tasks](https://github.com/khughitt/tasks) (with `lore` and `ops` registered in the
-host registry; its resolver supplies the generated Projects fragment), lore's private
-profile values in its records directory, and [harness-quarters](https://github.com/khughitt/harness-quarters)
-(which links lore's outputs and hook into each harness home). Run `just check` and
-`just test-full` to verify the corpus and its assembly outputs; routine `just test`
-runs on GitHub Actions at push (see [AGENTS.md](AGENTS.md), Gates).
+files and read on their own. Each operation needs only what it reads:
+
+| Operation | Needs |
+| --- | --- |
+| `python3 bin/lore context check`: the shipped corpus against its selection rules | Python and Git: no tracker, registry or records |
+| `just test-full`: the self-contained suite | `just setup`; live-tracker cases need tasks unless `LORE_TEST_LIVE_TASKS=unavailable` skips them |
+| `./bin/lore profile …` and the `SessionStart` hook (`hooks/claude-profile`) | [tasks](https://github.com/khughitt/tasks) with `lore` registered in the host registry, and private profile values in lore's records directory |
+| `just assemble`, `bin/assemble-instructions check` and `just check` | tasks with `lore` and `ops` registered (its resolver supplies the generated Projects fragment), plus the evidence catalog's owners and records at their pinned commits |
+| Serving outputs into harness homes | [harness-quarters](https://github.com/khughitt/harness-quarters), which links lore's outputs and hook into each harness home |
+
+The private values are accounts and commit identities. `profiles/private.example.toml`
+is a fictitious example for the shipped profiles: copy it to `profiles.toml` in the
+directory `tasks resolve lore --json` reports as `entry.records`, replace its values,
+and `./bin/lore profile session` then renders your account in the `profile:` line and
+in the GitHub commands the profile prose gives. Routine `just test` runs on GitHub
+Actions at push (see [AGENTS.md](AGENTS.md), Gates).
 
 ## Usage
 
@@ -55,7 +63,7 @@ stays out of the delivered text.
 just assemble                                   # writes instructions/AGENTS.md and instructions/AGENTS.manifest.json
 python3 bin/assemble-instructions check --working-tree  # verifies the assembly on disk and the live Projects render
 python3 bin/assemble-instructions provenance    # reports all rule claims and coverage warnings
-python3 bin/skill-sizes.py                      # prints the skill token/byte inventory
+bin/skill-sizes.py                              # via uv, which supplies its script dependencies: description length, in characters and words, of each installed skill; --dir adds a skills root
 ```
 
 To preview an activation without writing the delivered pair, run

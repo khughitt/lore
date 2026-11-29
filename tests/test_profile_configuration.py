@@ -83,3 +83,14 @@ def test_list_exits_2_on_a_configuration_it_cannot_load(profile_world, capsys, d
     code, out, err = _list(w, capsys)
     assert (code, out) == (2, '')
     assert err.startswith('lore profile: ')
+
+
+def test_shipped_example_private_values_compose_with_public_definitions(tmp_path):
+    """profiles/private.example.toml stays a valid, fictitious private file."""
+    from conftest import ROOT
+    example=ROOT/'profiles/private.example.toml'
+    config=load(ROOT/'profiles/profiles.toml',example,{'HOME':str(tmp_path)})
+    for name in config['profile']:
+        keys=compose([name],config)
+        assert keys['gh_account']['value'] and keys['gh_account']['source'].startswith(str(example))
+        assert keys['git_identity']['value'].endswith('.invalid>')

@@ -141,3 +141,62 @@ def test_action_safeguards_and_reviewer_rubric_are_delivered(delivery):
         assert term in core
     assert "Across the life of any numbered plan" not in core
     assert "Across the life of any numbered plan" in reference
+
+
+def test_fragment_placeholders_render_the_resolved_values(delivery):
+    w=delivery
+    (w.corpus/'profiles/personal.md').write_text(
+        '# Profile: personal\nRun `gh auth token --user {{gh_account}}` ({{pr_draft}}).\n')
+    text=hook(w).stdout
+    assert 'gh: personal-test;' in text.splitlines()[0]
+    assert 'Run `gh auth token --user personal-test` (by-permission).' in text
+    assert '{{' not in text
+
+
+def test_unknown_fragment_placeholder_fails_without_export(delivery):
+    w=delivery
+    (w.corpus/'profiles/personal.md').write_text('# Profile: personal\n{{gh_acount}}\n')
+    r=hook(w)
+    assert r.stdout.startswith('profile: unresolved') and len(r.stdout.splitlines())==1
+    assert 'gh_acount' in r.stdout
+    assert not (w.records.parent/'export.sh').exists()
+
+
+@pytest.mark.parametrize('profile',['personal','external','work'])
+def test_shipped_fragments_direct_github_writes_to_the_configured_account(delivery,profile):
+    """The shipped prose names no fixed account: its gh commands use the reader's own."""
+    w=delivery
+    root=Path(__file__).resolve().parents[1]
+    shutil.copy2(root/f'profiles/{profile}.md',w.corpus/f'profiles/{profile}.md')
+    w.row['entry']['profile']=profile;w.save()
+    text=hook(w).stdout
+    account={'work':'work-test'}.get(profile,'personal-test')
+    assert f'gh: {account};' in text.splitlines()[0]
+    assert f'GH_TOKEN=$(gh auth token --user {account}) gh' in text
+    assert f'gh auth switch --user {account}' in text
+    assert 'khughitt' not in text and '{{' not in text
+
+
+def test_check_reports_an_unknown_fragment_placeholder(delivery):
+    w=delivery
+    (w.corpus/'profiles/work.md').write_text('# Profile: work\n{{gh_account}} {{account}}\n')
+    r=cli(w,'check')
+    assert r.returncode!=0
+    assert 'profile work: fragment placeholder {{account}}' in r.stdout+r.stderr
+    assert 'placeholder {{gh_account}}' not in r.stdout+r.stderr
+
+
+def test_check_reports_an_unreadable_fragment(delivery):
+    w=delivery
+    (w.corpus/'profiles/work.md').write_bytes(b'\xff')
+    r=cli(w,'check')
+    assert r.returncode!=0 and 'Traceback' not in r.stderr
+    assert 'profile work: fragment unreadable' in r.stdout+r.stderr
+
+
+def test_check_scans_the_records_store_fragment(delivery):
+    w=delivery
+    (w.corpus/'profiles/records-store.md').write_text('# Records store\n{{store}}\n')
+    r=cli(w,'check')
+    assert r.returncode!=0
+    assert 'records store: fragment placeholder {{store}}' in r.stdout+r.stderr

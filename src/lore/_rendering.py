@@ -1,7 +1,7 @@
 """Render the profile protocol from its resolved data and corpus prose."""
 import pathlib
 import shlex
-from ._configuration import KEYS
+from ._configuration import KEYS, PLACEHOLDER, ProfileError
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
@@ -23,6 +23,16 @@ def _design_docs(res):
         return "in the tree until this project's records move to the records root"
     return f"under the records root ({res['layout']['records']}/docs)"
 
+def _fill(path, keys):
+    """A fragment's prose with each `{{key}}` replaced by the resolved value of that typed
+    key, so shipped prose names the reader's own account rather than a fixed one."""
+    def value(match):
+        if match.group(1) not in KEYS:
+            raise ProfileError(f"{path}: unknown placeholder {match.group(0)}; "
+                               f"fragments may name {', '.join('{{%s}}' % k for k in KEYS)}")
+        return keys[match.group(1)]["value"]
+    return PLACEHOLDER.sub(value, pathlib.Path(path).read_text().rstrip("\n"))
+
 def session_text(res):
     """The complete profile layer: the line, any warnings, then every fragment in order,
     then private linked notes and the projects a private profile lists."""
@@ -33,7 +43,7 @@ def session_text(res):
         parts.append(f"records: {res['records']['prefix']} at {res['records']['root']} (linked; this checkout is shared)")
     parts += [f"warning: {w.replace('run profile audit', 'run ' + command('audit'))}" for w in res["warnings"]]
     for fragment in res["fragments"]:
-        parts += ["", pathlib.Path(fragment).read_text().rstrip("\n")]
+        parts += ["", _fill(fragment, res["keys"])]
     if res.get("notes"):
         parts += ["", pathlib.Path(res["notes"]).read_text().rstrip("\n")]
     if res["private_projects"]:

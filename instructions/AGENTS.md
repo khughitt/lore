@@ -765,8 +765,8 @@ it this way:
   checkouts never supply it. One Git root means one shared policy. A valid
   explicit file wins. Without it, experimental and pre-release skip
   automatic local `test` and `test-fast`, and supported retains the suite
-  requirements below; `check-code` (lint, format and type checks) runs at every
-  stage unless the file lists it. A registered active project needs a valid
+  requirements below. `check-code` (lint, format and type checks) runs at every
+  stage unless a valid `.tt.toml` lists it in `broad_targets`. A registered active project needs a valid
   stage for that automatic decision. Invalid or unreadable policy is an error,
   never an exemption. Do not infer policy-off from absent timing samples or
   a generic CI environment variable.

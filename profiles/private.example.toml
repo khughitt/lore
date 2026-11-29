@@ -1,0 +1,21 @@
+# Example private profile values: copy to `profiles.toml` in lore's records directory
+# (the `entry.records` that `tasks resolve lore --json` reports) and replace every value.
+# These are fictitious. The public profiles/profiles.toml owns everything else; a key
+# set in both files is an error. docs/profile-delivery.md lists every field.
+
+[profile.personal]
+gh_account = "example-reader"
+git_identity = "Example Reader <reader@example.invalid>"
+
+[profile.external]
+gh_account = "example-reader"
+git_identity = "Example Reader <reader@example.invalid>"
+
+[profile.work]
+gh_account = "example-reader-work"
+git_identity = "Example Reader <reader@work.example.invalid>"
+
+# Optional: send every checkout under a directory to a profile (longest prefix wins).
+# [[family]]
+# path = "~/work"
+# profiles = ["work"]

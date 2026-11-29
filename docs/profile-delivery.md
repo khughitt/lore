@@ -50,7 +50,9 @@ The production resolver never reads ops's profile config or identity mirror.
 | `[default]` | Nonempty `profiles` list, declared by exactly one file |
 
 Private values include accounts, commit identities, overlays and employer-specific
-path rules. Public and private files may extend profiles/homes with disjoint keys;
+path rules. `profiles/private.example.toml` is a fictitious private file for the
+shipped profiles: copy it to the records directory's `profiles.toml` and replace
+its values. Public and private files may extend profiles/homes with disjoint keys;
 a duplicate scalar is an error. Path arrays concatenate but duplicate real prefixes
 are errors. Unknown fields/names, invalid types, missing files and ambiguous
 ownership fail explicitly. Names use lowercase letters, digits, underscores and
@@ -95,6 +97,13 @@ design-document destination, account and PR policy. Warnings, selected corpus
 fragments, linked notes and private project listings follow as applicable. A
 missing fragment remains a visible warning; an unreadable selected fragment fails
 rendering without a successful export.
+
+A fragment names a typed key's resolved value as `{{design_docs}}`, `{{gh_account}}`,
+`{{pr_draft}}` or `{{git_identity}}`; rendering replaces each with the resolved value
+`profile explain` shows (`design_docs` as its raw value, such as `records`), so
+shipped prose carries the reader's own account rather than a fixed one. Any other
+`{{…}}` fails rendering without a successful export, and `profile check` reports it
+in every profile's fragment and in `profiles/records-store.md`. Linked notes and listings are delivered as written.
 
 ## Records store
 

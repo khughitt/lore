@@ -4,6 +4,7 @@ import re
 import tomllib
 
 KEYS = ("design_docs", "gh_account", "pr_draft", "git_identity")
+PLACEHOLDER = re.compile(r"\{\{([^{}]*)\}\}")  # `{{key}}` in fragment prose names a KEYS value
 VALUES = {"design_docs": ("commit", "exclude", "records"), "pr_draft": ("required", "by-permission")}
 PROFILE_FIELDS = KEYS + ("fragment", "home", "private", "overlay")
 RESERVED = ("core", "repository", "session")

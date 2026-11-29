@@ -19,11 +19,11 @@ revised in place until the project rewrites it as a reference document. The
 `docs/superpowers/` default of the brainstorming and writing-plans skills is never
 the right directory here. A reference document in the code repository's `docs/` is
 updated by the change that alters the behaviour it describes. Pull requests, where
-the repository uses them, need no draft. GitHub writes use the `khughitt` account,
-named per command: `GH_TOKEN=$(gh auth token --user khughitt) gh …` touches no
-global state. The fallback is `gh auth switch --user khughitt` when `gh auth status`
-shows another account, but the active account is global state, often the other
-one, and a concurrent session can switch it back before the write.
+the repository uses them, need no draft. GitHub writes use the `{{gh_account}}`
+account, named per command: `GH_TOKEN=$(gh auth token --user {{gh_account}}) gh …`
+touches no global state. The fallback is `gh auth switch --user {{gh_account}}` when
+`gh auth status` shows another account, but the active account is global state, often
+the other one, and a concurrent session can switch it back before the write.
 
 The top-level `archive/` in a personal checkout holds private reference material.
 Respect its ignore rule: never commit or force-add it, move its private contents

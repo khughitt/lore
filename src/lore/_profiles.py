@@ -4,7 +4,7 @@ import pathlib
 import re
 import shlex
 import subprocess
-from ._configuration import ProfileError, load, compose, expand, HARNESS, KEYS
+from ._configuration import ProfileError, load, compose, expand, HARNESS, KEYS, PLACEHOLDER
 from ._tasks import query
 from ._projects import private_listing
 
@@ -304,8 +304,15 @@ def check(env):
             try: compose(_known([name],config),config)
             except ProfileError as error: problems.append(f"{row.get('prefix')}: {error}")
     for name, table in config['profile'].items():
-        if table.get('fragment') and not (CORPUS/'profiles'/f"{table['fragment']}.md").is_file():
+        fragment = CORPUS/'profiles'/f"{table['fragment']}.md" if table.get('fragment') else None
+        if fragment and not fragment.is_file():
             problems.append(f"profile {name}: fragment missing")
+        elif fragment:
+            try: prose = fragment.read_text()
+            except (OSError, UnicodeDecodeError) as error:
+                problems.append(f"profile {name}: fragment unreadable: {error}"); prose = ""
+            problems += [f"profile {name}: fragment placeholder {{{{{key}}}}} is not one of {', '.join(KEYS)}"
+                         for key in PLACEHOLDER.findall(prose) if key not in KEYS]
         if table.get('overlay') and not expand(table['overlay'],env).is_dir():
             problems.append(f"profile {name}: overlay missing")
     return problems

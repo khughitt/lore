@@ -712,7 +712,14 @@ it this way:
 - Before committing to an extended run (a benchmark, capture, experiment, or sweep that
   takes more than a few minutes, and above all one that needs the user off the machine),
   first run the smallest version that exercises every gate end to end through its
-  verdict, one case per check, and read the result. When a long run is refused or
+  verdict, one case per check, plus one stop and resume (or recovery), and read the
+  result; before admitting the full run, record what its dominant phase cost, finishing
+  and cleanup included. Build the full run from resumable or incremental stages, parallel
+  where they fit, whose completed output survives a stop; a monolithic run or a rebuild
+  from scratch states why. Give each phase its own limit, sized from the pilot and
+  covering its finishing and cleanup, and set any outer limit (a controller's wait, a
+  quiet-window budget) to cover them: an outer limit never stops a healthy phase that is
+  still within its own. When a long run is refused or
   aborted partway, analyze the parts it completed before changing the environment and
   retrying; a second failure with no established cause goes to the user (Decisions).
   When asking for the machine, name the pilot and what it showed.

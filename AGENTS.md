@@ -77,7 +77,7 @@ is a warning, while broken bindings or uncovered obligations are fatal.
   rewritten commit, records-archive commit, or both), then that map. `tasks show <task>`
   prints each attachment's path.
 - `src/lore/context/`, `instructions/applicability.toml` (proposed entries) and
-  `instructions/selection-context.json` (context schema): shadow-only context selection.
+  `instructions/selection-context.json` (context schema): context selection for Band change workers and shadow analysis.
 - `hooks/claude-profile`: the SessionStart hook every Claude Code and Codex session runs,
   wired from hq's hook files; it loads lore's package and reads assignments through tasks.
 - `bin/git-identity-check`: the commit identity guard the global git config's hook runs

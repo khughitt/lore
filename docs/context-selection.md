@@ -3,8 +3,9 @@
 Type: data model, guide; document types 1. Covers the selection context (schema 1,
 `instructions/selection-context.json`), the applicability file
 (`instructions/applicability.toml`), the selection record (schema 1) and the `lore context`
-commands. Selection runs in shadow only: no session or launcher reads a selection today,
-and every session still receives the full `instructions/AGENTS.md`. The package is
+commands. Band change workers requesting global context are the live selection
+consumer. Interactive harnesses continue receiving the full `instructions/AGENTS.md`.
+The package is
 `src/lore/context/`; the assembler and the manifest format are in
 [instruction-formats.md](instruction-formats.md).
 
@@ -210,8 +211,16 @@ a list; a test value is outside the fact's values; an entry mixes top-level test
 names a rule that is not live; `requires` has a cycle; `rule_sha256` is missing; or the
 empty-context selection differs from the artifact in either mode.
 
-## Not built
+## Band delivery
 
-No session, subagent or launcher receives selected text: delivery stays the full
-artifact. Nothing is deferred to a later moment, `by` is recorded only, and no rule is
-split. The selector reads no live state: every fact comes from the supplied context.
+Band declares the launch context from the resolved worker grant, the actual brief,
+version-matched Pi capability facts and the worker's checkout. It runs
+`lore context select --context FILE --record FILE` against the registered Lore root,
+verifies the record and raw stdout, and rejects a selection whose corpus differs from
+Band's configured global source. Band writes and reads back the selected bytes before
+launching Pi. In the attempt-owned record it adds `declaration` and fills `delivery`
+with the relative path, SHA-256 and byte length. A selection or publication failure
+ends the attempt before a prompt. Band records persisted receipt separately.
+
+The selector reads no live state. Every fact comes from the supplied context.
+`by` records a deadline for future delivery work.

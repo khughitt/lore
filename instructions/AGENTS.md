@@ -348,14 +348,36 @@ it this way:
   inline-opening a named decision (`--decision <uuid>` or `--decision-kind question
   --decision-origin workflow --decision-text "<question>"`), with that question as
   its next step.
+- When a live or host run can foreseeably fail before producing its result (a first
+  run on a new backend, model, context size, host or isolation layer), the first
+  request for it also asks for a retry allowance: how many attempts or how much wall
+  time it covers, when it ends, and what stays fixed (scope, approved values and
+  ceilings, isolation, slots that may be consumed only once, and spend). Within the
+  allowance, an attempt that fails with an established cause continues after its
+  correction without a new request when the correction only restores conformance
+  with what was approved: an environment repair, a setting the plan already fixes,
+  a harness or fixture bug. The review and offline reproduction the plan requires
+  still come first, every attempt reruns the preflight and the run's own gates
+  without loosening them, and each attempt is noted on the task. A failure without
+  an established cause counts toward the twice-failed rule above. The run stops and
+  asks on a correction that changes an approved value, ceiling, isolation or measured
+  treatment; a one-use slot already consumed; new spend or a new resource; live
+  activation or publication; or the end of the allowance. A refused host-load check
+  stops it too: park `--reason quiet`; that does not use up the allowance, and the
+  user's word that the host is free resumes it without a new approval. When the user
+  hands over a host window for local work that incurs no charge, read it as such an
+  allowance for in-scope attempts until the window ends, unless their words limit
+  it; a prepared run whose request said one invocation asks once, at launch, to
+  extend it to the window. Taking the live desktop still asks each time (Processes).
 - Ask once for a prepared sequence of external or host steps (an install, a first
   run, verification of what it made, enabling a timer or service) whose parameters a
   read-only preflight has settled: just before the first step, name every step, its
-  scope and the shared rollback. That approval is Processes' at-that-moment approval
+  scope, the shared rollback and, where the rule above calls for one, the retry
+  allowance. That approval is Processes' at-that-moment approval
   for each service it names; use of the live desktop still asks at its moment. Any
   failed step or check, or a parameter that differs from what was asked, stops the
-  sequence; a retry the twice-failed rule above allows that then succeeds continues it
-  under the same approval. A plan or task does not
+  sequence unless a retry allowance covers it; a retry the twice-failed rule above
+  allows that then succeeds continues it under the same approval. A plan or task does not
   split such a sequence into separate approvals as each step is reached.
 - A turn is the work since the user's last message, your subagents' work included; a
   session you launch from the shell (`claude -p`, `codex exec`, a dispatched worker or

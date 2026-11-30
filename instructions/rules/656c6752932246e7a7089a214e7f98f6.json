@@ -1,0 +1,30 @@
+{
+  "assessments": [],
+  "events": [],
+  "id": "rule:656c6752932246e7a7089a214e7f98f6",
+  "impact": {
+    "categories": [],
+    "reason": "Classification not yet reviewed.",
+    "tier": "unknown"
+  },
+  "incidents": [],
+  "purpose": {
+    "basis": "unknown",
+    "sources": [],
+    "text": "Purpose not yet recorded."
+  },
+  "relations": [],
+  "revisions": [
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "8fcbf0e1b11ef57fe0421633552bdaf15f368a9a2addeb28bdcb8eda8d527d30",
+      "text": "- When a live or host run can foreseeably fail before producing its result (a first\n  run on a new backend, model, context size, host or isolation layer), the first\n  request for it also asks for a retry allowance: how many attempts or how much wall\n  time it covers, when it ends, and what stays fixed (scope, approved values and\n  ceilings, isolation, slots that may be consumed only once, and spend). Within the\n  allowance, an attempt that fails with an established cause continues after its\n  correction without a new request when the correction only restores conformance\n  with what was approved: an environment repair, a setting the plan already fixes,\n  a harness or fixture bug. The review and offline reproduction the plan requires\n  still come first, every attempt reruns the preflight and the run's own gates\n  without loosening them, and each attempt is noted on the task. A failure without\n  an established cause counts toward the twice-failed rule above. The run stops and\n  asks on a correction that changes an approved value, ceiling, isolation or measured\n  treatment; a one-use slot already consumed; new spend or a new resource; live\n  activation or publication; or the end of the allowance. A refused host-load check\n  stops it too: park `--reason quiet`; that does not use up the allowance, and the\n  user's word that the host is free resumes it without a new approval. When the user\n  hands over a host window for local work that incurs no charge, read it as such an\n  allowance for in-scope attempts until the window ends, unless their words limit\n  it; a prepared run whose request said one invocation asks once, at launch, to\n  extend it to the window. Taking the live desktop still asks each time (Processes).\n"
+    }
+  ],
+  "schema": 1,
+  "searches": [],
+  "sources": [],
+  "state": "active",
+  "title": "Retry allowance for foreseeable run failures"
+}

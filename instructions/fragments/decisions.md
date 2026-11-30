@@ -144,15 +144,39 @@
   --decision-origin workflow --decision-text "<question>"`), with that question as
   its next step.
 <!-- rule:052f6da8885c4d2f81b11c0602eb6e92 end -->
+<!-- rule:656c6752932246e7a7089a214e7f98f6 begin -->
+- When a live or host run can foreseeably fail before producing its result (a first
+  run on a new backend, model, context size, host or isolation layer), the first
+  request for it also asks for a retry allowance: how many attempts or how much wall
+  time it covers, when it ends, and what stays fixed (scope, approved values and
+  ceilings, isolation, slots that may be consumed only once, and spend). Within the
+  allowance, an attempt that fails with an established cause continues after its
+  correction without a new request when the correction only restores conformance
+  with what was approved: an environment repair, a setting the plan already fixes,
+  a harness or fixture bug. The review and offline reproduction the plan requires
+  still come first, every attempt reruns the preflight and the run's own gates
+  without loosening them, and each attempt is noted on the task. A failure without
+  an established cause counts toward the twice-failed rule above. The run stops and
+  asks on a correction that changes an approved value, ceiling, isolation or measured
+  treatment; a one-use slot already consumed; new spend or a new resource; live
+  activation or publication; or the end of the allowance. A refused host-load check
+  stops it too: park `--reason quiet`; that does not use up the allowance, and the
+  user's word that the host is free resumes it without a new approval. When the user
+  hands over a host window for local work that incurs no charge, read it as such an
+  allowance for in-scope attempts until the window ends, unless their words limit
+  it; a prepared run whose request said one invocation asks once, at launch, to
+  extend it to the window. Taking the live desktop still asks each time (Processes).
+<!-- rule:656c6752932246e7a7089a214e7f98f6 end -->
 <!-- rule:e6d33b7f0a9f4c52a5f34f745ea2dc19 begin -->
 - Ask once for a prepared sequence of external or host steps (an install, a first
   run, verification of what it made, enabling a timer or service) whose parameters a
   read-only preflight has settled: just before the first step, name every step, its
-  scope and the shared rollback. That approval is Processes' at-that-moment approval
+  scope, the shared rollback and, where the rule above calls for one, the retry
+  allowance. That approval is Processes' at-that-moment approval
   for each service it names; use of the live desktop still asks at its moment. Any
   failed step or check, or a parameter that differs from what was asked, stops the
-  sequence; a retry the twice-failed rule above allows that then succeeds continues it
-  under the same approval. A plan or task does not
+  sequence unless a retry allowance covers it; a retry the twice-failed rule above
+  allows that then succeeds continues it under the same approval. A plan or task does not
   split such a sequence into separate approvals as each step is reached.
 <!-- rule:e6d33b7f0a9f4c52a5f34f745ea2dc19 end -->
 <!-- rule:1f37e3afebdd433a9ccaa2970cde7289 begin -->

@@ -2,6 +2,9 @@
 import json
 import pathlib
 import sys
+import shutil
+
+from lore.terminal_report import report_table
 
 from . import _applicability, check, select_text
 from ._band_shadow import render, report
@@ -58,9 +61,12 @@ def _select(root, args):
 
 def _explain(root, args):
     _, record = select_text(root, _context(args.context), shadow=args.shadow)
-    for rule in record['rules']:
-        detail = json.dumps(rule['detail'], sort_keys=True, separators=(',', ':'))
-        print(f'{rule["decision"]:<7}  {rule["reason"]:<12}  {rule["id"]}  {rule["bytes"]:>5}  {detail}')
+    rows = [(rule["decision"], rule["reason"], rule["id"], str(rule["bytes"]),
+             json.dumps(rule["detail"], sort_keys=True, separators=(",", ":")))
+            for rule in record["rules"]]
+    print(report_table("Context selection", ("Decision", "Reason", "Rule", "Bytes", "Detail"),
+                       rows, width=shutil.get_terminal_size((100, 0)).columns, numeric={3}, identity=2))
+    print()
     output = record['output']
     print(f'selected {output["bytes"]} of {output["artifact_bytes"]} bytes ({record["mode"]})')
     return 0

@@ -23,9 +23,11 @@ def run_python(code):
     return subprocess.run([sys.executable, '-c', code], env=env, capture_output=True, text=True, check=True).stdout
 
 
-def lore(repo, *args):
+def lore(repo, *args, columns=None):
     env = dict(GIT_ENV)
     env['PYTHONDONTWRITEBYTECODE'] = '1'
+    if columns is not None:
+        env['COLUMNS'] = str(columns)
     return subprocess.run([sys.executable, str(repo / 'bin/lore'), 'context', *args], env=env, cwd=repo,
                           capture_output=True)
 
@@ -95,10 +97,39 @@ def test_record_is_replayable_only_from_a_clean_tree(repo):
 
 def test_explain_names_the_unknown_fact_that_kept_a_rule(repo):
     with_policy(repo)
-    out = lore(repo, 'explain', '--context', write_context(repo, EMPTY), '--shadow').stdout.decode()
+    out = lore(repo, 'explain', '--context', write_context(repo, EMPTY), '--shadow', columns=240).stdout.decode()
     line = next(line for line in out.splitlines() if B in line)
     assert line.startswith('include') and 'unknown-fact' in line and 'actor.shell' in line
     assert out.splitlines()[-1].startswith('selected ')
+
+
+def test_narrow_skill_inventory_keeps_the_heading_and_skill_name():
+    from lore.terminal_report import report_table
+
+    text = report_table("Skill description sizes", ("Skill", "Source", "Chars", "Words"),
+                        [("strictly-necessary-skill", "local", "42", "7")],
+                        width=28, numeric={2, 3})
+    assert "Skill description sizes" in text
+    assert "strictly-necessary-skill" in text
+    assert "Chars: 42" in text
+    assert all(len(line) <= 28 for line in text.splitlines())
+
+
+def test_provenance_report_wraps_findings_and_retains_their_next_action():
+    import runpy
+
+    provenance_text = runpy.run_path(str(ROOT / "bin/assemble-instructions"))["provenance_text"]
+    report = {
+        "coverage": {"rules": 1, "clauses": 1}, "contexts": [], "history": [],
+        "findings": [{"context": "any", "tier": "local", "subject": "example",
+                      "title": "Inspect a long description", "kind": "stale",
+                      "reason": "Some evidence is still missing from this context",
+                      "next_action": "Recheck the recorded evidence", "details": [], "clauses": []}],
+    }
+    text = provenance_text(report, width=28)
+    assert "\n\nFindings\n" in text
+    assert "Next: Recheck the recorded evidence" in " ".join(text.split())
+    assert all(len(line) <= 28 for line in text.splitlines())
 
 
 def test_check_passes_on_the_real_checkout():

@@ -1,7 +1,7 @@
 #!/usr/bin/env -S uv run --quiet --script
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["rich>=13", "pyyaml>=6", "click>=8"]
+# dependencies = ["pyyaml>=6", "click>=8"]
 # ///
 """List installed skills sorted by description length.
 
@@ -13,12 +13,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
+import shutil
+import sys
 from typing import Iterable
 
 import click
 import yaml
-from rich.console import Console
-from rich.table import Table
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+from lore.terminal_report import report_table
 
 USER_SKILLS = Path.home() / ".agents" / "skills"
 PLUGIN_CACHE = Path.home() / ".claude" / "plugins" / "cache"
@@ -134,27 +136,14 @@ def main(source: str, extra_dirs: tuple[Path, ...], min_length: int, limit: int 
     if limit is not None:
         skills = skills[:limit]
 
-    console = Console()
-    table = Table(title=f"Skill description sizes ({len(skills)} skills)", show_lines=False)
-    table.add_column("#", justify="right", style="dim")
-    table.add_column("Chars", justify="right", style="cyan")
-    table.add_column("Words", justify="right", style="cyan")
-    table.add_column("Skill", style="bold")
-    table.add_column("Source", style="magenta")
-
-    total_chars = 0
-    total_words = 0
-    for i, s in enumerate(skills, 1):
-        words = len(s.description.split())
-        total_chars += s.desc_len
-        total_words += words
-        table.add_row(str(i), f"{s.desc_len:,}", f"{words:,}", s.name, s.source)
-
-    console.print(table)
-    console.print(
-        f"[bold]Total:[/bold] {total_chars:,} chars, {total_words:,} words "
-        f"across {len(skills)} skill{'s' if len(skills) != 1 else ''}"
-    )
+    width = shutil.get_terminal_size((100, 0)).columns
+    rows = [(skill.name, skill.source, f"{skill.desc_len:,}", f"{len(skill.description.split()):,}")
+            for skill in skills]
+    print(report_table("Skill description sizes", ("Skill", "Source", "Chars", "Words"),
+                       rows, width=width, numeric={2, 3}))
+    total_chars = sum(skill.desc_len for skill in skills)
+    total_words = sum(len(skill.description.split()) for skill in skills)
+    print(f"\nTotal ({len(skills)} skills)\n  {total_chars:,} chars\n  {total_words:,} words")
 
 
 if __name__ == "__main__":

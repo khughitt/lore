@@ -10,10 +10,12 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import shutil
 import stat
 import subprocess
 import sys
 import tempfile
+import textwrap
 import tomllib
 import uuid
 
@@ -1001,15 +1003,21 @@ def warning_summary(report, baseline, changed):
     return '\n'.join(lines)
 
 
-def provenance_text(report):
+def provenance_text(report, *, width=100):
     lines = [f'Provenance: {report["coverage"]["rules"]} rules; {report["coverage"]["clauses"]} clauses. Warnings do not authorize removal.']
+    if report['contexts']:
+        lines.extend(('', 'Contexts'))
     for c in report['contexts']:
         lines.append('Context ' + c['name'] + ': ' + ('; '.join(c['diagnostics']) or 'explicit snapshot supplied; matching inputs do not establish lasting validity.'))
+    if report['findings']:
+        lines.extend(('', 'Findings'))
     for f in report['findings']:
         lines.extend([f'{f["context"]} {f["tier"]} {f["subject"]} {f["title"]}: {f["kind"]}', '  ' + f['reason'], '  Next: ' + f['next_action']])
         for detail in f['details']:
             if detail['differences']: lines.append('  ' + detail['subject'] + ': ' + ', '.join(detail['differences']))
         for clause in f['clauses']: lines.append('  Clause ' + clause['subject'] + ': ' + clause['reason'])
+    if report['history']:
+        lines.extend(('', 'History'))
     for item in report['history']:
         for subject in item['subjects']: lines.append(f'History {subject["subject"]}: {subject["origin"]}; historic authorship {subject["historic_authorship"]}')
         for row in item['event_contributions']:
@@ -1020,7 +1028,12 @@ def provenance_text(report):
                         ', '.join(state['corrections']) + '; tips: ' + ', '.join(state['tips']))
         for a in item['assessments']: lines.append(f'  Assessment {a["id"]} {a["kind"]}: ' + json.dumps(a['result'], sort_keys=True))
         for source in item['sources']: lines.append(f'  Evidence {source["id"]}: {source["access"]}; {source["representation"]}')
-    return '\n'.join(lines)
+    wrapped = []
+    for line in lines:
+        indent = '    ' if line.startswith('  ') else '  '
+        wrapped.extend(textwrap.wrap(line, width=width, subsequent_indent=indent,
+                                     break_long_words=False, break_on_hyphens=False) or [''])
+    return '\n'.join(wrapped)
 
 
 def provenance(root, args):
@@ -1033,7 +1046,7 @@ def provenance(root, args):
     report = assess_rules(records, contexts, scans)
     report['findings'] = [f for f in report['findings'] if (not args.tier or f['tier'] in args.tier) and (not args.warning or f['kind'] in args.warning)]
     if args.json: sys.stdout.buffer.write(manifest_bytes(report))
-    else: print(provenance_text(report))
+    else: print(provenance_text(report, width=shutil.get_terminal_size((100, 0)).columns))
 
 
 def read_exclusions(root, *, index=False, revision=None):

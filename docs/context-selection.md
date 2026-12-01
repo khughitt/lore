@@ -171,8 +171,10 @@ All run against the checkout `bin/lore` runs from.
 - `lore context select --context FILE [--shadow] [--json] [--record FILE]`: the selected
   text; `--json` prints the record instead; `--record` writes the record and prints the
   text.
-- `lore context explain --context FILE [--shadow]`: one line per rule with decision,
-  reason, rule id, bytes and the facts used, then the selected and artifact byte counts.
+- `lore context explain --context FILE [--shadow]`: rule rows with decision,
+  reason, rule id, bytes and the facts used, then the selected and artifact byte counts. Human output uses
+  labelled continuations when its columns do not fit. It uses 100 columns when
+  terminal width is unknown.
 - `lore context check`: problems on stderr with exit 1; stale-entry warnings on stderr
   with exit 0. `just check` and the documentation-only pre-commit check run it.
 - `lore context approve RULE_ID...`: see Review state.

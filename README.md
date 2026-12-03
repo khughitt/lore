@@ -42,7 +42,7 @@ files and read on their own. Each operation needs only what it reads:
 | `just test-full`: the self-contained suite | `just setup`; live-tracker cases need tasks unless `LORE_TEST_LIVE_TASKS=unavailable` skips them |
 | `./bin/lore profile …` and the `SessionStart` hook (`hooks/claude-profile`) | [tasks](https://github.com/khughitt/tasks) with `lore` registered in the host registry, and private profile values in lore's records directory |
 | `just assemble`, `bin/assemble-instructions check` and `just check` | tasks with `lore` and `ops` registered (its resolver supplies the generated Projects fragment), plus the evidence catalog's owners and records at their pinned commits |
-| Serving outputs into harness homes | [harness-quarters](https://github.com/khughitt/harness-quarters), which links lore's outputs and hook into each harness home |
+| Serving outputs into harness homes | [hq](https://github.com/khughitt/hq), which links lore's outputs and hook into each harness home |
 
 The private values are accounts and commit identities. `profiles/private.example.toml`
 is a fictitious example for the shipped profiles: copy it to `profiles.toml` in the
@@ -86,7 +86,7 @@ the normal checks ([instruction assembly](docs/instruction-assembly.md)).
 
 ## Configuration
 
-- **Harness home links ([harness-quarters](https://github.com/khughitt/harness-quarters)):**
+- **Harness home links ([hq](https://github.com/khughitt/hq)):**
   hq's links.toml links `instructions/AGENTS.md` into each harness home, serves
   `skills/curate-docs`, `skills/references/retained-item-records.md`, and the selected
   skills from `vendor/superpowers` and `vendor/agent-skills` under `~/.agents/skills/`

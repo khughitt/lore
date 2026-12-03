@@ -1,7 +1,7 @@
 {
   "artifact": {
     "path": "instructions/AGENTS.md",
-    "sha256": "fde11492163b58679a3234ccc4efe6e8184b15addec89a7eb7a37ebba28e4efc"
+    "sha256": "94a9be2194c197fc92b786a8265f20f997685381c8359910ccfde4dc3e8cdd62"
   },
   "assembler": {
     "path": "bin/assemble-instructions",
@@ -1928,15 +1928,15 @@
       ],
       "generated": "tasks-resolve",
       "id": "projects",
-      "length": 5383,
+      "length": 5369,
       "offset": 90816,
       "owner": "lore",
       "provenance_date": "2026-10-05",
       "rationale": "Name every project and feedback owner from its records entry, through the tasks resolver.",
-      "rendered_sha256": "b1dc8332aa3da3ca90381d427faa536ca2092aa99bdc3ecb6b905f1b66a07c5a",
-      "revision": "087c1cfa1b42eec362ac7fd6a3bc728d534c9ce8",
+      "rendered_sha256": "c3cdb0dc443aae76ffc18f45feb47988114ee561963ef47e4a830798c86a33f2",
+      "revision": "2e28a2dbd2c925edc4e0dc8a2946678a9d821d42",
       "rules": [],
-      "sha256": "b1dc8332aa3da3ca90381d427faa536ca2092aa99bdc3ecb6b905f1b66a07c5a",
+      "sha256": "c3cdb0dc443aae76ffc18f45feb47988114ee561963ef47e4a830798c86a33f2",
       "source": "instructions/fragments/projects.md"
     }
   ],

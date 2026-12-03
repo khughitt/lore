@@ -1133,11 +1133,13 @@ to read one of them from anywhere.
 - `autonomy` — autonomy — The envelope and orchestrator of verifiably: what may run unattended
 - `band` — band — Single-agent and multi-agent orchestration across harnesses and domains
 - `beliefs` — beliefs — The epistemic kernel of verifiably: recording scientific belief
+- `data` — datasets — Shared dataset preparation: acquisition plans and derive workflows for the world
 - `dots` — dotfiles — The dotfiles: shell, editor, desktop, and terminal configuration
 - `fam` — familiar — Agent pets and the session hook bus
 - `flows` — flows — Agent flows: task states, gates, evidence, and the tools that judge them
 - `forge` — forge — Make familiar pet themes by picking images; the forgemaster fills in the rest
 - `glean` — glean — Finds and retrieves the Google Photos a local photo collection is missing
+- `gso` — gene-set-opt — Collapse redundant gene sets into weighted, non-redundant representations
 - `hostkit` — hostkit — Host primitives: storage, process budgets, links, and Git index recovery
 - `hq` — hq — Harness homes, declared links, settings, and session-state hygiene
 - `lit` — lit — Science literature as a world model, a personal corpus, and a walk over both

@@ -29,10 +29,25 @@ def main(argv, env, cwd):
     digest = commands.add_parser('digest')
     digest.add_argument('dir')
     digest.add_argument('statement_id')
+    specialist = groups.add_parser('specialist', help='load a pinned specialist or pull one item')
+    actions = specialist.add_subparsers(dest='command', required=True)
+    load = actions.add_parser('load')
+    show = actions.add_parser('show')
+    for sub in (load, show):
+        sub.add_argument('name')
+        sub.add_argument('--at', metavar='REV')
+        sub.add_argument('--store', metavar='PATH')
+    show.add_argument('--resolution', required=True)
+    item = show.add_mutually_exclusive_group(required=True)
+    for option in ('--topic', '--skill', '--tool'):
+        item.add_argument(option, metavar='PACK/ITEM')
     _context_parser(groups)
     args = parser.parse_args(argv)
     if args.group == 'hook':
         return _hook(args.command, env)
+    if args.group == 'specialist':
+        from .packs.commands.specialist import run_specialist
+        return run_specialist(args, cwd, env)
     if args.group == 'pack':
         from .packs.commands.pack import run_pack
         return run_pack(args, cwd, env)

@@ -23,10 +23,19 @@ def main(argv, env, cwd):
     hook = groups.add_parser('hook', help='relay notice subscribers; one envelope on stdin')
     hooks = hook.add_subparsers(dest='command', required=True)
     for name in ('profile-notice', 'stale-notice'): hooks.add_parser(name)
+    pack = groups.add_parser('pack', help='check a domain pack or compute a review digest')
+    commands = pack.add_subparsers(dest='command', required=True)
+    commands.add_parser('check').add_argument('dir')
+    digest = commands.add_parser('digest')
+    digest.add_argument('dir')
+    digest.add_argument('statement_id')
     _context_parser(groups)
     args = parser.parse_args(argv)
     if args.group == 'hook':
         return _hook(args.command, env)
+    if args.group == 'pack':
+        from .packs.commands.pack import run_pack
+        return run_pack(args, cwd, env)
     if args.group == 'context':
         # Imported here: the hook and profile groups run in every session and must not load,
         # or be broken by, the selection package.

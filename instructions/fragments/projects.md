@@ -31,6 +31,7 @@ to read one of them from anywhere.
 - `ns` — natural-systems (natural-systems-v2) — Research on structure across representation, observation, scale, and coupling
 - `obs` — obs — Cross-project execution evidence, observability, and historical analysis
 - `ops` — ops — The hub for work spanning projects, and the shared tooling
+- `packs` — packs — Domain packs: distilled knowledge, skills and tools that specialists load
 - `photos` — phone-photos — Copy phone photos locally and upload them during a nightly window
 - `pressure` — noctalia-resource-alert — Noctalia v5 plugin for memory, sustained CPU, and disk-space pressure alerts
 - `prism` — prism — Resolves appearance definitions and applies them to their targets

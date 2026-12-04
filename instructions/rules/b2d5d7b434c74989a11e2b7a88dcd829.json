@@ -260,7 +260,7 @@
           "overlaps": [],
           "parent_sha256": "8b278d29640abdeef040b6272c02b3c9935cf2eec9a12c8ad5691c6cdc5509f9",
           "sha256": "116e1e1707032e2e5567b01930dbbf0ba7cf95c31243d18929cad698d35a25a2",
-          "text": "Only the user\noverrides an arm: record it with `tasks note <id> \"arm: <trial> — override: <why>\"`.\n"
+          "text": "Only the user\noverrides an arm: record it with `tasks note <id> \"arm: <trial> \u2014 override: <why>\"`.\n"
         },
         {
           "id": "clause:7cafe6d6f24d43628143458b09205fc1",
@@ -273,7 +273,38 @@
       ],
       "locator": null,
       "sha256": "8b278d29640abdeef040b6272c02b3c9935cf2eec9a12c8ad5691c6cdc5509f9",
-      "text": "After `tasks start`, run `~/.agents/bin/trial-arm <id>` and follow what it prints.\n`flow on` runs the task under the flow skill; `flow off` runs it without flow,\nwhatever else would choose it; `not enrolled` changes nothing. Every task in a unit\nhas the unit's arm, and the task's `process` is unchanged in both arms. Only the user\noverrides an arm: record it with `tasks note <id> \"arm: <trial> — override: <why>\"`.\nIf it exits non-zero, show the user its error and do not choose flow on or off until they answer.\n"
+      "text": "After `tasks start`, run `~/.agents/bin/trial-arm <id>` and follow what it prints.\n`flow on` runs the task under the flow skill; `flow off` runs it without flow,\nwhatever else would choose it; `not enrolled` changes nothing. Every task in a unit\nhas the unit's arm, and the task's `process` is unchanged in both arms. Only the user\noverrides an arm: record it with `tasks note <id> \"arm: <trial> \u2014 override: <why>\"`.\nIf it exits non-zero, show the user its error and do not choose flow on or off until they answer.\n"
+    },
+    {
+      "clauses": [
+        {
+          "id": "clause:451bf8813ba44bdfae7281e9ee907e42",
+          "offset": 0,
+          "overlaps": [],
+          "parent_sha256": "2d2a98304ad6c395fb6ece78d8fc90c0a5c7d3b5b4b4c2aff3f25f70904a8b23",
+          "sha256": "2ecbc39c59e139518cb8f8ee8cdc6d5202d7c961ac561be9620a42da9114be3b",
+          "text": "After `tasks start`, run `~/.agents/bin/trial-arm <id>` and follow what it prints.\n`flow on` runs the task under the flow skill; `flow off` runs it without flow,\nwhatever else would choose it; `not enrolled` lines end with the routing to follow.\n`flow on (continuing: \u2026)` means the task is already under flow: keep it under flow to\nclosure, whatever the default. `flow on (default; scope: code)` runs a task that\nchanges a code checkout under flow; a task that changes no code checkout runs as\nbefore. `flow off` runs it without flow. Under flow, flow's states replace the\nsuperpowers process skills (brainstorming, writing-plans, executing-plans,\nsubagent-driven-development, finishing-a-development-branch); their implementation\nskills stay usable inside a state. Every task in a unit has the unit's arm, and the\ntask's `process` is unchanged in both arms. "
+        },
+        {
+          "id": "clause:efd40cef1cb5463dac6eeb0312a05f98",
+          "offset": 861,
+          "overlaps": [],
+          "parent_sha256": "2d2a98304ad6c395fb6ece78d8fc90c0a5c7d3b5b4b4c2aff3f25f70904a8b23",
+          "sha256": "116e1e1707032e2e5567b01930dbbf0ba7cf95c31243d18929cad698d35a25a2",
+          "text": "Only the user\noverrides an arm: record it with `tasks note <id> \"arm: <trial> \u2014 override: <why>\"`.\n"
+        },
+        {
+          "id": "clause:7cafe6d6f24d43628143458b09205fc1",
+          "offset": 962,
+          "overlaps": [],
+          "parent_sha256": "2d2a98304ad6c395fb6ece78d8fc90c0a5c7d3b5b4b4c2aff3f25f70904a8b23",
+          "sha256": "9298eb97b22054746c50b6ef2d50452891b2d5f1fec9ed7ec19c45b04b4db348",
+          "text": "If it exits non-zero, show the user its error and do not choose flow on or off until they answer.\n"
+        }
+      ],
+      "locator": null,
+      "sha256": "2d2a98304ad6c395fb6ece78d8fc90c0a5c7d3b5b4b4c2aff3f25f70904a8b23",
+      "text": "After `tasks start`, run `~/.agents/bin/trial-arm <id>` and follow what it prints.\n`flow on` runs the task under the flow skill; `flow off` runs it without flow,\nwhatever else would choose it; `not enrolled` lines end with the routing to follow.\n`flow on (continuing: \u2026)` means the task is already under flow: keep it under flow to\nclosure, whatever the default. `flow on (default; scope: code)` runs a task that\nchanges a code checkout under flow; a task that changes no code checkout runs as\nbefore. `flow off` runs it without flow. Under flow, flow's states replace the\nsuperpowers process skills (brainstorming, writing-plans, executing-plans,\nsubagent-driven-development, finishing-a-development-branch); their implementation\nskills stay usable inside a state. Every task in a unit has the unit's arm, and the\ntask's `process` is unchanged in both arms. Only the user\noverrides an arm: record it with `tasks note <id> \"arm: <trial> \u2014 override: <why>\"`.\nIf it exits non-zero, show the user its error and do not choose flow on or off until they answer.\n"
     }
   ],
   "schema": 1,

@@ -994,8 +994,15 @@ Two note shapes are read by obs's outcome measures; write them as plain
 
 After `tasks start`, run `~/.agents/bin/trial-arm <id>` and follow what it prints.
 `flow on` runs the task under the flow skill; `flow off` runs it without flow,
-whatever else would choose it; `not enrolled` changes nothing. Every task in a unit
-has the unit's arm, and the task's `process` is unchanged in both arms. Only the user
+whatever else would choose it; `not enrolled` lines end with the routing to follow.
+`flow on (continuing: …)` means the task is already under flow: keep it under flow to
+closure, whatever the default. `flow on (default; scope: code)` runs a task that
+changes a code checkout under flow; a task that changes no code checkout runs as
+before. `flow off` runs it without flow. Under flow, flow's states replace the
+superpowers process skills (brainstorming, writing-plans, executing-plans,
+subagent-driven-development, finishing-a-development-branch); their implementation
+skills stay usable inside a state. Every task in a unit has the unit's arm, and the
+task's `process` is unchanged in both arms. Only the user
 overrides an arm: record it with `tasks note <id> "arm: <trial> — override: <why>"`.
 If it exits non-zero, show the user its error and do not choose flow on or off until they answer.
 

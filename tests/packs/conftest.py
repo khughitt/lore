@@ -114,3 +114,29 @@ end="2026-01-01T12:10:00Z"
     put(base, "builds/quick/notes/smith2001.md", "The author measures widths.\n")
     return base
 
+
+LOCAL_RECIPE = '''name="widget-analyst"
+description="Widget analyst"
+role="Local gadget role."
+local=["docs/widget-notes.md"]
+[[include]]
+specialist="widgets"
+rev="{rev}"
+'''
+
+
+def make_store(root):
+    init(root)
+    write_pack(root)
+    put(root, "specialists/widgets.toml", 'name="widgets"\ndescription="Shared widgets"\nrole="Shared widget role."\n[[packs]]\nname="widgets"\n')
+    commit_all(root, "widgets")
+    return root
+
+
+def make_project(root, recipe_text, files=None):
+    import tomllib
+    init(root)
+    put(root, f"specialists/{tomllib.loads(recipe_text)['name']}.toml", recipe_text)
+    for path, text in (files or {}).items():
+        put(root, path, text)
+    return root

@@ -46,8 +46,12 @@ def export_pack(store, pinned, cache):
     cache.mkdir(parents=True, exist_ok=True)
     with (cache / f".{pinned.tree}.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if _matches(target, expected):
-            return target
+        try:
+            if _matches(target, expected):
+                return target
+        except (PermissionError, FileNotFoundError):
+            # A damaged cache is replaceable. Staging still requires readable pinned blobs.
+            pass
         with tempfile.TemporaryDirectory(dir=cache, prefix=".export-") as staging:
             staged = Path(staging) / "new"
             staged.mkdir()

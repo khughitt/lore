@@ -115,3 +115,34 @@ def test_export_repairs_edits_partial_content_and_modes(tmp_path):
     assert skill.stderr == b"" and skill.stdout.startswith(b"Read checklist.md")
     folder = Path(next(s.split(": ",1)[1] for s in skill.stdout.decode().splitlines() if s.startswith("skill files (pinned): ")))
     assert (folder / "checklist.md").read_text() == "Check widths.\n"
+
+
+@pytest.mark.parametrize("linked", [False, True])
+def test_shared_recipe_requires_at_inside_its_store(tmp_path, linked):
+    store = make_store(tmp_path / "store")
+    commit = git(store, "rev-parse", "HEAD")
+    checkout = store
+    if linked:
+        checkout = tmp_path / "linked"
+        git(store, "worktree", "add", "--detach", str(checkout), commit)
+    path = checkout / "specialists/widgets.toml"
+    path.write_text(path.read_text().replace("Shared widget role.", "Dirty role.") + f'rev="{commit}"\n')
+    result = lore(checkout, "specialist", "load", "widgets", "--store", store)
+    assert result.returncode == 1 and b"pass --at" in result.stderr and b"Dirty role." not in result.stdout
+
+
+def test_unreadable_export_is_repaired(tmp_path):
+    store = make_store(tmp_path / "store")
+    args = ["widgets", "--store", store, "--at", "HEAD"]
+    rid = resolution_of(lore(store, "specialist", "load", *args))
+    def pull():
+        return lore(store, "specialist", "show", *args, "--resolution", rid, "--skill", "widgets/widget-qa")
+    assert pull().returncode == 0
+    cache = Path(GIT_ENV["HOME"]) / ".cache/lore/packs"
+    support = next(cache.glob("*/skills/widget-qa/checklist.md"))
+    support.chmod(0)
+    # Root can still read a mode-000 file.
+    if support.stat().st_uid == 0:
+        pytest.skip("requires an unprivileged user")
+    result = pull()
+    assert result.returncode == 0 and b"replac" in result.stderr and support.read_text() == "Check widths.\n"

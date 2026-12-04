@@ -60,6 +60,7 @@ def _statement(item, line):
     if not match:
         raise PackError("expected statement id, text, [src: ...] and {check: ...}")
     ident, text, refs_text, mark_text = match.groups()
+    refs_text = refs_text.strip()
     refs = []
     for part in refs_text.split(";"):
         source, _, locator = part.strip().partition(" ")

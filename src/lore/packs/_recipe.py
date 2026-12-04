@@ -7,7 +7,7 @@ from pathlib import Path
 from . import _format
 from ._errors import PackError
 from ._pack import Pack, load_pack
-from ._reader import at_commit, relative, working_tree
+from ._reader import at_commit, git, relative, working_tree
 from ._store import resolve_commit, tree_id
 
 
@@ -166,6 +166,10 @@ def _resolve(store, name, commit, project=None):
 
 
 def resolve_local(project: Path, name, store: Path):
+    def common_dir(root):
+        return Path(git(root, "rev-parse", "--path-format=absolute", "--git-common-dir").decode().rstrip("\n")).resolve()
+    if common_dir(store) == common_dir(project):
+        raise PackError(f"{store}: pass --at <revision> to load the shared recipe {name}")
     return _resolve(store, name, None, project.resolve())
 
 

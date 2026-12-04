@@ -47,3 +47,9 @@ def test_invalid_document(data):
 def test_exercised_independent_of_check(mark):
     assert topic(TEXT.replace("sourced", mark + "; exercised: run")).statements[0].exercised == ("run",)
 
+
+
+def test_ref_block_whitespace_is_normalized():
+    original = topic(TEXT).statements[0]
+    spaced = topic(TEXT.replace("manual ch.2]", "manual ch.2   ]")).statements[0]
+    assert statement_digest(spaced, SOURCES) == statement_digest(original, SOURCES)

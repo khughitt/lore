@@ -1,0 +1,27 @@
+---
+name: build-specialist
+description: Use when asked to build or deepen a specialist or domain pack from a prompt and sources.
+---
+
+# Build a specialist pack
+
+Read the exclusion list first. Stop if this session has already read an excluded input. Run from the pack store checkout with a seed (verbatim prompt and sources of any kind), a build ID of the form `<date>-<slug>`, and a named strategy. Record an empty exclusion list explicitly. Resolve the lore checkout with `tasks resolve lore --json` and use its `bin/lore` by explicit path. Read its `docs/specialist-packs.md` for the file formats.
+
+Keep seed files and fetched full text in the build task's host-local scratch directory, `$WORK_ROOT/packs/<task-id>/`. Write one reading note per source in your own words. Quote at most one sentence where the wording matters. Leave figures and tables in the source.
+
+## Quick pass
+
+Spend about 10–20 minutes. Read the seed, expand it by search, and enter the sources in sources.toml. Draft topics covering data types, methods and assumptions, quality assessment, open databases and datasets, free tools, best practices, and open questions. Cite every statement and use `{check: sourced}`. End with a gap list. List this build in PACK.toml, write BUILD.toml and the reading notes, then run `lore pack check DIR` against the exact pack being committed. Correct any diagnostics, recheck and commit.
+
+## Deep build
+
+File one task per gap in the pack store's project. Independent slices may run in parallel. Each slice updates the pack and reading notes and runs the checker before committing. Coordinate edits to shared pack files.
+
+A fresh session or subagent that did not write a statement verifies it against the source itself, using the scratch copy or fetching it again. A reading note alone cannot establish review. For a confirmed statement compute `lore pack digest DIR STATEMENT_ID` while it is sourced, then set `check: reviewed`, `by`, `date` and `digest`. Correct or remove unconfirmed statements and record which changed. If every cited source is an analysis or a person's statement, refer it to a person to confirm against the analysis record or with its speaker. Record that reviewer as `by: person:<name>`. Run the checker on the completed pack.
+
+## Build record
+
+Record the strategy, preceding store commit (or `none` for the first build), exclusions and whether they were kept, gaps and source IDs read. The seed table holds the original prompt and source identifiers. Each step names the work, session, model, start and end times. Put reading notes beside the record under `notes/<source-id>.md`. The completing commit identifies the resulting revision.
+
+Keep build content in the store and its task scratch. Never commit full text, mark your own statements reviewed, or add a statement without a resolving source.
+

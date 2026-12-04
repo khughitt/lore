@@ -17,6 +17,7 @@ from a directory here or in its owner's checkout. Codex shows each as `r0/<name>
 is the one an agent guesses; nested skill directories were read back with a level
 dropped or added. Keep new skills at this depth.
 
+- `specialist/` loads a pinned recipe. `build-specialist/` guides pack authors through a sourced quick pass and independently verified deeper work. Both are served once hq declares and applies their links for a home.
 - `curate-docs/` — the documentation-review rubric (ops
   `docs/project-guides.md` and `docs/operations.md`), shaped like `curate`.
   Served by a `lore:skills/curate-docs` declaration in hq's `links.toml` for each home

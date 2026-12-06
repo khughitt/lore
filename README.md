@@ -146,7 +146,7 @@ MIT, see [LICENSE](LICENSE).
 
 ## Model and connections
 
-Lore assembles policy fragments into global instructions and records each rule's source in a manifest. Interactive harnesses receive the full instructions. Band change workers requesting global context receive a live selection. A checkout's profile adds project-specific guidance, and sessions can load skills or specialist recipes. Recipes pin pack trees. Local files in a recipe are read afresh on each load.
+Lore assembles policy fragments into global instructions and records each rule's source in a manifest. Interactive harnesses receive the full instructions. Band change workers requesting global context receive a live selection. A checkout's profile adds guidance for its kind of project, and sessions can load skills or specialist recipes. Recipes pin pack trees. Local files in a recipe are read afresh on each load.
 
 | Project | Connection to lore |
 | --- | --- |

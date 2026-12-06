@@ -379,6 +379,17 @@ it this way:
   sequence unless a retry allowance covers it; a retry the twice-failed rule above
   allows that then succeeds continues it under the same approval. A plan or task does not
   split such a sequence into separate approvals as each step is reached.
+- A step queued for a later window (a quiet-host landing, an overnight run) pins what
+  was reviewed, not the base it was reviewed on: the reviewed change (a branch tip,
+  merged onto the base as it stands at run time) and the conditions that invalidate
+  it (a merge conflict, a failing focused check, base commits since review that touch
+  the paths the change touches or its validation depends on, which the request
+  names). Any of these stops the run under the rule above until the change is
+  reviewed again or the user decides; base commits that meet none of them are not a
+  parameter that differs, and the run proceeds. Only when the run needs a fixed base
+  does its request say so, and its park names the work that must not land meanwhile.
+  The park's next step says who runs it: an agent unattended, or a person who must
+  run or attend it; and whether it needs no other agent sessions open on the host.
 - A turn is the work since the user's last message, your subagents' work included; a
   session you launch from the shell (`claude -p`, `codex exec`, a dispatched worker or
   reviewer) is a subagent here, so check before launching one and count it as spawned
@@ -1156,6 +1167,7 @@ to read one of them from anywhere.
 - `mind6` — mindful v6 (mindful) — Headless thought, mindmap, and journal store; the current mindful
 - `mm` — multiple-myeloma — The multiple myeloma research program: a workspace over the verifiably stack
 - `mm30` — mm30 — The MM30 meta-analysis pipeline (v7 line) that feeds the MM30 Shiny app
+- `model` — model — Shared typed data model: a proved Lean kernel and the experiments judging it
 - `mtorc3` — nguyen23 (mtorc3) — RNA-seq, phosphoproteomics and literature analyses for the Nguyen et al. mTORC3 CRISPR multiomics manuscript
 - `nodes` — nodes — A problem-agnostic knowledge substrate: typed markdown nodes
 - `ns` — natural-systems (natural-systems-v2) — Research on structure across representation, observation, scale, and coupling
@@ -1169,6 +1181,7 @@ to read one of them from anywhere.
 - `refs` — refs — Vocabulary identifiers pinned to releases: the reference layer above nodes
 - `relay` — relay — Harness adapters, hook dispatch, and a host-local live-agent registry
 - `sci` — science — The daily surface of verifiably: the layer people and agents use
+- `spike` — model-spike — Compare typed model kernels on provenance and historical replay
 - `sun` — sun — The heliophysics research program: a workspace over the verifiably stack
 - `tasks` — tasks — The file-based task tracker every project here uses
 - `tint` — tint — Paints task ids in their project's colour in terminal programs' output

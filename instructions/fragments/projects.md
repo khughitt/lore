@@ -26,6 +26,7 @@ to read one of them from anywhere.
 - `mind6` — mindful v6 (mindful) — Headless thought, mindmap, and journal store; the current mindful
 - `mm` — multiple-myeloma — The multiple myeloma research program: a workspace over the verifiably stack
 - `mm30` — mm30 — The MM30 meta-analysis pipeline (v7 line) that feeds the MM30 Shiny app
+- `model` — model — Shared typed data model: a proved Lean kernel and the experiments judging it
 - `mtorc3` — nguyen23 (mtorc3) — RNA-seq, phosphoproteomics and literature analyses for the Nguyen et al. mTORC3 CRISPR multiomics manuscript
 - `nodes` — nodes — A problem-agnostic knowledge substrate: typed markdown nodes
 - `ns` — natural-systems (natural-systems-v2) — Research on structure across representation, observation, scale, and coupling
@@ -39,6 +40,7 @@ to read one of them from anywhere.
 - `refs` — refs — Vocabulary identifiers pinned to releases: the reference layer above nodes
 - `relay` — relay — Harness adapters, hook dispatch, and a host-local live-agent registry
 - `sci` — science — The daily surface of verifiably: the layer people and agents use
+- `spike` — model-spike — Compare typed model kernels on provenance and historical replay
 - `sun` — sun — The heliophysics research program: a workspace over the verifiably stack
 - `tasks` — tasks — The file-based task tracker every project here uses
 - `tint` — tint — Paints task ids in their project's colour in terminal programs' output

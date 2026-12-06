@@ -112,7 +112,7 @@ the normal checks ([instruction assembly](docs/instruction-assembly.md)).
 - `bin/skill-sizes.py`: the skill inventory utility.
 - `hooks/claude-profile`: the `SessionStart` hook that puts a checkout's profile text in
   front of every Claude Code and Codex session ([profile delivery](docs/profile-delivery.md)).
-- `bin/lore`: the launcher for `lore profile …`, `lore context …`
+- `bin/lore`: the launcher for `lore profile …`, `lore pack …`, `lore specialist …`, `lore context …`
   ([context selection](docs/context-selection.md): live for Band change workers
   requesting global context, while interactive harnesses keep the full instructions)
   and the relay notice subscribers `lore hook profile-notice` and
@@ -120,7 +120,7 @@ the normal checks ([instruction assembly](docs/instruction-assembly.md)).
   notice through relay.
 - `bin/git-identity-check`: the commit identity guard the global git hook runs
   ([profile delivery](docs/profile-delivery.md#commit-identity-check)).
-- `docs/`: the four reference documents. Working documents (specs, plans, briefs) and
+- `docs/`: project reference documents. Working documents (specs, plans, briefs) and
   task records live in the records root (`tasks where` names it). The archived documents'
   history is in the records repository's lore directory; [AGENTS.md](AGENTS.md) says where
   to look up a commit id from before the 2026-10-27 or 2026-11-05 history rewrite.
@@ -131,7 +131,6 @@ the normal checks ([instruction assembly](docs/instruction-assembly.md)).
 ## Documentation
 
 - [Specialist packs](docs/specialist-packs.md) covers pack authoring, recipe pins, and the pack and specialist commands.
-
 - [Instruction formats](docs/instruction-formats.md): data model for the assembly catalog (`instructions/assembly.toml`, version 1), rule provenance sidecars, and the provenance manifest (`instructions/AGENTS.manifest.json`, version 2).
 - [Instruction assembly](docs/instruction-assembly.md): operations guide for building, refreshing, checking and auditing the delivered global instructions.
 - [Profile delivery](docs/profile-delivery.md): protocol for how `hooks/claude-profile` resolves and prints a checkout's profile fragment at session start.

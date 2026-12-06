@@ -68,7 +68,7 @@ is a warning, while broken bindings or uncovered obligations are fatal.
   initializes them.
 - `bin/skill-sizes.py`: the skill inventory utility.
 - `docs/`: the reference documents (`instruction-formats.md`, `profile-delivery.md`,
-  `instruction-assembly.md`, `context-selection.md`). Specs, plans, briefs and the
+  `instruction-assembly.md`, `context-selection.md`, `specialist-packs.md`). Specs, plans, briefs and the
   provenance audit live in the records root (`tasks where` names it), as do the 19
   documents archived from here (`git -C <records root> log --follow -- lore/docs/<path>`).
   Two history rewrites changed commit ids: a commit from before the 2026-11-05 rewrite

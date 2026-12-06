@@ -46,6 +46,7 @@ def load_text(resolution, store_override=None):
         for group, option, items in [
             ("topics", "--topic", [(t.name, _topic_summary(t, p.sources)) for t in p.topics]),
             ("skills", "--skill", p.skills.items()),
+            ("flows", "--flow", p.flows.items()),
             ("tools", "--tool", [(name, tool.description) for name, tool in p.tools.items()]),
         ]:
             if items:
@@ -83,17 +84,18 @@ def topic_text(resolution, pack, topic):
     return "\n".join(lines) + "\n"
 
 
-def skill_text(resolution, store, pack, skill, cache):
+def instruction_text(resolution, store, pack, kind, name, cache):
     p = _pinned(resolution, pack)
-    _item(p.pack.skills, skill, f"{pack} skills")
-    root = export_pack(store, p, cache) / "skills" / skill
+    entries = {"skill": p.pack.skills, "flow": p.pack.flows}[kind]
+    _item(entries, name, f"{pack} {kind}s")
+    root = export_pack(store, p, cache) / f"{kind}s" / name
     main = root / "SKILL.md"
     try:
         text = main.read_text(encoding="utf-8")
     except UnicodeError as error:
         raise PackError(f"{main}: {error}") from error
     files = [str(path) for path in sorted(root.rglob("*")) if path.is_file() and path != main]
-    return "\n".join([text.rstrip("\n"), f"skill files (pinned): {root}", *files]) + "\n"
+    return "\n".join([text.rstrip("\n"), f"{kind} files (pinned): {root}", *files]) + "\n"
 
 
 def tool_path(resolution, store, pack, tool, cache):

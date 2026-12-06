@@ -1,6 +1,7 @@
 """Read regular pack files from disk or immutable Git objects."""
 from dataclasses import dataclass
 from functools import cache
+from hashlib import sha1
 import os
 from pathlib import Path
 import stat
@@ -40,6 +41,40 @@ class WorkingTree:
             return target.read_bytes()
         except OSError as error:
             raise PackError(f"{path}: {error}") from error
+
+    def directories(self, prefix):
+        directory = self.root / prefix
+        if not directory.is_dir():
+            return set()
+        return {child.name for child in directory.iterdir() if child.is_dir()}
+
+    def tree_id(self, prefix):
+        # Hash raw working bytes, including untracked files, without touching an index.
+        def object_id(kind, data):
+            return sha1(kind + b" " + str(len(data)).encode() + b"\0" + data).digest()
+
+        def tree(directory):
+            entries = []
+            for path in directory.iterdir():
+                mode = path.lstat().st_mode
+                name = os.fsencode(path.name)
+                if stat.S_ISDIR(mode):
+                    oid = tree(path)
+                    if oid is None:  # Git does not track empty directories.
+                        continue
+                    git_mode, sort_key = b"40000", name + b"/"
+                elif stat.S_ISREG(mode):
+                    oid = object_id(b"blob", path.read_bytes())
+                    git_mode = b"100755" if mode & stat.S_IXUSR else b"100644"
+                    sort_key = name
+                else:
+                    raise PackError(f"{path}: expected a regular file or directory")
+                entries.append((sort_key, git_mode + b" " + name + b"\0" + oid))
+            if entries:
+                return object_id(b"tree", b"".join(data for _, data in sorted(entries)))
+            return None
+
+        return tree(self.root / prefix).hex()
 
     def list(self, prefix):
         if not relative(prefix):
@@ -88,6 +123,14 @@ class CommitReader:
                 raise PackError(f"{path}: only regular files and directories are supported")
             result[path] = GitEntry(mode, oid)
         return result
+
+    def directories(self, prefix):
+        raw = git(self.store, "ls-tree", "-dz", "--full-tree", "--name-only",
+                  self.commit, "--", prefix + "/")
+        return {os.fsdecode(path).rsplit("/", 1)[-1] for path in raw.split(b"\0") if path}
+
+    def tree_id(self, prefix):
+        return git(self.store, "rev-parse", "--verify", f"{self.commit}:{prefix}").decode().strip()
 
     def list(self, prefix):
         return sorted(self.entries(prefix))

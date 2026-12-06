@@ -19,6 +19,12 @@ File one task per gap in the pack store's project. Independent slices may run in
 
 A fresh session or subagent that did not write a statement verifies it against the source itself, using the scratch copy or fetching it again. A reading note alone cannot establish review. For a confirmed statement compute `lore pack digest DIR STATEMENT_ID` while it is sourced, then set `check: reviewed`, `by`, `date` and `digest`. Correct or remove unconfirmed statements and record which changed. If every cited source is an analysis or a person's statement, refer it to a person to confirm against the analysis record or with its speaker. Record that reviewer as `by: person:<name>`. Run the checker on the completed pack.
 
+## Adding or changing a flow
+
+When a document prescribes an order and says when to advance, declare it under `[flows.<name>]` with a description. Keep the flow in `flows/<name>/` and remove the skill it replaces. Resolve the flows checkout with `tasks resolve flows --json`. Read its `docs/flow-format.md` and invoke its `bin/flow-graph` by explicit path. Run `skill --flow DIR`, then `check --flow DIR` against the resulting directory. Stop on failure.
+
+Stage the checked flow directory, including deletions. From the store root, read its tree ID with `git rev-parse "$(git write-tree):packs/<pack>/flows/<name>"`. Record that ID as `passed_tree` under `[flow_checks.<name>]` in this build’s `BUILD.toml`. Run `lore pack check DIR` on the pack. Any later change to the flow requires a new check of the exact candidate tree.
+
 ## Build record
 
 Record the strategy, preceding store commit (or `none` for the first build), exclusions and whether they were kept, gaps and source IDs read. The seed table holds the original prompt and source identifiers. Each step names the work, session, model, start and end times. Put reading notes beside the record under `notes/<source-id>.md`. The completing commit identifies the resulting revision.

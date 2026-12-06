@@ -111,7 +111,7 @@ class _Composition:
         self.commits = set()
         self.packs = {}
         self.includes = {}
-        self.providers = {"skill": {}, "tool": {}}
+        self.providers = {"skill": {}, "flow": {}, "tool": {}}
 
     def verify_pin(self, commit):
         if commit not in self.commits:
@@ -131,7 +131,7 @@ class _Composition:
             pack = load_pack(at_commit(self.store, commit), path)
         except PackError as error:
             raise PackError(f"{self.store}@{commit}: {error}") from error
-        for kind, entries in (("skill", pack.skills), ("tool", pack.tools)):
+        for kind, entries in (("skill", pack.skills), ("flow", pack.flows), ("tool", pack.tools)):
             for key in entries:
                 provider = self.providers[kind].setdefault(key, name)
                 if provider != name:

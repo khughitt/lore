@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 
-from . import _format
+from . import _flows, _format
 from ._errors import PackError
 from ._reader import relative
 from ._sources import Source, parse_sources
@@ -22,6 +22,7 @@ class Pack:
     sources: dict[str, Source]
     topics: tuple[Topic, ...]
     skills: dict[str, str]
+    flows: dict[str, str]
     tools: dict[str, Tool]
     builds: tuple[str, ...]
 
@@ -103,7 +104,7 @@ def load_pack(reader, base):
         errors.append(f"{manifest}: name must match the pack directory {name}")
     if not _format.string(row.get("description")):
         errors.append(f"{manifest}: missing description")
-    for key in sorted(row.keys() - {"name", "description", "builds", "skills", "tools"}):
+    for key in sorted(row.keys() - {"name", "description", "builds", "skills", "flows", "tools"}):
         errors.append(f"{manifest}: unknown key {key}")
     source_path = f"{base}/sources.toml"
     sources = collect(lambda: parse_sources(reader.read(source_path), source_path), {})
@@ -130,6 +131,23 @@ def load_pack(reader, base):
             skill = path.removeprefix(f"{base}/skills/").removesuffix("/SKILL.md")
             if skill not in skills:
                 errors.append(f"{path}: undeclared skill")
+    flows = {key: entry["description"] for key, entry in _declarations(row, "flows", manifest, errors)}
+    flow_dirs = reader.directories(f"{base}/flows")
+    for key in sorted(flow_dirs - flows.keys()):
+        errors.append(f"{base}/flows/{key}: undeclared flow")
+    trees = set()
+    for key in flows:
+        directory = f"{base}/flows/{key}"
+        if key in skills:
+            errors.append(f"{manifest}: flow {key} also declared as a skill")
+        if key not in flow_dirs:
+            errors.append(f"{directory}: missing flow directory")
+            continue
+        try:
+            _flows.check_render(reader, directory, key, files)
+            trees.add((key, reader.tree_id(directory)))
+        except PackError as error:
+            errors.append(str(error))
     tools = {}
     for key, entry in _declarations(row, "tools", manifest, errors):
         path = entry.get("path")
@@ -141,6 +159,7 @@ def load_pack(reader, base):
     if not _format.strings(builds):
         errors.append(f"{manifest}: builds must be a list of build ids")
         builds = []
+    passes = set()
     for build in builds:
         if not relative(build) or "/" in build:
             errors.append(f"{manifest}: invalid build id {build!r}")
@@ -149,7 +168,10 @@ def load_pack(reader, base):
         record = collect(table, None, path)
         if record is not None:
             errors.extend(_build_errors(record, path, files, sources))
+            passes.update(collect(_flows.passing_trees, (), record, path))
+    for key, tree in sorted(trees - passes):
+        errors.append(f"{base}/flows/{key}: no passing build record for tree {tree}")
     if errors:
         raise PackError("\n".join(errors))
-    return Pack(name, row["description"], sources, tuple(topics), skills, tools, tuple(builds))
+    return Pack(name, row["description"], sources, tuple(topics), skills, flows, tools, tuple(builds))
 

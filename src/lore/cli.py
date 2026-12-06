@@ -39,7 +39,7 @@ def main(argv, env, cwd):
         sub.add_argument('--store', metavar='PATH')
     show.add_argument('--resolution', required=True)
     item = show.add_mutually_exclusive_group(required=True)
-    for option in ('--topic', '--skill', '--tool'):
+    for option in ('--topic', '--skill', '--flow', '--tool'):
         item.add_argument(option, metavar='PACK/ITEM')
     _context_parser(groups)
     args = parser.parse_args(argv)

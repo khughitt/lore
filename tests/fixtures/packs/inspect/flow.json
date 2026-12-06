@@ -1,0 +1,25 @@
+{
+  "schema": 3,
+  "flow": "inspect",
+  "title": "Inspect a widget",
+  "description": "Inspect a widget",
+  "entry": "measure",
+  "judges": ["reader"],
+  "prose": "flow.md",
+  "render": {"entry_max_bytes": 2000},
+  "nodes": [{
+    "id": "measure",
+    "title": "Measure",
+    "prose": "nodes/measure.md",
+    "deliver": "on-entry",
+    "produces": "A width",
+    "outcome_contract": {
+      "intended_outcome": "Determine the width",
+      "produced_artifact": "A measurement",
+      "expected_effect": "The width is known",
+      "verification_receipt": "A dated measurement"
+    },
+    "footprint": {"touches": [], "needs": []}
+  }],
+  "edges": []
+}

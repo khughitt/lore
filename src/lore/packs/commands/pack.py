@@ -12,6 +12,9 @@ def run_pack(args, cwd, env):
     root = (Path(cwd) / args.dir).resolve()
     try:
         pack = load_pack(working_tree(root.parent), root.name)
+        if args.command == "check":
+            for name in pack.flows:
+                print(f"flow {name}: fresh")
         if args.command == "digest":
             for topic in pack.topics:
                 for statement in topic.statements:

@@ -112,10 +112,12 @@ the normal checks ([instruction assembly](docs/instruction-assembly.md)).
 - `bin/skill-sizes.py`: the skill inventory utility.
 - `hooks/claude-profile`: the `SessionStart` hook that puts a checkout's profile text in
   front of every Claude Code and Codex session ([profile delivery](docs/profile-delivery.md)).
-- `bin/lore`: the launcher for `lore profile …`, `lore context …` (shadow-only context
-  selection, [context selection](docs/context-selection.md)) and the relay notice
-  subscribers `lore hook profile-notice` and `lore hook stale-notice`, which carry the
-  profile text and the stale-instructions notice through relay.
+- `bin/lore`: the launcher for `lore profile …`, `lore context …`
+  ([context selection](docs/context-selection.md): live for Band change workers
+  requesting global context, while interactive harnesses keep the full instructions)
+  and the relay notice subscribers `lore hook profile-notice` and
+  `lore hook stale-notice`, which carry the profile text and the stale-instructions
+  notice through relay.
 - `bin/git-identity-check`: the commit identity guard the global git hook runs
   ([profile delivery](docs/profile-delivery.md#commit-identity-check)).
 - `docs/`: the four reference documents. Working documents (specs, plans, briefs) and
@@ -133,7 +135,7 @@ the normal checks ([instruction assembly](docs/instruction-assembly.md)).
 - [Instruction formats](docs/instruction-formats.md): data model for the assembly catalog (`instructions/assembly.toml`, version 1), rule provenance sidecars, and the provenance manifest (`instructions/AGENTS.manifest.json`, version 2).
 - [Instruction assembly](docs/instruction-assembly.md): operations guide for building, refreshing, checking and auditing the delivered global instructions.
 - [Profile delivery](docs/profile-delivery.md): protocol for how `hooks/claude-profile` resolves and prints a checkout's profile fragment at session start.
-- [Context selection](docs/context-selection.md): data model and guide for the selection context, the applicability file, the selection record and the `lore context` commands (shadow only).
+- [Context selection](docs/context-selection.md): data model and guide for the selection context, the applicability file, the selection record and the `lore context` commands. Band change workers requesting global context are the live selection consumer; interactive harnesses keep receiving the full instructions.
 - [Retained item records](skills/references/retained-item-records.md): guide and data model (retention version 1) for worktree, scratch and off-tree evidence accounting at park and closeout.
 - [Skill guide](skills/README.md): layout and ownership of the skill corpus across lore, sibling guild checkouts, and the pinned submodules.
 - [Vendored tools](tools/README.md): ownership and update rules for files in `tools/` vendored from [ops](https://github.com/khughitt/ops).
@@ -141,3 +143,17 @@ the normal checks ([instruction assembly](docs/instruction-assembly.md)).
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Model and connections
+
+Lore assembles policy fragments into global instructions and records each rule's source in a manifest. Interactive harnesses receive the full instructions. Band change workers requesting global context receive a live selection. A checkout's profile adds guidance for its kind of project, and sessions can load skills or specialist recipes. Recipes pin pack trees. Local files in a recipe are read afresh on each load.
+
+| Project | Connection to lore |
+| --- | --- |
+| tasks | Lore reads project identities and profile assignments from the resolver. |
+| hq and relay | hq links instructions and skills into harness homes. Relay calls lore for session notices. |
+| band | Band supplies launch facts to lore's selector, verifies the selected bytes and records delivery. |
+| packs | Lore loads a specialist's pinned content from the pack store. |
+| ops | Lore vendors ops's checkers and family contract and applies its document-type standard in semantic reviews. |
+| flows | Lore's instructions direct agents to flows' gates and trial tools. |
+| obs | Lore specifies note formats, agents write notes to tasks, and obs parses those records. |

@@ -179,6 +179,19 @@
   allows that then succeeds continues it under the same approval. A plan or task does not
   split such a sequence into separate approvals as each step is reached.
 <!-- rule:e6d33b7f0a9f4c52a5f34f745ea2dc19 end -->
+<!-- rule:2a9504952fac4b83b913f1df27f5453d begin -->
+- A step queued for a later window (a quiet-host landing, an overnight run) pins what
+  was reviewed, not the base it was reviewed on: the reviewed change (a branch tip,
+  merged onto the base as it stands at run time) and the conditions that invalidate
+  it (a merge conflict, a failing focused check, base commits since review that touch
+  the paths the change touches or its validation depends on, which the request
+  names). Any of these stops the run under the rule above until the change is
+  reviewed again or the user decides; base commits that meet none of them are not a
+  parameter that differs, and the run proceeds. Only when the run needs a fixed base
+  does its request say so, and its park names the work that must not land meanwhile.
+  The park's next step says who runs it: an agent unattended, or a person who must
+  run or attend it; and whether it needs no other agent sessions open on the host.
+<!-- rule:2a9504952fac4b83b913f1df27f5453d end -->
 <!-- rule:1f37e3afebdd433a9ccaa2970cde7289 begin -->
 - A turn is the work since the user's last message, your subagents' work included; a
   session you launch from the shell (`claude -p`, `codex exec`, a dispatched worker or

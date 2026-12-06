@@ -1157,6 +1157,7 @@ to read one of them from anywhere.
 - `flows` — flows — Agent flows: task states, gates, evidence, and the tools that judge them
 - `forge` — forge — Make familiar pet themes by picking images; the forgemaster fills in the rest
 - `glean` — glean — Finds and retrieves the Google Photos a local photo collection is missing
+- `grain` — grain — An audio granular synthesis VST plugin
 - `gso` — gene-set-opt — Collapse redundant gene sets into weighted, non-redundant representations
 - `hostkit` — hostkit — Host primitives: storage, process budgets, links, and Git index recovery
 - `hq` — hq — Harness homes, declared links, settings, and session-state hygiene
@@ -1189,6 +1190,7 @@ to read one of them from anywhere.
 - `tui` — tasks-tui — A keyboard-driven terminal front end for the tasks tracker
 - `vdocs` — docs (verifiably-docs) — The verifiably ecosystem's front door: its goal, overview, and repository map
 - `wali` — wali — Wallpaper switcher with per-image ratings and the Noctalia wali panel
+- `yabridge` — yabridge — Debugging and fixes for yabridge issues met in day-to-day Bitwig use
 
 Retired: `forge1` (familiar-forge, 2026-11-08) → `forge`; `mind3` (mindful v3, 2026-10-04) → `mind6`.
 

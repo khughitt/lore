@@ -661,7 +661,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 7b353adcd3af1de6) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 7b353adcd3af1de6. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 7b353adcd3af1de6 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 41bef8fe1468c278) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 41bef8fe1468c278. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 41bef8fe1468c278 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -851,10 +851,6 @@ output itself.
 
 ## Shell
 
-- Claude Code's Bash tool runs bash (`CLAUDE_CODE_SHELL` in its settings); Codex's
-  shell tool runs the login shell, zsh. Under zsh an unquoted word starting with `=`
-  (`echo ===`) or a glob that matches nothing (`--include=*.py`) fails the whole
-  command line: quote them (`echo '==='`, `--include='*.py'`).
 - `tasks root <task-id>` takes a full task id and prints the registered root of its
   project (`--pretty` for the bare path); it refuses a bare prefix. To find a project
   by prefix, read `tasks projects --paths --pretty`, or the `root` field of its default
@@ -898,15 +894,6 @@ Two note shapes are read by obs's outcome measures; write them as plain
   cannot be verified, record the harness alone without guessing; keep human
   reviews labelled `human`. Use the harness id (`codex`, `claude-code`), never
   placeholders such as `unknown`, `unverified` or `unrecorded`, as a reviewer value.
-  A Codex session that performed a review reads its own
-  identity (never on another session's behalf), in the turn that performed it with a
-  fresh command (never a terminal left from an earlier turn):
-  `timeout 2 relay model --harness codex --pretty` prints `codex/<model>` when
-  verified and `codex` otherwise. Copy the printed value; when the command exits
-  non-zero or times out, the value is `codex`. Whenever it is bare `codex`, name the
-  stderr reason or the exit status in the review, or for a self-review in a separate
-  task note, never in the `review:` note. A reviewer copies that value into the
-  `review:` note it writes and states it in its review.
   `n` counts from 1 per task and artifact; a re-review after a revision is the next
   round; a short acceptance is still a round. The flow `verified` gate stays a
   disposition record, not a round.

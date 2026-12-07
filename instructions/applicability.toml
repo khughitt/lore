@@ -226,6 +226,7 @@ note = "\"When a target or reviewed repository's root AGENTS.md cites a code gui
 rule_sha256 = "aac4d32729b440411c74e34f9d9c15b63bb3d0c1f5d85536074fed28a9d23e63"
 
 [rule.48ef50fb32d24e7fa13b92a69affc29b]  # Full-suite route
+reviewed = "bb6fd5c316bcc00d0a98c8ddde0830b8488ecf0585da21225b2a250e2509f5d9"
 any = [
   { when = [{ fact = "target.test_policy", in = ["broad"] }] },
   { when = [{ fact = "actor.harness", not_in = ["claude-code"] }] },
@@ -234,6 +235,7 @@ note = "\"Under effective broad policy\"."
 rule_sha256 = "497ad91fafc7f08460f41bea3fe901461eaeb57c43260259e0bdd2bc63d7ed25"
 
 [rule.da431a1b3ac14c21800cb5488031d7e8]  # Use the test front door
+reviewed = "11fd656736bd565abcd9b276680fff38f1d3c4553abcbb1817e4bb7bcc573b4a"
 any = [
   { when = [{ fact = "target.test_front_door", eq = true }] },
   { when = [{ fact = "actor.harness", not_in = ["claude-code"] }] },
@@ -242,6 +244,7 @@ note = "\"In a project with the test front door (a justfile with test-fast)\"."
 rule_sha256 = "84c400f1f675a17cd529a87a5c5c80b051ef6b8e6f63f9eb61319ea26da289b6"
 
 [rule.6d4b70ba6bee49de980520cbdeab198e]  # Cap local test and build fan-out with host-budget
+reviewed = "7d34861f5f4e788311c1d2613c72c94e33560749bba96fae694c6fa9397d2083"
 any = [
   { when = [{ fact = "host.host_budget", eq = true }] },
   { when = [{ fact = "actor.harness", not_in = ["claude-code"] }] },
@@ -252,6 +255,7 @@ rule_sha256 = "fc6893129d550b7b24a709f1d2479f15376432193e4874ac6ffd8d39eea56072"
 # --- Actor mechanics
 
 [rule.5b1c2e9a734c498fb8285b1eb1cba9cf]  # Shell syntax boundaries
+reviewed = "19466d673abd66100380444a4c461fce35f95d56a3be5ee2ab442ee408a97a77"
 any = [
   { when = [{ fact = "actor.shell", in = ["zsh"] }] },
   { when = [{ fact = "actor.harness", not_in = ["claude-code"] }] },
@@ -275,10 +279,12 @@ note = "The lead-in sentence above the two note shapes; selected whenever either
 rule_sha256 = "c25bb56ecb88cf1b207a3e53352e0b29e84c63dfae7452ca167fdf5c8a3b8951"
 
 [rule.c7937306f4db45d889f8b03b97b7424a]
+reviewed = "5284201e3d663467e812905e32ef2f820bc951e0ba030826ca177e00c6c12448"
 when = [{ fact = "actor.harness", not_in = ["claude-code"] }]
 rule_sha256 = "dc1f2839233a4cf22b452678b2ae2ccae583480020e2cbd3241e8eddf4cc7e8f"
 
 [rule.052641cffa3e43758375236e05e88190]
+reviewed = "cbfa4ab6e076a0a1b26e6a4f6846aef3bfe33056a03dde96c615532da9e2ee76"
 any = [
   { when = [{ fact = "target.test_policy", in = ["broad"] }] },
   { when = [{ fact = "actor.harness", not_in = ["claude-code"] }] },
@@ -286,6 +292,7 @@ any = [
 rule_sha256 = "ef39fdc5e35bc4273bec9017caeded02a917ea25a8f050d9b024ef83aa5847d3"
 
 [rule.25fa8a1b31964bcc8bd40188a27c41f4]
+reviewed = "09cce5c7dc139f1a36ef7631150fa0a1396bb2ceffc0d71d9edc11713191695f"
 any = [
   { when = [{ fact = "target.test_policy", in = ["off"] }] },
   { when = [{ fact = "actor.harness", not_in = ["claude-code"] }] },

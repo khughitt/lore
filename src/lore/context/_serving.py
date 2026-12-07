@@ -4,11 +4,15 @@ import json
 from pathlib import Path
 import re
 
+from lore._configuration import ProfileError
+from lore._tasks import query
+
+from . import _git
 from ._applicability import parse
-from ._corpus import ARTIFACT, Corpus
+from ._corpus import APPLICABILITY, ARTIFACT, MANIFEST, Corpus, from_bytes, read_view
 from ._errors import ContextError
 from ._facts import load_context
-from ._homes import generation_id, home_inputs, input_hashes, render_home, sha256
+from ._homes import generation_id, home_inputs, home_path, input_hashes, render_home, sha256
 from ._selection import Decision, decide
 
 LIMIT = 9000
@@ -24,6 +28,7 @@ class Served:
     manifest: dict
     corpus: Corpus
     home_context: bytes
+    revision: str | None = None
 
     @property
     def entries(self):
@@ -100,10 +105,11 @@ def verify(served):
 
 
 def recovery_line(root_text, detail):
-    where = (
-        f'`{_bounded(Path(root_text) / ARTIFACT, 4096 + len(ARTIFACT) + 1)}`' if root_text is not None
-        else '`instructions/AGENTS.md` in the registered lore checkout (`tasks resolve lore --json`, `results[0].root`)'
-    )
+    where = '`instructions/AGENTS.md` in the registered lore checkout (`tasks resolve lore --json`, `results[0].root`)'
+    if root_text is not None:
+        path = str(Path(root_text) / ARTIFACT)
+        if units(str(root_text)) <= 4096 and len(path.splitlines()) == 1 and '`' not in path:
+            where = f'`{path}`'
     return f'Checkout rules unavailable — {_bounded(detail, DETAIL_LIMIT)}. Read the full instructions at {where}.\n'
 
 
@@ -168,3 +174,85 @@ def check_home_sizes(root, view):
             if size > LIMIT:
                 found.append(f'{home} checkout {case} block is {size} UTF-16 code units, exceeding {LIMIT}')
     return found
+
+
+class GenerationMissing(ContextError):
+    """A generation could not be located in the registered checkout's history."""
+
+
+def registered_root(env):
+    try:
+        row = query(['resolve', 'lore', '--json'], env, timeout=2)['results'][0]
+    except ProfileError as error:
+        raise ContextError(f'cannot resolve the registered lore root: {error}') from None
+    if row['status'] != 'resolved' or row['prefix'] != 'lore' or not Path(row['root']).is_dir():
+        raise ContextError('registered lore root is unavailable')
+    return Path(row['root'])
+
+
+def validate_lookup(home, generation):
+    home_path(home, '.manifest.json')
+    if generation is not None and not re.fullmatch(r'[0-9a-f]{16}', generation):
+        raise ContextError(f'invalid generation {generation!r}; expected 16 lowercase hexadecimal digits')
+
+
+def _manifest(raw, home):
+    try:
+        value = json.loads(raw)
+    except (UnicodeError, ValueError) as error:
+        raise ContextError(f'home manifest is not JSON: {error}') from None
+    generation = value.get('generation') if isinstance(value, dict) else None
+    if not isinstance(generation, str) or value.get('home') != home:
+        raise ContextError(f'invalid home manifest for {home}')
+    return value
+
+
+def _load_generation(home, manifest, read, revision=None):
+    corpus = from_bytes(read(ARTIFACT), read(MANIFEST), read(APPLICABILITY, required=False))
+    raw = read(home_path(home, '.json'), required=False) or b''
+    return Served(manifest['generation'], manifest, corpus, raw, revision)
+
+
+def _git_read(root, revision, path, *, required=True):
+    result = _git.run(root, 'show', f'{revision}:{path}')
+    if result.returncode == 0:
+        return result.stdout
+    if not required and b'does not exist in' in result.stderr:
+        return None
+    raise ContextError(f'cannot read {path} at {revision[:12]}')
+
+
+def resolve(root, home, generation=None):
+    """Use a working generation or the newest historical manifest that records the requested id."""
+    validate_lookup(home, generation)
+    manifest_path = home_path(home, '.manifest.json')
+
+    def working(path, *, required=True):
+        return read_view(root, path, 'working', required=required)
+
+    try:
+        current = _manifest(working(manifest_path), home)
+    except ContextError:
+        if generation is None:
+            raise
+    else:
+        if generation is None or current['generation'] == generation:
+            return _load_generation(home, current, working)
+
+    try:
+        log = _git.run(root, 'log', '--format=%H', '--', manifest_path)
+        if log.returncode:
+            raise ContextError('git log could not read home manifest history')
+        for revision in log.stdout.decode('ascii').splitlines():
+            raw = _git_read(root, revision, manifest_path, required=False)
+            if raw is None:  # The path history includes deletion commits.
+                continue
+            manifest = _manifest(raw, home)
+            if manifest['generation'] == generation:
+                def historical(path, *, required=True):
+                    return _git_read(root, revision, path, required=required)
+
+                return _load_generation(home, manifest, historical, revision)
+    except (ContextError, OSError, UnicodeError) as error:
+        raise GenerationMissing(f'cannot read generation {generation}: {error}') from None
+    raise GenerationMissing(f'unknown generation {generation} for {home}')

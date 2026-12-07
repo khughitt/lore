@@ -56,9 +56,9 @@ def _unrelated(warning, row, args):
     return PREFIX.fullmatch(prefix) is not None and prefix not in required
 
 
-def query(args, env):
+def query(args, env, *, timeout=5):
     try:
-        result = subprocess.run(['tasks', *args], env=env, capture_output=True, text=True, timeout=5)
+        result = subprocess.run(['tasks', *args], env=env, capture_output=True, text=True, timeout=timeout)
         if result.returncode:
             raise ProfileError(f"tasks {' '.join(args)}: {result.stderr.strip() or result.returncode}")
         data = json.loads(result.stdout)

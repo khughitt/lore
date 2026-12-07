@@ -8,13 +8,16 @@ from lore.terminal_report import report_table
 
 from . import _applicability, check, select_text
 from ._band_shadow import render, report
+from ._checkout import checkout_facts, label
 from ._corpus import APPLICABILITY, load
 from ._errors import ContextError
 from ._git import EXECUTING_ROOT
 from ._homes import write_homes
+from ._record import build_record, selector_identity
+from ._serving import recovery_line, registered_root, resolve, serve, validate_lookup
 
 
-def run(args, cwd, root=EXECUTING_ROOT):
+def run(args, cwd, root=EXECUTING_ROOT, *, env=None):
     """Relative path arguments resolve against cwd, the caller's directory."""
     for name in ('context', 'record', 'attempts', 'fixture'):
         value = getattr(args, name, None)
@@ -32,6 +35,8 @@ def run(args, cwd, root=EXECUTING_ROOT):
             return _check(root)
         if args.command == 'approve':
             return _approve(root, args.rules)
+        if args.command == 'checkout-rules':
+            return _checkout_rules(args, cwd, env)
         if args.command == 'shadow-band':
             return _shadow_band(root, args)
     except ContextError as error:
@@ -105,4 +110,27 @@ def _approve(root, rule_ids):
 def _shadow_band(root, args):
     data = report(args.attempts, args.fixture, root)
     sys.stdout.write(json.dumps(data, indent=2) + '\n' if args.json else render(data))
+    return 0
+
+
+def _checkout_rules(args, cwd, env):
+    validate_lookup(args.home, args.generation)
+    path = pathlib.Path(cwd) / args.path
+    if not path.is_dir():
+        raise ContextError(f'checkout path is not a directory: {path}')
+    root = registered_root(env)
+    try:
+        candidate = resolve(root, args.home, args.generation)
+        facts = checkout_facts(path, env)
+        result = serve(candidate, facts, label(facts, path), root=root)
+    except (ContextError, OSError, UnicodeError) as error:
+        sys.stdout.write(recovery_line(root, error))
+        return 2
+    if result.recovery or not args.json:
+        sys.stdout.write(result.text)
+        return 2 if result.recovery else 0
+    record = build_record('live', result.context, candidate.corpus, result.decisions, result.text.encode(),
+                          selector_identity(EXECUTING_ROOT))
+    record.update(served_generation=candidate.generation, served_revision=candidate.revision, facts=facts)
+    sys.stdout.write(json.dumps(record, indent=2) + '\n')
     return 0

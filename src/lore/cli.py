@@ -58,7 +58,7 @@ def main(argv, env, cwd):
         # Imported here: the hook and profile groups run in every session and must not load,
         # or be broken by, the selection package.
         from .context import _commands
-        return _commands.run(args, cwd)
+        return _commands.run(args, cwd, env=env)
     if args.command == 'list':
         return _list(args.json, env)
     try:
@@ -95,6 +95,11 @@ def _context_parser(groups):
     explain.add_argument('--shadow', action='store_true')
     commands.add_parser('check', help='validate the applicability file and the empty-context invariant')
     commands.add_parser('homes', help='write selected home files and their manifests')
+    lookup = commands.add_parser('checkout-rules', help='print checkout rules for a home generation')
+    lookup.add_argument('--home', default='claude', metavar='NAME')
+    lookup.add_argument('--generation', metavar='ID')
+    lookup.add_argument('--path', default='.', metavar='DIR')
+    lookup.add_argument('--json', action='store_true')
     approve = commands.add_parser('approve', help='write reviewed digests for user-approved entries')
     approve.add_argument('rules', nargs='+', metavar='RULE_ID')
     band = commands.add_parser('shadow-band', help="what band's pi worker would receive, per recorded attempt")

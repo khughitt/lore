@@ -18,6 +18,14 @@ class Case:
     params: dict
     expected: dict | None
     refuses: str | None
+    check: str | None = None
+
+
+@dataclass(frozen=True)
+class ExercisedRecord:
+    digest: str
+    runtime: tuple[str, ...]
+    versions: dict[str, str] | None = None
 
 
 def _children(reader, path):
@@ -101,21 +109,32 @@ def _refusal(reader, path):
 def _case(reader, path, name, component, types):
     _require_kind(reader, path, "directory")
     entries = _children(reader, path)
-    extras = entries - {"inputs", "params.toml", "expected", "refuses"}
+    if "check" in entries and component.kind != "tool":
+        raise PackError(f"{path}/check: check assertions apply only to tools; transforms use expected/")
+    allowed = {"inputs", "params.toml", "expected", "refuses", "check"} if component.kind == "tool" else {
+        "inputs", "params.toml", "expected", "refuses"}
+    extras = entries - allowed
     if extras:
         raise PackError(f"{path}: unknown entries {', '.join(sorted(extras))}")
-    if len(entries & {"expected", "refuses"}) != 1:
-        raise PackError(f"{path}: expected exactly one of expected/ and refuses")
-    success = "expected" in entries
+    outcomes = entries & ({"expected", "refuses", "check"} if component.kind == "tool" else {"expected", "refuses"})
+    if len(outcomes) != 1:
+        options = "expected/, refuses or check" if component.kind == "tool" else "expected/ and refuses"
+        raise PackError(f"{path}: expected exactly one of {options}")
+    success = "expected" in entries or "check" in entries
     required = {key for key, port in component.inputs.items() if success and not port.get("optional")}
     inputs = _ports(reader, path + "/inputs", component.inputs, types, required, success)
     params = _params(reader, path + "/params.toml", component.params, success)
-    if success:
+    if "expected" in entries:
         expected = _ports(reader, path + "/expected", component.outputs, types, set(component.outputs), True)
         if not expected:
             raise PackError(f"{path}/expected: empty directory cannot be represented in Git")
-        return Case(name, inputs, params, expected, None)
-    return Case(name, inputs, params, None, _refusal(reader, path + "/refuses"))
+        return Case(name, inputs, params, expected, None, None)
+    if "check" in entries:
+        check_path = path + "/check"
+        if not reader.executable(check_path):
+            raise PackError(f"{check_path}: check must be a regular executable file")
+        return Case(name, inputs, params, None, None, check_path)
+    return Case(name, inputs, params, None, _refusal(reader, path + "/refuses"), None)
 
 
 def load_cases(reader, base, callables, types):
@@ -146,7 +165,7 @@ def _digest_declaration(component):
     return component.declaration
 
 
-def exercise_digest(reader, base, component, types, type_declarations):
+def exercise_digest(reader, base, component, types, type_declarations, sources):
     referenced = {port["type"] for ports in (component.inputs, component.outputs) for port in ports.values()}
     paths = {component.path}
     paths.update(types[name].schema for name in referenced if types[name].schema is not None)
@@ -156,6 +175,13 @@ def exercise_digest(reader, base, component, types, type_declarations):
         "types": {name: type_declarations[name] for name in referenced},
         "files": [[path, sha256(reader.read(f"{base}/{path}")).hexdigest()] for path in sorted(paths)],
     }
+    wrapped = sorted({step["library"] for step in component.wraps})
+    if wrapped:
+        record["libraries"] = {
+            lib: {"id": sources[lib].id, "kind": sources[lib].kind,
+                  "title": sources[lib].title, "fields": sources[lib].fields}
+            for lib in wrapped
+        }
     data = json.dumps(record, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
     try:
         return sha256(data.encode("utf-8")).hexdigest()
@@ -170,12 +196,20 @@ def build_records(record, path):
     records = {}
     for name, entry in entries.items():
         where = f"{path}: exercised.{name}"
-        if not _format.name(name) or not isinstance(entry, dict) or set(entry) != {"digest", "runtime"}:
-            raise PackError(f"{where}: expected a named table with digest and runtime")
+        if (not _format.name(name) or not isinstance(entry, dict)
+                or not ({"digest", "runtime"} <= entry.keys() <= {"digest", "runtime", "versions"})):
+            raise PackError(f"{where}: expected a named table with digest, runtime and optional versions")
         digest = entry["digest"]
         if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
             raise PackError(f"{where}.digest: expected a lowercase SHA-256 digest")
         if not _format.strings(entry["runtime"]):
             raise PackError(f"{where}.runtime: expected a list of nonempty version strings")
-        records[name] = (digest, tuple(entry["runtime"]))
+        versions = None
+        if "versions" in entry:
+            raw_versions = entry["versions"]
+            if (not isinstance(raw_versions, dict) or not raw_versions
+                    or not all(_format.name(k) and _format.string(v) for k, v in raw_versions.items())):
+                raise PackError(f"{where}.versions: expected a nonempty table mapping source IDs to versions")
+            versions = dict(raw_versions)
+        records[name] = ExercisedRecord(digest, tuple(entry["runtime"]), versions)
     return records

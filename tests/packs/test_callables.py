@@ -3,7 +3,16 @@ import pytest
 
 from lore.packs._errors import PackError
 from lore.packs._reader import working_tree
+from lore.packs._sources import Source
 from .conftest import put
+
+
+SOURCES = {
+    "bioc-affy": Source("bioc-affy", "software", "affy", {"package": "affy", "version": "1.92.0", "document": "vignette"}),
+    "bioc-aqm": Source("bioc-aqm", "software", "arrayQualityMetrics",
+                       {"package": "arrayQualityMetrics", "version": "3.70.0", "document": "vignette"}),
+    "paper": Source("paper", "publication", "Paper", {"doi": "10.1000/p"}),
+}
 
 
 @pytest.fixture
@@ -13,7 +22,7 @@ def parse(tmp_path):
     reader = working_tree(tmp_path)
 
     def declarations(**row):
-        return parse_callables(reader, "pack", row, {"table": object()}, {"count-1"})
+        return parse_callables(reader, "pack", row, {"table": object(), "dir": object()}, {"count-1"}, SOURCES)
 
     return declarations
 
@@ -23,7 +32,7 @@ def transform(**changes):
 
 
 def tool(**changes):
-    return transform(reproducible=False, effects=[], **changes)
+    return transform(**({"reproducible": False, "effects": []} | changes))
 
 
 def test_transform_and_tool_signatures(parse):
@@ -134,3 +143,94 @@ type = "counts"
     assert "count" in load_pack(at_commit(root, commit), "packs/widgets").transforms
     with pytest.raises(PackError, match="executable"):
         load_pack(disk, "packs/widgets")
+
+
+def test_wraps_on_tool_and_transform_with_effect_attribution(parse):
+    qc = tool(
+        needs=["Rscript"],
+        repeat="safe",
+        inputs={"arrays": {"type": "dir"}, "samples": {"type": "table"}},
+        params={"group": {"type": "string", "description": "Grouping column", "default": "group"}},
+        outputs={"report": {"type": "dir"}},
+        wraps=[
+            {"step": "read", "library": "bioc-affy", "call": "affy::ReadAffy",
+             "takes": {"celfile.path": "arrays", "phenoData": "samples"}},
+            {"step": "render", "library": "bioc-aqm", "call": "arrayQualityMetrics::arrayQualityMetrics",
+             "takes": {"expressionset": "read", "outdir": "report", "intgroup": "group"},
+             "fixes": {"do.logtransform": "TRUE", "force": "FALSE"}},
+        ],
+        effects=[
+            {"kind": "writes", "target": "R temp directory", "by": "render"},
+            {"kind": "reads", "target": "local config", "when": "fallback", "by": "script"},
+        ],
+    )
+    norm = transform(
+        needs=["Rscript"],
+        inputs={"arrays": {"type": "dir"}},
+        outputs={"matrix": {"type": "table"}},
+        wraps=[
+            {"step": "read", "library": "bioc-affy", "call": "affy::ReadAffy",
+             "takes": {"celfile.path": "arrays"}, "output": "matrix"},
+        ],
+    )
+    transforms, tools = parse(transforms={"norm": norm}, tools={"qc-report": qc})
+    assert len(tools["qc-report"].wraps) == 2
+    assert tools["qc-report"].effects[0]["by"] == "render"
+    assert tools["qc-report"].effects[1]["by"] == "script"
+    assert transforms["norm"].wraps[0]["output"] == "matrix"
+
+
+@pytest.mark.parametrize("wraps,reason", [
+    ([], "wraps"),
+    (["not-a-table"], "wraps"),
+    ([{"step": "read", "library": "bioc-affy"}], "call"),
+    ([{"step": "read", "library": "bioc-affy", "call": "f", "extra": "x"}], "extra"),
+    ([{"step": "Read", "library": "bioc-affy", "call": "f", "output": "report"}], "step"),
+    ([{"step": "script", "library": "bioc-affy", "call": "f", "output": "report"}], "step"),
+    ([{"step": "out", "library": "bioc-affy", "call": "f", "output": "report"}], "step"),
+    ([{"step": "versions", "library": "bioc-affy", "call": "f", "output": "report"}], "step"),
+    ([{"step": "arrays", "library": "bioc-affy", "call": "f", "output": "report"}], "step"),
+    ([{"step": "read", "library": "bioc-affy", "call": "f"},
+      {"step": "read", "library": "bioc-aqm", "call": "g", "output": "report"}], "read"),
+    ([{"step": "read", "library": "missing", "call": "f", "output": "report"}], "missing"),
+    ([{"step": "read", "library": "paper", "call": "f", "output": "report"}], "software"),
+    ([{"step": "read", "library": "bioc-affy", "call": "   ", "output": "report"}], "call"),
+    ([{"step": "read", "library": "bioc-affy", "call": "f", "takes": "arrays", "output": "report"}], "takes"),
+    ([{"step": "read", "library": "bioc-affy", "call": "f", "takes": {"": "arrays"}, "output": "report"}], "takes"),
+    ([{"step": "read", "library": "bioc-affy", "call": "f", "takes": {"x": "unknown"}, "output": "report"}], "unknown"),
+    ([{"step": "read", "library": "bioc-affy", "call": "f", "takes": {"x": "read"}, "output": "report"}], "read"),
+    ([{"step": "read", "library": "bioc-affy", "call": "f", "takes": {"x": "later"}},
+      {"step": "later", "library": "bioc-aqm", "call": "g", "output": "report"}], "later"),
+    ([{"step": "read", "library": "bioc-affy", "call": "f", "fixes": "TRUE", "output": "report"}], "fixes"),
+    ([{"step": "read", "library": "bioc-affy", "call": "f", "fixes": {"x": True}, "output": "report"}], "fixes"),
+    ([{"step": "read", "library": "bioc-affy", "call": "f", "fixes": {"x": ""}, "output": "report"}], "fixes"),
+    ([{"step": "read", "library": "bioc-affy", "call": "f",
+       "takes": {"x": "arrays"}, "fixes": {"x": "TRUE"}, "output": "report"}], "both"),
+    ([{"step": "read", "library": "bioc-affy", "call": "f", "output": "missing"}], "missing"),
+    ([{"step": "read", "library": "bioc-affy", "call": "f", "takes": {"x": "arrays"}}], "report"),
+])
+def test_wraps_rejects_invalid_wiring(parse, wraps, reason):
+    candidate = tool(inputs={"arrays": {"type": "dir"}}, outputs={"report": {"type": "dir"}}, wraps=wraps)
+    with pytest.raises(PackError) as error:
+        parse(tools={"qc": candidate})
+    assert "qc" in str(error.value) and reason in str(error.value)
+
+
+@pytest.mark.parametrize("effect,reason", [
+    ({"kind": "writes", "target": "temp"}, "by"),
+    ({"kind": "writes", "target": "temp", "by": "unknown"}, "unknown"),
+    ({"kind": "writes", "target": "temp", "by": "arrays"}, "arrays"),
+    ({"kind": "writes", "target": "temp", "by": 1}, "by"),
+])
+def test_wrapped_tool_requires_valid_effect_by(parse, effect, reason):
+    candidate = tool(
+        inputs={"arrays": {"type": "dir"}},
+        outputs={"report": {"type": "dir"}},
+        wraps=[{"step": "read", "library": "bioc-affy", "call": "affy::ReadAffy",
+                "takes": {"celfile.path": "arrays"}, "output": "report"}],
+        effects=[effect],
+        repeat="safe",
+    )
+    with pytest.raises(PackError) as error:
+        parse(tools={"qc": candidate})
+    assert "qc" in str(error.value) and reason in str(error.value)

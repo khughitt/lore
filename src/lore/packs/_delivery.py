@@ -21,16 +21,30 @@ def _topic_summary(topic, sources):
             f"by source kind: {counts}; {len(topic.questions)} open questions)")
 
 
-def _tool_summary(tool):
+def _callable_status(pack, name):
+    return "exercised" if name in pack.exercised else "declared"
+
+
+def _tool_summary(pack, name, tool):
     kinds = ", ".join(dict.fromkeys(effect["kind"] for effect in tool.effects))
     details = [tool.description, kinds or "no effects"]
     if not tool.reproducible:
         details.append("not reproducible")
-    return " — ".join([*details, "declared"])
+    return " — ".join([*details, _callable_status(pack, name)])
 
 
-def _transform_status(pack, name):
-    return "exercised" if name in pack.exercised else "declared"
+def _wrap_line(step, sources):
+    source = sources[step["library"]]
+    lib = f"{step['library']}: {source.fields['package']} {source.fields['version']}"
+    parts = []
+    if step.get("takes"):
+        parts.append("takes " + ", ".join(f"{k}={v}" for k, v in step["takes"].items()))
+    if step.get("fixes"):
+        parts.append("fixes " + ", ".join(f"{k}={v}" for k, v in step["fixes"].items()))
+    if "output" in step:
+        parts.append(f"output {step['output']}")
+    suffix = " — " + "; ".join(parts) if parts else ""
+    return f"- step {step['step']}: {step['call']} (library {lib}){suffix}"
 
 
 def load_text(resolution, store_override=None):
@@ -68,10 +82,10 @@ def load_text(resolution, store_override=None):
             ("skills", "--skill", p.skills.items()),
             ("flows", "--flow", p.flows.items()),
             ("transforms", "--transform", [
-                (name, f"{item.description} — {_transform_status(p, name)}")
+                (name, f"{item.description} — {_callable_status(p, name)}")
                 for name, item in p.transforms.items()
             ]),
-            ("tools", "--tool", [(name, _tool_summary(tool)) for name, tool in p.tools.items()]),
+            ("tools", "--tool", [(name, _tool_summary(p, name, tool)) for name, tool in p.tools.items()]),
         ]:
             if items:
                 lines.append(group + ":")
@@ -158,18 +172,23 @@ def callable_text(resolution, store, pack, kind, name, cache):
     usage.extend(["--out", "DIR"])
     lines = [f"{kind} {pack}/{name}: {item.description}", f"path: {path}",
              "usage: " + shlex.join(usage), "--out DIR must be an existing empty directory.", *ports,
-             "needs: " + (", ".join(item.needs) or "none"),
-             "evidence: " + (", ".join(item.evidence) or "none")]
+             "needs: " + (", ".join(item.needs) or "none")]
+    if item.wraps:
+        lines.append("wraps:")
+        lines.extend(_wrap_line(step, p.sources) for step in item.wraps)
+    lines.append("evidence: " + (", ".join(item.evidence) or "none"))
     if kind == "tool":
         lines.append(f"reproducible: {json.dumps(item.reproducible)}")
         for effect in item.effects:
             condition = effect.get("when")
-            when = f"when {condition}" if condition else "every run"
-            lines.append(f"effect: {effect['kind']} {effect['target']} ({when})")
+            qualifiers = [f"when {condition}" if condition else "every run"]
+            if "by" in effect:
+                qualifiers.append(f"by {effect['by']}")
+            lines.append(f"effect: {effect['kind']} {effect['target']} ({'; '.join(qualifiers)})")
         if not item.effects:
             lines.append("effects: none")
         lines.append("repeat: " + (item.repeat or "unspecified"))
-        lines.append("status: declared")
+        lines.append(f"status: {_callable_status(p, name)}")
     else:
-        lines.extend(["boundary: confined and reproducible", f"status: {_transform_status(p, name)}"])
+        lines.extend(["boundary: confined and reproducible", f"status: {_callable_status(p, name)}"])
     return "\n".join(lines) + "\n"

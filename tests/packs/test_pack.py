@@ -110,3 +110,79 @@ def test_current_receipt_reports_each_declared_runtime(tmp_path):
         stream.write(f'\n[exercised.greet]\ndigest="{digest}"\nruntime=[]\n')
     with pytest.raises(PackError, match="runtime"):
         load_pack(reader, "packs/widgets")
+
+
+def test_wrapped_tool_exercised_and_extra_version_staleness(tmp_path):
+    base = write_pack(tmp_path)
+    with (base / "sources.toml").open("a") as out:
+        out.write('''
+[extra-lib]
+kind = "software"
+title = "Extra"
+package = "extra"
+version = "2.0"
+document = "Manual"
+''')
+    with (base / "PACK.toml").open("a") as out:
+        out.write('''
+[types.report]
+description = "HTML report"
+format = "directory"
+[tools.qc]
+description = "QC wrapper"
+path = "tools/count"
+needs = []
+reproducible = false
+repeat = "safe"
+[tools.qc.outputs.report]
+type = "report"
+[[tools.qc.wraps]]
+step = "render"
+library = "manual"
+call = "w::render"
+takes = { outdir = "report" }
+[[tools.qc.effects]]
+kind = "writes"
+target = "temp dir"
+by = "render"
+''')
+    case = base / "cases/qc/basic"
+    case.mkdir(parents=True)
+    check = case / "check"
+    check.write_text("#!/bin/sh\nexit 0\n")
+    check.chmod(0o755)
+
+    def load():
+        return load_pack(working_tree(tmp_path), "packs/widgets")
+
+    digest = load().digests["qc"]
+    build = base / "builds/quick/BUILD.toml"
+    original = build.read_text()
+
+    # Missing versions on a wrapped callable is an error.
+    build.write_text(original + f'\n[exercised.qc]\ndigest="{digest}"\nruntime=[]\n')
+    with pytest.raises(PackError, match="versions"):
+        load()
+
+    # Missing a wrapped library in versions is an error.
+    build.write_text(original + f'\n[exercised.qc]\ndigest="{digest}"\nruntime=[]\nversions={{ extra-lib = "2.0" }}\n')
+    with pytest.raises(PackError, match="manual"):
+        load()
+
+    # Valid wrapped + extra library versions marks the tool exercised.
+    build.write_text(original + f'\n[exercised.qc]\ndigest="{digest}"\nruntime=[]\n'
+                     'versions={ manual = "1", extra-lib = "2.0" }\n')
+    assert load().exercised == {"qc"}
+
+    # Bumping an extra reported library in sources.toml makes the record stale rather than failing.
+    sources_path = base / "sources.toml"
+    sources_path.write_text(sources_path.read_text().replace('version = "2.0"', 'version = "2.1"'))
+    assert load().exercised == set()
+
+    # An unwrapped callable refuses versions in a matching-digest record.
+    sources_path.write_text(sources_path.read_text().replace('version = "2.1"', 'version = "2.0"'))
+    unwrapped_digest = load().digests["count-widgets"]
+    build.write_text(original + f'\n[exercised.count-widgets]\ndigest="{unwrapped_digest}"\nruntime=[]\n'
+                     'versions={ manual = "1" }\n')
+    with pytest.raises(PackError, match="versions"):
+        load()

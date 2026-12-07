@@ -21,6 +21,7 @@ class Callable:
     repeat: str | None
     reproducible: bool
     declaration: dict
+    wraps: list[dict] = ()
 
 
 _PARAM_TYPES = {"string": (str,), "integer": (int,), "number": (int, float), "boolean": (bool,)}
@@ -93,20 +94,67 @@ def _signature(row, where, types):
     return arguments
 
 
-def _check_tool(row, location):
+def _check_wraps(wraps, location, sources, inputs, outputs, params):
+    if not isinstance(wraps, list) or not wraps:
+        raise PackError(f"{location}.wraps: expected a nonempty array of wiring step tables")
+    reserved = {"out", "versions", "script"} | inputs.keys() | outputs.keys() | params.keys()
+    ports = inputs.keys() | params.keys() | outputs.keys()
+    steps = set()
+    produced = set()
+    for index, entry in enumerate(wraps):
+        where = f"{location}.wraps[{index}]"
+        _closed(entry, where, {"step", "library", "call"}, {"takes", "fixes", "output"})
+        step = entry["step"]
+        if not _format.name(step) or step in reserved or step in steps:
+            raise PackError(f"{where}.step: invalid, reserved or duplicate step name {step!r}")
+        library = entry["library"]
+        if not isinstance(library, str) or library not in sources or sources[library].kind != "software":
+            raise PackError(f"{where}.library: {library!r} must name a software source")
+        _text(entry["call"], f"{where}.call")
+        takes = _table(entry.get("takes", {}), f"{where}.takes")
+        for arg, target in takes.items():
+            _text(arg, f"{where}.takes")
+            if not isinstance(target, str) or target not in (ports | steps):
+                raise PackError(f"{where}.takes.{arg}: {target!r} must name an input, parameter, output or earlier step")
+            if target in outputs:
+                produced.add(target)
+        fixes = _table(entry.get("fixes", {}), f"{where}.fixes")
+        for arg, literal in fixes.items():
+            _text(arg, f"{where}.fixes")
+            _text(literal, f"{where}.fixes.{arg}")
+            if arg in takes:
+                raise PackError(f"{where}: upstream argument {arg!r} cannot appear in both takes and fixes")
+        if "output" in entry:
+            out = entry["output"]
+            if not isinstance(out, str) or out not in outputs:
+                raise PackError(f"{where}.output: {out!r} must name a declared output")
+            produced.add(out)
+        steps.add(step)
+    uncovered = outputs.keys() - produced
+    if uncovered:
+        raise PackError(f"{location}.wraps: outputs not covered by any step: {', '.join(sorted(uncovered))}")
+    return steps
+
+
+def _check_tool(row, location, steps):
     if type(row["reproducible"]) is not bool:
         raise PackError(f"{location}.reproducible: expected a boolean")
     effects = row["effects"]
     if not isinstance(effects, list):
         raise PackError(f"{location}.effects: expected an array of effect tables")
+    required = {"kind", "target", "by"} if steps else {"kind", "target"}
     for index, effect in enumerate(effects):
         where = f"{location}.effects[{index}]"
-        _closed(effect, where, {"kind", "target"}, {"when"})
+        _closed(effect, where, required, {"when"})
         if effect["kind"] not in ("reads", "writes", "network"):
             raise PackError(f"{where}.kind: expected reads, writes or network")
         _text(effect["target"], f"{where}.target")
         if "when" in effect:
             _text(effect["when"], f"{where}.when")
+        if steps:
+            by = effect["by"]
+            if not isinstance(by, str) or (by != "script" and by not in steps):
+                raise PackError(f"{where}.by: {by!r} must name a wiring step or 'script'")
     if effects or "repeat" in row:
         if row.get("repeat") not in ("safe", "unsafe"):
             raise PackError(f"{location}.repeat: expected safe or unsafe")
@@ -114,12 +162,12 @@ def _check_tool(row, location):
         raise PackError(f"{location}: declare an effect-free reproducible callable as a transform")
 
 
-def _parse(reader, base, name, kind, row, types, statement_ids):
+def _parse(reader, base, name, kind, row, types, statement_ids, sources):
     where = f"{base}/PACK.toml: {kind}s.{name}"
     if not _format.name(name):
         raise PackError(f"{where}: invalid callable name")
     required = {"description", "needs", "path"}
-    optional = {"evidence", "inputs", "outputs", "params"}
+    optional = {"evidence", "inputs", "outputs", "params", "wraps"}
     if kind == "tool":
         required.update(("effects", "reproducible"))
         optional.add("repeat")
@@ -139,15 +187,18 @@ def _parse(reader, base, name, kind, row, types, statement_ids):
     for statement in evidence:
         if statement not in statement_ids:
             raise PackError(f"{where}.evidence: unknown statement {statement}")
+    sig = _signature(row, where, types)
+    steps = _check_wraps(row["wraps"], where, sources, sig["inputs"], sig["outputs"], sig["params"]) if "wraps" in row else set()
     if kind == "tool":
-        _check_tool(row, where)
+        _check_tool(row, where, steps)
     return Callable(name=name, kind=kind, description=row["description"], path=path,
-                    needs=needs, evidence=evidence, **_signature(row, where, types),
+                    needs=needs, evidence=evidence, **sig,
                     effects=row.get("effects", []), repeat=row.get("repeat"),
-                    reproducible=row.get("reproducible", True), declaration=row)
+                    reproducible=row.get("reproducible", True), declaration=row,
+                    wraps=row.get("wraps", []))
 
 
-def parse_callables(reader, base, row, types, statement_ids):
+def parse_callables(reader, base, row, types, statement_ids, sources):
     transforms, tools = {}, {}
     for kind, target in (("transform", transforms), ("tool", tools)):
         group = kind + "s"
@@ -155,5 +206,5 @@ def parse_callables(reader, base, row, types, statement_ids):
         for name, entry in entries.items():
             if name in transforms:
                 raise PackError(f"{base}/PACK.toml: duplicate callable {name} in tools and transforms")
-            target[name] = _parse(reader, base, name, kind, entry, types, statement_ids)
+            target[name] = _parse(reader, base, name, kind, entry, types, statement_ids, sources)
     return transforms, tools

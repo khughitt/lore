@@ -27,11 +27,11 @@ Stage the checked flow directory, including deletions. From the store root, read
 
 ## Adding or changing a callable
 
-Declare pack-local input and output types in `PACK.toml`. Use a transform for a script that claims confinement and reproducibility. Declare a tool’s effects, reproducibility and retry safety as the format requires. Give each script named input and parameter flags and write its declared outputs under `--out DIR`.
+Declare pack-local input and output types in `PACK.toml`. Use a transform for a script that claims confinement and reproducibility. Declare a tool’s effects, reproducibility and retry safety as the format requires. Give each script named input and parameter flags and write its declared outputs under `--out DIR`. When a callable calls external libraries, declare each wrapped step under `wraps` citing a `software` source, attribute every tool effect with `by` (a step name or `script`), and answer `<path> --versions` with `<source-id> <version>` lines for every wrapped library (plus any internal `software` sources whose versions govern behaviour).
 
-For a transform, write cases under `cases/<name>/<case>/`. Include at least one successful case with expected output bytes written by hand or calculated independently. Add refusal cases with the expected stderr text for invalid inputs. Record how you derived the expectations in a build step.
+Write cases under `cases/<name>/<case>/`. For a transform, include at least one successful case with expected output bytes under `expected/` written by hand or calculated independently. For a tool whose outputs cannot be compared byte-for-byte, provide an executable `check` file invoked as `<check> --out DIR` (exit 0 on pass) asserting independently authored expectations over the outputs. Add refusal cases with a single-line `refuses` file naming expected stderr text for invalid inputs. Record how you derived the expectations in a build step.
 
-Run `lore pack exercise DIR NAME` with the declared commands on PATH. If it succeeds, copy the emitted `[exercised.<name>]` block into the listed build’s `BUILD.toml`. Run `lore pack check DIR` and confirm the transform is marked `exercised`. The static check reads the declarations and evidence. Tools carry a `declared` status.
+Run `lore pack exercise DIR NAME` with the declared commands on PATH (check tool effects before exercising a tool). For a wrapped callable, exercise verifies `<path> --versions` against `sources.toml` before running cases. If it succeeds, copy the emitted `[exercised.<name>]` block into the listed build’s `BUILD.toml`. Run `lore pack check DIR` and confirm the callable is marked `exercised`. The static check reads the declarations and evidence without executing pack code.
 
 ## Build record
 

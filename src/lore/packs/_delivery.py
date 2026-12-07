@@ -1,10 +1,12 @@
 """Render the resolved specialist and pull individual pinned items."""
 from collections import Counter
+import json
 import shlex
 
 from ._errors import PackError
 from ._export import export_pack
 from ._statements import Heading, Question
+from ._types import filename
 
 
 def _topic_summary(topic, sources):
@@ -16,6 +18,18 @@ def _topic_summary(topic, sources):
     return (f"{topic.title} ({len(statements)} statements: {sourced} sourced, "
             f"{len(statements)-sourced} reviewed, {exercised} exercised; "
             f"by source kind: {counts}; {len(topic.questions)} open questions)")
+
+
+def _tool_summary(tool):
+    kinds = ", ".join(dict.fromkeys(effect["kind"] for effect in tool.effects))
+    details = [tool.description, kinds or "no effects"]
+    if not tool.reproducible:
+        details.append("not reproducible")
+    return " — ".join([*details, "declared"])
+
+
+def _transform_status(pack, name):
+    return "exercised" if name in pack.exercised else "declared"
 
 
 def load_text(resolution, store_override=None):
@@ -43,11 +57,20 @@ def load_text(resolution, store_override=None):
     for pinned in r.packs:
         p = pinned.pack
         lines.append(f"### {p.name}: {p.description}")
+        if p.types:
+            lines.append("types:")
+            for name, item in p.types.items():
+                schema = "with schema" if item.schema else "no schema"
+                lines.append(f"- {name}: {item.description} ({item.format}, {schema})")
         for group, option, items in [
             ("topics", "--topic", [(t.name, _topic_summary(t, p.sources)) for t in p.topics]),
             ("skills", "--skill", p.skills.items()),
             ("flows", "--flow", p.flows.items()),
-            ("tools", "--tool", [(name, tool.description) for name, tool in p.tools.items()]),
+            ("transforms", "--transform", [
+                (name, f"{item.description} — {_transform_status(p, name)}")
+                for name, item in p.transforms.items()
+            ]),
+            ("tools", "--tool", [(name, _tool_summary(tool)) for name, tool in p.tools.items()]),
         ]:
             if items:
                 lines.append(group + ":")
@@ -98,8 +121,52 @@ def instruction_text(resolution, store, pack, kind, name, cache):
     return "\n".join([text.rstrip("\n"), f"{kind} files (pinned): {root}", *files]) + "\n"
 
 
-def tool_path(resolution, store, pack, tool, cache):
-    p = _pinned(resolution, pack)
-    item = _item(p.pack.tools, tool, f"{pack} tools")
-    return export_pack(store, p, cache) / item.path
-
+def callable_text(resolution, store, pack, kind, name, cache):
+    pinned = _pinned(resolution, pack)
+    p = pinned.pack
+    entries = {"transform": p.transforms, "tool": p.tools}[kind]
+    item = _item(entries, name, f"{pack} {kind}s")
+    root = export_pack(store, pinned, cache)
+    path = root / item.path
+    usage = [str(path)]
+    ports = []
+    for role, group in (("input", item.inputs), ("output", item.outputs)):
+        for key, port in group.items():
+            port_type = p.types[port["type"]]
+            if role == "input":
+                presence = "optional" if port.get("optional") else "required"
+                label = f"--{key} PATH ({presence})"
+                if not port.get("optional"):
+                    usage.extend([f"--{key}", "PATH"])
+            else:
+                label = f"DIR/{filename(key, port_type)}"
+            schema = f"schema {root / port_type.schema}" if port_type.schema else "no schema"
+            details = [f"{role} {label}: {port['type']} ({port_type.format}, {schema})", port_type.description]
+            if "description" in port:
+                details.append(port["description"])
+            ports.append(" — ".join(details))
+    for key, param in item.params.items():
+        if "default" in param:
+            presence = "default " + json.dumps(param["default"], ensure_ascii=False)
+        else:
+            presence = "required"
+            usage.extend([f"--{key}", "VALUE"])
+        ports.append(f"parameter --{key} VALUE: {param['type']} ({presence}) — {param['description']}")
+    usage.extend(["--out", "DIR"])
+    lines = [f"{kind} {pack}/{name}: {item.description}", f"path: {path}",
+             "usage: " + shlex.join(usage), "--out DIR must be an existing empty directory.", *ports,
+             "needs: " + (", ".join(item.needs) or "none"),
+             "evidence: " + (", ".join(item.evidence) or "none")]
+    if kind == "tool":
+        lines.append(f"reproducible: {json.dumps(item.reproducible)}")
+        for effect in item.effects:
+            condition = effect.get("when")
+            when = f"when {condition}" if condition else "every run"
+            lines.append(f"effect: {effect['kind']} {effect['target']} ({when})")
+        if not item.effects:
+            lines.append("effects: none")
+        lines.append("repeat: " + (item.repeat or "unspecified"))
+        lines.append("status: declared")
+    else:
+        lines.extend(["boundary: confined and reproducible", f"status: {_transform_status(p, name)}"])
+    return "\n".join(lines) + "\n"

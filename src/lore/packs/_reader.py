@@ -27,9 +27,41 @@ def relative(path):
     return bool(path) and all(part not in ("", ".", "..") for part in path.split("/")) and "\0" not in path
 
 
+def _path_kind(path, mode):
+    if mode is None:
+        return None
+    if stat.S_ISREG(mode):
+        return "file"
+    if stat.S_ISDIR(mode):
+        return "directory"
+    raise PackError(f"{path}: only regular files and directories are supported")
+
+
 @dataclass
 class WorkingTree:
     root: Path
+
+    def _mode(self, path):
+        if not relative(path):
+            raise PackError(f"{path}: expected a relative path")
+        current = self.root
+        try:
+            for part in path.split("/"):
+                current = current / part
+                mode = current.lstat().st_mode
+                _path_kind(current, mode)  # Refuse links in any component.
+        except (FileNotFoundError, NotADirectoryError):
+            return None
+        except OSError as error:
+            raise PackError(f"{path}: {error}") from error
+        return mode
+
+    def kind(self, path):
+        return _path_kind(path, self._mode(path))
+
+    def executable(self, path):
+        mode = self._mode(path)
+        return mode is not None and stat.S_ISREG(mode) and bool(mode & stat.S_IXUSR)
 
     def read(self, path):
         if not relative(path):
@@ -108,6 +140,27 @@ class CommitReader:
     def __init__(self, store, commit):
         self.store, self.commit = store, commit
         self.entries = cache(self._entries)
+        self._mode = cache(self._mode)
+
+    def _mode(self, path):
+        if not relative(path):
+            raise PackError(f"{path}: expected a relative path")
+        raw = git(self.store, "ls-tree", "-z", "--full-tree", self.commit, "--", path)
+        if raw:
+            mode = int(raw.split(b" ", 1)[0], 8)
+            _path_kind(path, mode)
+            return mode
+        # Git never traverses a symlink. Distinguish it from an absent child.
+        parent, slash, _ = path.rpartition("/")
+        if slash:
+            self.kind(parent)
+        return None
+
+    def kind(self, path):
+        return _path_kind(path, self._mode(path))
+
+    def executable(self, path):
+        return self._mode(path) == 0o100755
 
     def _entries(self, prefix):
         result = {}

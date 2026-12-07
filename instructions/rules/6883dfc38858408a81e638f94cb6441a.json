@@ -1,0 +1,30 @@
+{
+  "assessments": [],
+  "events": [],
+  "id": "rule:6883dfc38858408a81e638f94cb6441a",
+  "impact": {
+    "categories": [],
+    "reason": "Classification not yet reviewed.",
+    "tier": "unknown"
+  },
+  "incidents": [],
+  "purpose": {
+    "basis": "unknown",
+    "sources": [],
+    "text": "Purpose not yet recorded."
+  },
+  "relations": [],
+  "revisions": [
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "5b8fb2e0aaeca94ce1420999956c80ab03e25d9698e83751f742a0e80c786ed0",
+      "text": "- When a park or step waits on another task, record the prerequisite with\n  `tasks dep <waiting-task> --on <awaited-task>`. See the tasks skill's\n  \"Record gates as prerequisites\" section. Next-step prose and `related` links\n  cannot carry the wait. If the tracker refuses the edge as a cycle, split or\n  narrow the dependency before parking so only the step that needs the\n  prerequisite waits, such as the first live change. If you find an existing\n  circular wait, narrow the dependency in records you hold or ask the user to\n  resolve it. A note for a later agent leaves the cycle in place.\n"
+    }
+  ],
+  "schema": 1,
+  "searches": [],
+  "sources": [],
+  "state": "active",
+  "title": "Record task waits and resolve cycles"
+}

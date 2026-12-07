@@ -409,6 +409,16 @@
   on the question when known). Non-request handoffs (`session`, `dependency`,
   `environment`, `quiet`) need no linked decision.
 <!-- rule:4fd096e0dfb040c7b5f77277569bbabd end -->
+<!-- rule:6883dfc38858408a81e638f94cb6441a begin -->
+- When a park or step waits on another task, record the prerequisite with
+  `tasks dep <waiting-task> --on <awaited-task>`. See the tasks skill's
+  "Record gates as prerequisites" section. Next-step prose and `related` links
+  cannot carry the wait. If the tracker refuses the edge as a cycle, split or
+  narrow the dependency before parking so only the step that needs the
+  prerequisite waits, such as the first live change. If you find an existing
+  circular wait, narrow the dependency in records you hold or ask the user to
+  resolve it. A note for a later agent leaves the cycle in place.
+<!-- rule:6883dfc38858408a81e638f94cb6441a end -->
 <!-- rule:717a50b29e794e72b327bf60820479bf begin -->
 - A skill's scripted question or stop (an integration menu, a "surface residual
   findings" step) is a bounded decision under this rule unless it falls in the stop

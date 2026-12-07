@@ -27,6 +27,7 @@ def test_pinned_callable_index_and_pulls(tmp_path, monkeypatch):
     cache = tmp_path / "cache with spaces"
     monkeypatch.setitem(GIT_ENV, "XDG_CACHE_HOME", str(cache))
     base = store / "packs/widgets"
+    put(base, "env/runtime.lock", "known dependencies")
     manifest = base / "PACK.toml"
     with manifest.open("a") as f:
         f.write('''
@@ -38,6 +39,7 @@ schema = "schemas/measurements.json"
 description = "A short summary."
 format = "text"
 [transforms.summarize]
+environment_recipe = "env/runtime.lock"
 description = "Summarize a batch"
 path = "tools/summarize"
 needs = ["python3"]
@@ -119,6 +121,9 @@ assert args["--verbose"] == "false"
     usage = next(s.removeprefix("usage: ") for s in signature.splitlines() if s.startswith("usage: "))
     executable, *argv = shlex.split(usage)
     assert Path(executable).is_relative_to(cache) and Path(executable).read_text() == script
+    exported_recipe = Path(executable).parents[1] / "env/runtime.lock"
+    assert f"environment recipe: {exported_recipe}" in signature
+    assert exported_recipe.read_text() == "known dependencies"
     exported_schema = Path(executable).parents[1] / "schemas/measurements.json"
     assert str(exported_schema) in signature and exported_schema.read_text() == schema
     for detail in ("--samples PATH (required)", "measurements", "Source rows", "One measurement per widget.",

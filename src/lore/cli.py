@@ -27,6 +27,7 @@ def main(argv, env, cwd):
     commands = pack.add_subparsers(dest='command', required=True)
     commands.add_parser('check').add_argument('dir')
     exercise = commands.add_parser('exercise')
+    exercise.add_argument('--docker-image-id', help='local Docker image ID reported by the launcher')
     exercise.add_argument('dir')
     exercise.add_argument('names', nargs='*', metavar='NAME')
     digest = commands.add_parser('digest')

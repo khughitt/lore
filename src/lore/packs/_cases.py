@@ -168,6 +168,8 @@ def _digest_declaration(component):
 def exercise_digest(reader, base, component, types, type_declarations, sources):
     referenced = {port["type"] for ports in (component.inputs, component.outputs) for port in ports.values()}
     paths = {component.path}
+    if "environment_recipe" in component.declaration:
+        paths.add(component.declaration["environment_recipe"])
     paths.update(types[name].schema for name in referenced if types[name].schema is not None)
     paths.update(path.removeprefix(base + "/") for path in reader.list(f"{base}/cases/{component.name}"))
     record = {
@@ -189,6 +191,11 @@ def exercise_digest(reader, base, component, types, type_declarations, sources):
         raise PackError(f"{base}: {component.name} has a non-UTF-8 exercise dependency") from error
 
 
+def check_docker_image_id(value, where):
+    if not isinstance(value, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", value):
+        raise PackError(f"{where}.docker_image_id: expected sha256: followed by 64 lowercase hex digits")
+
+
 def build_records(record, path):
     entries = record.get("exercised", {})
     if not isinstance(entries, dict):
@@ -197,13 +204,15 @@ def build_records(record, path):
     for name, entry in entries.items():
         where = f"{path}: exercised.{name}"
         if (not _format.name(name) or not isinstance(entry, dict)
-                or not ({"digest", "runtime"} <= entry.keys() <= {"digest", "runtime", "versions"})):
-            raise PackError(f"{where}: expected a named table with digest, runtime and optional versions")
+                or not ({"digest", "runtime"} <= entry.keys() <= {"digest", "runtime", "versions", "docker_image_id"})):
+            raise PackError(f"{where}: expected a named table with digest, runtime and optional versions or docker_image_id")
         digest = entry["digest"]
         if not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
             raise PackError(f"{where}.digest: expected a lowercase SHA-256 digest")
         if not _format.strings(entry["runtime"]):
             raise PackError(f"{where}.runtime: expected a list of nonempty version strings")
+        if "docker_image_id" in entry:
+            check_docker_image_id(entry["docker_image_id"], where)
         versions = None
         if "versions" in entry:
             raw_versions = entry["versions"]

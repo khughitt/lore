@@ -9,6 +9,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from ._callables import argv_value
+from ._cases import check_docker_image_id
 from ._errors import PackError
 from ._pack import load_pack
 from ._reader import working_tree
@@ -172,7 +173,9 @@ def _toml_string(value):
     return json.dumps(value, ensure_ascii=False).replace("\x7f", "\\u007f")
 
 
-def exercise(root, pack, names, env):
+def exercise(root, pack, names, env, docker_image_id=None):
+    if docker_image_id is not None:
+        check_docker_image_id(docker_image_id, "exercise")
     callables = {**pack.transforms, **pack.tools}
     selected = list(dict.fromkeys(names or callables))
     for name in selected:
@@ -219,5 +222,7 @@ def exercise(root, pack, names, env):
             if lib_versions is not None:
                 items = ", ".join(f"{lib} = {_toml_string(ver)}" for lib, ver in sorted(lib_versions.items()))
                 block += f"versions = {{ {items} }}\n"
+            if docker_image_id is not None:
+                block += f'docker_image_id = "{docker_image_id}"\n'
             blocks.append(block)
     return "\n".join(blocks)

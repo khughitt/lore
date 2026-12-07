@@ -20,9 +20,9 @@ def main(argv, env, cwd):
         sub = commands.add_parser(name)
         sub.add_argument('path', nargs='?', default='.')
         if name == 'resolve': sub.add_argument('--json', action='store_true')
-    hook = groups.add_parser('hook', help='relay notice subscribers; one envelope on stdin')
+    hook = groups.add_parser('hook', help='relay notices and native start hooks; one payload on stdin')
     hooks = hook.add_subparsers(dest='command', required=True)
-    for name in ('profile-notice', 'stale-notice'): hooks.add_parser(name)
+    for name in ('profile-notice', 'stale-notice', 'checkout-rules'): hooks.add_parser(name)
     pack = groups.add_parser('pack', help='check or exercise a domain pack, or compute a review digest')
     commands = pack.add_subparsers(dest='command', required=True)
     commands.add_parser('check').add_argument('dir')
@@ -131,6 +131,10 @@ def git_identity_check(argv, env, cwd):
 def _hook(name, env):
     """Reply on stdout; the profile notice never fails, the stale notice fails visibly
     to relay (nonzero, one bounded stderr line, no context)."""
+    if name == 'checkout-rules':
+        from .context import _start_hook
+        sys.stdout.write(_start_hook.run(sys.stdin.buffer, env))
+        return 0
     raw = sys.stdin.buffer.read(_hooks.INPUT_LIMIT + 1)
     if name == 'profile-notice':
         sys.stdout.write(_hooks.profile_notice(raw, env))

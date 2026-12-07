@@ -1,0 +1,37 @@
+{
+  "assessments": [],
+  "events": [],
+  "id": "rule:052641cffa3e43758375236e05e88190",
+  "impact": {
+    "categories": [],
+    "reason": "Classification not yet reviewed.",
+    "tier": "unknown"
+  },
+  "incidents": [],
+  "purpose": {
+    "basis": "unknown",
+    "sources": [],
+    "text": "Purpose not yet recorded."
+  },
+  "relations": [
+    {
+      "kind": "split_from",
+      "targets": [
+        "rule:c6567204f9e443b68cb95a08c8264b3f"
+      ]
+    }
+  ],
+  "revisions": [
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "ef39fdc5e35bc4273bec9017caeded02a917ea25a8f050d9b024ef83aa5847d3",
+      "text": "- Under effective broad policy, while changing code run the test you are working on,\n  then a fast check before\n  committing, by the first route the project defines:\n  - A justfile with `test-fast` (the test front door): `just test-one <runner args>`;\n    where there is no `test-one` yet, the focused run its AGENTS.md names, or\n    `just test-fast` if it names none. Then `just test-fast` before committing.\n  - No `test-fast` recipe: `just test-one` when the justfile has it, otherwise the test\n    command the project's guide documents (or the package test script or README command\n    it points to); before committing, that documented command.\n  - Neither a recipe nor a documented command: note on the task that the project\n    declares no test route. Do not guess a runner, skip the check silently, or\n    add recipes to the project to fill the gap.\n"
+    }
+  ],
+  "schema": 1,
+  "searches": [],
+  "sources": [],
+  "state": "active",
+  "title": "Run focused and fast checks under broad policy"
+}

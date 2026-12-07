@@ -23,6 +23,8 @@ Two note shapes are read by obs's outcome measures; write them as plain
   cannot be verified, record the harness alone without guessing; keep human
   reviews labelled `human`. Use the harness id (`codex`, `claude-code`), never
   placeholders such as `unknown`, `unverified` or `unrecorded`, as a reviewer value.
+<!-- rule:96745a06cd69497b8ffe0511c66bda2f end -->
+<!-- rule:c7937306f4db45d889f8b03b97b7424a begin -->
   A Codex session that performed a review reads its own
   identity (never on another session's behalf), in the turn that performed it with a
   fresh command (never a terminal left from an earlier turn):
@@ -32,6 +34,8 @@ Two note shapes are read by obs's outcome measures; write them as plain
   stderr reason or the exit status in the review, or for a self-review in a separate
   task note, never in the `review:` note. A reviewer copies that value into the
   `review:` note it writes and states it in its review.
+<!-- rule:c7937306f4db45d889f8b03b97b7424a end -->
+<!-- rule:f8ca50a059d941f2a8ee677a59d71f7c begin -->
   `n` counts from 1 per task and artifact; a re-review after a revision is the next
   round; a short acceptance is still a round. The flow `verified` gate stays a
   disposition record, not a round.
@@ -54,7 +58,7 @@ Two note shapes are read by obs's outcome measures; write them as plain
   This shape measures only spec, plan and implementation reviews; record a review
   of any other artifact (a scope brief or research note) as a plain task note that
   does not begin with `review:`.
-<!-- rule:96745a06cd69497b8ffe0511c66bda2f end -->
+<!-- rule:f8ca50a059d941f2a8ee677a59d71f7c end -->
 <!-- rule:86172e9df3bc47369bde0a298b8a292a begin -->
 - When you file a task because work closed as `done` fell short, changed, or grew,
   note it on the new task at filing: `concerns: <task-id> <defect|change|extension> — <one line>`.

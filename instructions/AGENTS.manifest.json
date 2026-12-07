@@ -1346,34 +1346,46 @@
       "provenance_date": "2026-10-05",
       "rationale": "Preserve project test entry points and incident closeout.",
       "rendered_sha256": "181b92d98fdfe8412b8c4fd3875a0e5c3216fa034c6d3a54347a94e785089bd8",
-      "revision": "ae5bdd76607e1fd6f81ff93ff0d9dc54bbf5209c",
+      "revision": "dbb1a16b2d9172789349b9e8ed8b96e515beb044",
       "rules": [
         {
           "clauses": [
             {
               "id": "clause:dc5ca47ea95745bb9e1073a2951c9e74",
-              "length": 2604,
+              "length": 760,
               "offset": 68635,
-              "sha256": "db75b3c1205bd49b56d36d264c5933b5e883687ecd505e1fc9bed6d88335ecf7"
-            },
-            {
-              "id": "clause:425667e720af45b4b8fa7e1f3b3a93f1",
-              "length": 32,
-              "offset": 71239,
-              "sha256": "dd4299bf60db85b7a209c5a4a625cafd38871243501d423b581a721651e93b31"
-            },
-            {
-              "id": "clause:da72f634814148e386d39e8da646320c",
-              "length": 825,
-              "offset": 71271,
-              "sha256": "e4aa9ad985f71370d912f2d26cba2fd78aeb7e68df51486267c47ae92c560e8a"
+              "sha256": "2906f844cb8ef2fba46ce064fc670bf5aa6252300358a9e7cc761c532ca8aa9c"
             }
           ],
           "id": "rule:c6567204f9e443b68cb95a08c8264b3f",
-          "length": 3461,
+          "length": 760,
           "offset": 68635,
           "record": "instructions/rules/c6567204f9e443b68cb95a08c8264b3f.json",
-          "sha256": "ebfae0dca3a4879c97de15ef4f9caf507eb5896105633325ea8c48bc214a5f83"
+          "sha256": "2906f844cb8ef2fba46ce064fc670bf5aa6252300358a9e7cc761c532ca8aa9c"
+        },
+        {
+          "clauses": [],
+          "id": "rule:25fa8a1b31964bcc8bd40188a27c41f4",
+          "length": 908,
+          "offset": 69395,
+          "record": "instructions/rules/25fa8a1b31964bcc8bd40188a27c41f4.json",
+          "sha256": "4bbc3483d3aa5d081d739fcd31e91404da8bdf00f3da3f3769b7e70df15f6086"
+        },
+        {
+          "clauses": [],
+          "id": "rule:ae73c1950ba9426b90a07ada731e6ac6",
+          "length": 936,
+          "offset": 70303,
+          "record": "instructions/rules/ae73c1950ba9426b90a07ada731e6ac6.json",
+          "sha256": "5203eb2dde97a7c770f3453af95d96c22f57fc841d24563fc9c1f2cfea210567"
+        },
+        {
+          "clauses": [],
+          "id": "rule:052641cffa3e43758375236e05e88190",
+          "length": 857,
+          "offset": 71239,
+          "record": "instructions/rules/052641cffa3e43758375236e05e88190.json",
+          "sha256": "ef39fdc5e35bc4273bec9017caeded02a917ea25a8f050d9b024ef83aa5847d3"
         },
         {
           "clauses": [
@@ -1489,7 +1501,7 @@
           "sha256": "eaebafc1e1e9daf7ee31c190c5cd394a3cceb8e839128d1811f806f3d2b21f30"
         }
       ],
-      "sha256": "9b68bc6eeb4c7fff2e4907c9fcbd0bbe686c2dfcdc231e352217cd3da52a33b8",
+      "sha256": "46888e643e31c711d6930acbd3d8d4372ca295d6f8699eedd13d8794da6cb446",
       "source": "instructions/fragments/tests.md"
     },
     {
@@ -1581,7 +1593,7 @@
       "provenance_date": "2026-10-05",
       "rationale": "Keep the note formats consumed by outcome measures.",
       "rendered_sha256": "26318e07e15cc3a9250c847e1462b4cd62c20cb41b39b59d54c7176f8931589c",
-      "revision": "39992daf8e9508a2fc3c004a47ad24d70b8213ca",
+      "revision": "bcec563ee8524290bec49549d164586cd629cf8b",
       "rules": [
         {
           "clauses": [],
@@ -1604,55 +1616,29 @@
               "length": 1090,
               "offset": 79579,
               "sha256": "b3ba0f60131aad01af88940a290faef9cb6a4bdea26c7ea0c30be3f3b2ee1144"
-            },
-            {
-              "id": "clause:e1f7905c547d410aa591c5f413cfcb66",
-              "length": 40,
-              "offset": 80807,
-              "sha256": "13e8fb490d845f762f5dcc91d236d5d47ab98d77bce4463cbb55e6d49a4ed42b"
-            },
-            {
-              "id": "clause:0b804c0312ae420bb804b9e2844041e2",
-              "length": 60,
-              "offset": 80847,
-              "sha256": "a070bd730468074aaba6f7fc3365800d7a0f416ecbba8f35e1c26f70fb0aac89"
-            },
-            {
-              "id": "clause:efa1337975f9497da1c5e3adad6762ad",
-              "length": 308,
-              "offset": 80907,
-              "sha256": "af5003ef02fef859cb99a253916f5af660f3fb98171f2776ced8e51f44247224"
-            },
-            {
-              "id": "clause:9d4f6f2acbef4361a42fd64b21df95af",
-              "length": 165,
-              "offset": 81215,
-              "sha256": "9aa7acfeccee6ad7ff733f60bbc4a00344cbf9f389d6652baa2e78a157b6ce18"
-            },
-            {
-              "id": "clause:8114d1e7a1cb462a85cfbc2d47799be3",
-              "length": 94,
-              "offset": 81380,
-              "sha256": "0c83919ec242c182c7e604878818178e0b1f9f50d3611d4b869f841924d43567"
-            },
-            {
-              "id": "clause:eef56d33090e4ee6a73669af8a5e6bc2",
-              "length": 198,
-              "offset": 81474,
-              "sha256": "f6afc4e64e9eec568d53bcbf1f72c02dabb1ab08d9f96e3b865f43d544d06ed7"
-            },
-            {
-              "id": "clause:fbbc6de9edf049f9b74d53ead3757fbb",
-              "length": 1037,
-              "offset": 81915,
-              "sha256": "76f5c2e682348440036396bd366c00c76fd38e19c75bba89af0cf613724002dd"
             }
           ],
           "id": "rule:96745a06cd69497b8ffe0511c66bda2f",
-          "length": 3848,
+          "length": 1503,
           "offset": 79302,
           "record": "instructions/rules/96745a06cd69497b8ffe0511c66bda2f.json",
-          "sha256": "6eec7ee8496dd916f7c3cd281e6366fd47cfd318f6c3cb1d841edcbac74ee9a3"
+          "sha256": "62918aaa68c3af841e28072ab9b706adcb1c76976b3334c3793744d62c4d1419"
+        },
+        {
+          "clauses": [],
+          "id": "rule:c7937306f4db45d889f8b03b97b7424a",
+          "length": 669,
+          "offset": 80805,
+          "record": "instructions/rules/c7937306f4db45d889f8b03b97b7424a.json",
+          "sha256": "dc1f2839233a4cf22b452678b2ae2ccae583480020e2cbd3241e8eddf4cc7e8f"
+        },
+        {
+          "clauses": [],
+          "id": "rule:f8ca50a059d941f2a8ee677a59d71f7c",
+          "length": 1676,
+          "offset": 81474,
+          "record": "instructions/rules/f8ca50a059d941f2a8ee677a59d71f7c.json",
+          "sha256": "80f5994d21d881516e270c3cb9b647736880b11e29afa4e568953292b23fe8f2"
         },
         {
           "clauses": [],
@@ -1663,7 +1649,7 @@
           "sha256": "1372732082081c85558485b6ce6f5dbfd96caa9d2008e94a4e38601ec234ac0e"
         }
       ],
-      "sha256": "071bca950c940bf96d9b4967c46838d3c77fefe4eb89f566cad8cd7cf7626708",
+      "sha256": "42a472c7de21aeeb0fdf4460ebcf08a7e153d63c279613d741e46c02ae2b0ca5",
       "source": "instructions/fragments/outcome-notes.md"
     },
     {

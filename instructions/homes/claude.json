@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "name": "claude",
+  "facts": {
+    "actor.harness": {"value": "claude-code", "source": "hq homes.toml, homes.claude"},
+    "actor.shell": {"value": "bash", "source": "hq Claude settings, CLAUDE_CODE_SHELL"},
+    "actor.skills": {"value": "native", "source": "Claude Code skill loader"},
+    "actor.child_wake": {"value": true, "source": "hq controller-wake capability"},
+    "moment": {"value": "session-start", "source": "Claude Code personal home delivery"}
+  }
+}

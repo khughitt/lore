@@ -5,7 +5,7 @@ FENCE_OPEN = re.compile(rb' {0,3}(`{3,}|~{3,})(.*)\n$')
 HEADING = re.compile(rb' {0,3}(#{1,6})(?:[ \t]|\n)')
 
 
-def cut(corpus, omitted):
+def cut(corpus, omitted, *, insert_at=None, insertion=b''):
     """The artifact without the omitted rules (spec section 7); unchanged when nothing is omitted."""
     if not omitted:
         return corpus.artifact
@@ -13,6 +13,11 @@ def cut(corpus, omitted):
     removed = [kind == 'rule' and owners[i] in omitted for i, kind in enumerate(kinds)]
     lost = list(removed)        # lines removed as rule text, before any section removal
     _empty_sections(lines, kinds, removed, lost)
+    if insert_at is not None:
+        index = owners.index(insert_at)
+        lines.insert(index, insertion)
+        kinds.insert(index, 'text')
+        removed.insert(index, False)
     return _join(lines, kinds, removed)
 
 

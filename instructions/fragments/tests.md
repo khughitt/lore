@@ -11,6 +11,8 @@
   stage for that automatic decision. Invalid or unreadable policy is an error,
   never an exemption. Do not infer policy-off from absent timing samples or
   a generic CI environment variable.
+<!-- rule:c6567204f9e443b68cb95a08c8264b3f end -->
+<!-- rule:25fa8a1b31964bcc8bd40188a27c41f4 begin -->
 - When the effective policy disables routine broad runs, run fresh focused
   tests for the changed behavior and always-run hygiene. Preserve focused RED→GREEN during implementation
   and every corrective review round. Do not rerun a broad suite solely for a commit,
@@ -22,6 +24,8 @@
   focused scope, mandatory checks, skipped broad work and any remote evidence in the
   done or park note, each as its own item; a worker states them in its report too,
   whether or not it writes that note.
+<!-- rule:25fa8a1b31964bcc8bd40188a27c41f4 end -->
+<!-- rule:ae73c1950ba9426b90a07ada731e6ac6 begin -->
 - The protected focused route is `just test-one <runner args>` when declared, otherwise
   the project's documented focused route. If none exists, note the gap on the task and
   use the documented route; never invent a runner or disguise a full suite as focused
@@ -34,6 +38,8 @@
   selector misses it. Routine broad verification runs remotely on the declared push
   refs. Hosted jobs set `TT_FORCE=1` explicitly; a refused hosted skip is a configuration
   failure to fix, not permission to remove the refusal.
+<!-- rule:ae73c1950ba9426b90a07ada731e6ac6 end -->
+<!-- rule:052641cffa3e43758375236e05e88190 begin -->
 - Under effective broad policy, while changing code run the test you are working on,
   then a fast check before
   committing, by the first route the project defines:
@@ -46,7 +52,7 @@
   - Neither a recipe nor a documented command: note on the task that the project
     declares no test route. Do not guess a runner, skip the check silently, or
     add recipes to the project to fill the gap.
-<!-- rule:c6567204f9e443b68cb95a08c8264b3f end -->
+<!-- rule:052641cffa3e43758375236e05e88190 end -->
 <!-- rule:48ef50fb32d24e7fa13b92a69affc29b begin -->
 - Under effective broad policy, the full suite runs in CI where CI is configured for
   it, and otherwise in the pre-push

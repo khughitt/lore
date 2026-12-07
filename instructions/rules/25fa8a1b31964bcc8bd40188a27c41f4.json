@@ -1,0 +1,37 @@
+{
+  "assessments": [],
+  "events": [],
+  "id": "rule:25fa8a1b31964bcc8bd40188a27c41f4",
+  "impact": {
+    "categories": [],
+    "reason": "Classification not yet reviewed.",
+    "tier": "unknown"
+  },
+  "incidents": [],
+  "purpose": {
+    "basis": "unknown",
+    "sources": [],
+    "text": "Purpose not yet recorded."
+  },
+  "relations": [
+    {
+      "kind": "split_from",
+      "targets": [
+        "rule:c6567204f9e443b68cb95a08c8264b3f"
+      ]
+    }
+  ],
+  "revisions": [
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "4bbc3483d3aa5d081d739fcd31e91404da8bdf00f3da3f3769b7e70df15f6086",
+      "text": "- When the effective policy disables routine broad runs, run fresh focused\n  tests for the changed behavior and always-run hygiene. Preserve focused RED\u2192GREEN during implementation\n  and every corrective review round. Do not rerun a broad suite solely for a commit,\n  plan step, end-of-task gate or branch completion. This explicitly overrides generic\n  whole-suite/green-suite requirements in executing-plans, subagent-driven-development,\n  using-git-worktrees, finishing-a-development-branch and verification-before-completion,\n  for inline and delegated work alike; carry it into worker and reviewer prompts.\n  A policy skip is not a pass, a test sample or proof of correctness. Record the actual\n  focused scope, mandatory checks, skipped broad work and any remote evidence in the\n  done or park note, each as its own item; a worker states them in its report too,\n  whether or not it writes that note.\n"
+    }
+  ],
+  "schema": 1,
+  "searches": [],
+  "sources": [],
+  "state": "active",
+  "title": "Verify changes when broad tests are disabled"
+}

@@ -20,9 +20,9 @@ def main(argv, env, cwd):
         sub = commands.add_parser(name)
         sub.add_argument('path', nargs='?', default='.')
         if name == 'resolve': sub.add_argument('--json', action='store_true')
-    hook = groups.add_parser('hook', help='relay notice subscribers; one envelope on stdin')
+    hook = groups.add_parser('hook', help='relay notices and native start hooks; one payload on stdin')
     hooks = hook.add_subparsers(dest='command', required=True)
-    for name in ('profile-notice', 'stale-notice'): hooks.add_parser(name)
+    for name in ('profile-notice', 'stale-notice', 'checkout-rules'): hooks.add_parser(name)
     pack = groups.add_parser('pack', help='check or exercise a domain pack, or compute a review digest')
     commands = pack.add_subparsers(dest='command', required=True)
     commands.add_parser('check').add_argument('dir')
@@ -58,7 +58,7 @@ def main(argv, env, cwd):
         # Imported here: the hook and profile groups run in every session and must not load,
         # or be broken by, the selection package.
         from .context import _commands
-        return _commands.run(args, cwd)
+        return _commands.run(args, cwd, env=env)
     if args.command == 'list':
         return _list(args.json, env)
     try:
@@ -94,6 +94,16 @@ def _context_parser(groups):
     explain.add_argument('--context', required=True, metavar='FILE')
     explain.add_argument('--shadow', action='store_true')
     commands.add_parser('check', help='validate the applicability file and the empty-context invariant')
+    commands.add_parser('homes', help='write selected home files and their manifests')
+    lookup = commands.add_parser('checkout-rules', help='print checkout rules for a home generation')
+    lookup.add_argument('--home', default='claude', metavar='NAME')
+    lookup.add_argument('--generation', metavar='ID')
+    lookup.add_argument('--path', default='.', metavar='DIR')
+    lookup.add_argument('--json', action='store_true')
+    project = commands.add_parser('project', help='project launch bytes for recorded checkout cells')
+    project.add_argument('--home', required=True, metavar='NAME')
+    project.add_argument('--cells', required=True, metavar='FILE')
+    project.add_argument('--json', action='store_true')
     approve = commands.add_parser('approve', help='write reviewed digests for user-approved entries')
     approve.add_argument('rules', nargs='+', metavar='RULE_ID')
     band = commands.add_parser('shadow-band', help="what band's pi worker would receive, per recorded attempt")
@@ -125,6 +135,10 @@ def git_identity_check(argv, env, cwd):
 def _hook(name, env):
     """Reply on stdout; the profile notice never fails, the stale notice fails visibly
     to relay (nonzero, one bounded stderr line, no context)."""
+    if name == 'checkout-rules':
+        from .context import _start_hook
+        sys.stdout.write(_start_hook.run(sys.stdin.buffer, env))
+        return 0
     raw = sys.stdin.buffer.read(_hooks.INPUT_LIMIT + 1)
     if name == 'profile-notice':
         sys.stdout.write(_hooks.profile_notice(raw, env))

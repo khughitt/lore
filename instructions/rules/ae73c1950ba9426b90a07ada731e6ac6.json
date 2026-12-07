@@ -1,0 +1,37 @@
+{
+  "assessments": [],
+  "events": [],
+  "id": "rule:ae73c1950ba9426b90a07ada731e6ac6",
+  "impact": {
+    "categories": [],
+    "reason": "Classification not yet reviewed.",
+    "tier": "unknown"
+  },
+  "incidents": [],
+  "purpose": {
+    "basis": "unknown",
+    "sources": [],
+    "text": "Purpose not yet recorded."
+  },
+  "relations": [
+    {
+      "kind": "split_from",
+      "targets": [
+        "rule:c6567204f9e443b68cb95a08c8264b3f"
+      ]
+    }
+  ],
+  "revisions": [
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "5203eb2dde97a7c770f3453af95d96c22f57fc841d24563fc9c1f2cfea210567",
+      "text": "- The protected focused route is `just test-one <runner args>` when declared, otherwise\n  the project's documented focused route. If none exists, note the gap on the task and\n  use the documented route; never invent a runner or disguise a full suite as focused\n  work. Adoption must settle this gap before switching off. Documentation-only work\n  creates no test obligation. Known correctness failures still need a fix or explicit\n  disposition.\n- Deliberate broad verification uses `TT_FORCE=1 just test`, or `just test-full` when\n  the project declares that alias. Additional focused integration tests cover affected\n  behavior; policy-off does not force a broad rerun because hooks are absent or a fast\n  selector misses it. Routine broad verification runs remotely on the declared push\n  refs. Hosted jobs set `TT_FORCE=1` explicitly; a refused hosted skip is a configuration\n  failure to fix, not permission to remove the refusal.\n"
+    }
+  ],
+  "schema": 1,
+  "searches": [],
+  "sources": [],
+  "state": "active",
+  "title": "Use the declared focused and deliberate broad routes"
+}

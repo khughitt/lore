@@ -1,4 +1,4 @@
-"""Exercise working-pack transform cases and emit pasteable build evidence."""
+"""Exercise working-pack callable cases and emit pasteable build evidence."""
 import json
 import os
 from pathlib import Path
@@ -12,6 +12,7 @@ from ._callables import argv_value
 from ._errors import PackError
 from ._pack import load_pack
 from ._reader import working_tree
+from ._types import filename, validate_value
 
 
 def _entries(path, relative=Path(".")):
@@ -38,29 +39,81 @@ def _invoke(argv, work, path):
     )
 
 
-def _versions(transform, path):
+def _versions(component, path):
     versions = []
-    for need in transform.needs:
+    for need in component.needs:
         command = shutil.which(need, path=path)
         if command is None:
-            raise PackError(f"{transform.name}: missing command {need}")
+            raise PackError(f"{component.name}: missing command {need}")
         with TemporaryDirectory() as tmp:
             try:
                 result = _invoke([command, "--version"], Path(tmp), path)
             except OSError as error:
-                raise PackError(f"{transform.name}: {need} --version: {error}") from error
+                raise PackError(f"{component.name}: {need} --version: {error}") from error
         output = result.stdout.strip() or result.stderr.strip()
         if result.returncode or not output:
-            raise PackError(f"{transform.name}: {need} --version failed or returned no version")
+            raise PackError(f"{component.name}: {need} --version failed or returned no version")
         try:
             versions.append(output.decode("utf-8"))
         except UnicodeError as error:
-            raise PackError(f"{transform.name}: {need} --version is not UTF-8") from error
+            raise PackError(f"{component.name}: {need} --version is not UTF-8") from error
     return versions
 
 
-def _case(root, transform, case, work, path):
-    argv = [root / transform.path]
+def _library_versions(root, component, sources, path):
+    with TemporaryDirectory() as tmp:
+        try:
+            result = _invoke([root / component.path, "--versions"], Path(tmp), path)
+        except OSError as error:
+            raise PackError(f"{component.name}: --versions: {error}") from error
+    if result.returncode:
+        detail = result.stderr.decode(errors="replace").strip()
+        raise PackError(f"{component.name}: --versions failed (exit {result.returncode})"
+                        + (f": {detail}" if detail else ""))
+    try:
+        lines = result.stdout.decode("utf-8").splitlines()
+    except UnicodeError as error:
+        raise PackError(f"{component.name}: --versions output is not UTF-8") from error
+    if not lines:
+        raise PackError(f"{component.name}: --versions returned no library versions")
+    reported = {}
+    for line in lines:
+        parts = line.strip().split(None, 1)
+        if len(parts) != 2 or not parts[1].strip():
+            raise PackError(f"{component.name}: --versions line {line!r}: expected '<source-id> <version>'")
+        source_id, installed = parts[0], parts[1].strip()
+        if source_id in reported:
+            raise PackError(f"{component.name}: --versions reported {source_id} more than once")
+        if source_id not in sources or sources[source_id].kind != "software":
+            raise PackError(f"{component.name}: --versions reported {source_id!r}, which is not a software source")
+        expected = sources[source_id].fields["version"]
+        if installed != expected:
+            raise PackError(
+                f"{component.name}: --versions reported {source_id} {installed!r}, expected {expected!r}")
+        reported[source_id] = installed
+    wrapped = {step["library"] for step in component.wraps}
+    missing = wrapped - reported.keys()
+    if missing:
+        raise PackError(f"{component.name}: --versions missing wrapped libraries {', '.join(sorted(missing))}")
+    return reported
+
+
+def _check_outputs(component, types, out):
+    expected_names = {filename(name, types[port["type"]]): name
+                      for name, port in component.outputs.items()}
+    actual_names = {child.name for child in out.iterdir()}
+    for entry in sorted(actual_names | expected_names.keys()):
+        if entry not in actual_names:
+            raise PackError(f"missing output {entry}")
+        if entry not in expected_names:
+            raise PackError(f"unexpected output {entry}")
+    out_reader = working_tree(out)
+    for entry, port_name in sorted(expected_names.items()):
+        validate_value(out_reader, entry, types[component.outputs[port_name]["type"]])
+
+
+def _case(root, component, case, types, work, path):
+    argv = [root / component.path]
     inputs = work / "inputs"
     inputs.mkdir()
     for name, fixture in case.inputs.items():
@@ -72,7 +125,7 @@ def _case(root, transform, case, work, path):
             else:
                 dest.write_bytes(data)
         argv.extend((f"--{name}", target))
-    for name, param in transform.params.items():
+    for name, param in component.params.items():
         if name not in case.params and "default" not in param:
             continue
         value = case.params[name] if name in case.params else param["default"]
@@ -96,6 +149,15 @@ def _case(root, transform, case, work, path):
         return
     if result.returncode:
         raise PackError(f"exit {result.returncode}: {result.stderr.decode(errors='replace').strip()}")
+    if case.check is not None:
+        _check_outputs(component, types, out)
+        check_work = work / "check"
+        check_work.mkdir()
+        checked = _invoke([root.parent / case.check, "--out", out], check_work, path)
+        if checked.returncode:
+            detail = (checked.stderr or checked.stdout).decode(errors="replace").strip()
+            raise PackError(f"check failed (exit {checked.returncode})" + (f": {detail}" if detail else ""))
+        return
     actual = dict(_entries(out))
     for name in sorted(actual.keys() | expected.keys()):
         if name not in actual:
@@ -106,41 +168,56 @@ def _case(root, transform, case, work, path):
             raise PackError(f"output {name} differs from the expected kind or bytes")
 
 
+def _toml_string(value):
+    return json.dumps(value, ensure_ascii=False).replace("\x7f", "\\u007f")
+
+
 def exercise(root, pack, names, env):
-    selected = list(dict.fromkeys(names or pack.transforms))
+    callables = {**pack.transforms, **pack.tools}
+    selected = list(dict.fromkeys(names or callables))
     for name in selected:
-        if name not in pack.transforms:
-            reason = "is a tool" if name in pack.tools else "unknown transform"
-            raise PackError(f"{name}: {reason}")
+        if name not in callables:
+            raise PackError(f"{name}: unknown callable")
 
     root = root.resolve()
     # Relative and empty PATH entries refer to the caller's cwd, even inside a case.
     path = os.pathsep.join(os.path.abspath(p) for p in os.get_exec_path(env))
     passed = {}
     for name in selected:
-        transform = pack.transforms[name]
+        component = callables[name]
         cases = pack.cases.get(name, ())
         if not cases:
             print(f"{name}: no cases to exercise", file=sys.stderr)
             continue
-        versions = _versions(transform, path)
+        versions = _versions(component, path)
+        lib_versions = _library_versions(root, component, pack.sources, path) if component.wraps else None
         for case in cases:
             try:
                 with TemporaryDirectory() as tmp:
-                    _case(root, transform, case, Path(tmp), path)
+                    _case(root, component, case, pack.types, Path(tmp), path)
             except (OSError, PackError, ValueError) as error:
                 raise PackError(f"{name}/{case.name}: {error}") from error
-        if any(case.expected is not None for case in cases):
-            passed[name] = versions
+        if any(case.expected is not None or case.check is not None for case in cases):
+            passed[name] = (versions, lib_versions)
         else:
-            print(f"{name}: no successful case with expected outputs", file=sys.stderr)
+            detail = "expected outputs or check" if component.kind == "tool" else "expected outputs"
+            print(f"{name}: no successful case with {detail}", file=sys.stderr)
 
     blocks = []
     if passed:
         current = load_pack(working_tree(root.parent), root.name)
-        for name, versions in passed.items():
+        for name, (versions, lib_versions) in passed.items():
             if current.digests.get(name) != pack.digests[name]:
                 raise PackError(f"{name}: exercise dependencies changed during the run")
-            runtime = json.dumps(versions, ensure_ascii=False).replace("\x7f", "\\u007f")
-            blocks.append(f'[exercised.{name}]\ndigest = "{pack.digests[name]}"\nruntime = {runtime}\n')
+            if lib_versions is not None:
+                for lib, ver in lib_versions.items():
+                    source = current.sources.get(lib)
+                    if source is None or source.kind != "software" or source.fields.get("version") != ver:
+                        raise PackError(f"{name}: library source {lib} changed during the run")
+            runtime = _toml_string(versions)
+            block = f'[exercised.{name}]\ndigest = "{pack.digests[name]}"\nruntime = {runtime}\n'
+            if lib_versions is not None:
+                items = ", ".join(f"{lib} = {_toml_string(ver)}" for lib, ver in sorted(lib_versions.items()))
+                block += f"versions = {{ {items} }}\n"
+            blocks.append(block)
     return "\n".join(blocks)

@@ -167,10 +167,9 @@ def test_selection_validated_before_any_code_runs(tmp_path):
     marker = tmp_path / "called"
     root = working_pack(tmp_path, f"from pathlib import Path\nPath({str(marker)!r}).touch()\n" + COPY, other=MORE)
     script(root, "tools/second", "")
-    for name in ("effect", "unknown"):
-        with pytest.raises(PackError, match=name):
-            run(root, "copy", name)
-        assert not marker.exists()
+    with pytest.raises(PackError, match="unknown"):
+        run(root, "copy", "unknown")
+    assert not marker.exists()
 
 
 def test_batch_discards_earlier_record_on_later_failure(tmp_path, capsys):
@@ -220,3 +219,281 @@ source.unlink()
     original = put(root, "cases/copy/good/inputs/note/sub/content", "OK\n")
     assert "copy" in tomllib.loads(run(root))["exercised"]
     assert original.read_bytes() == b"OK\n"
+
+
+def wrapped_tool_pack(tmp_path, *, versions_body, tool_body, check_body):
+    root = tmp_path / "pack" / "microarray"
+    put(root, "PACK.toml", '''name = "microarray"
+description = "QC wrapper example"
+builds = ["b1"]
+[types.cel-directory]
+description = "Directory of CEL files."
+format = "directory"
+[types.sample-sheet]
+description = "Sample sheet CSV."
+format = "csv"
+schema = "schemas/samples.json"
+[types.html-report]
+description = "HTML report directory."
+format = "directory"
+[tools.qc-report]
+description = "Render microarray QC report."
+path = "tools/qc_report"
+needs = ["probe"]
+reproducible = false
+repeat = "safe"
+[tools.qc-report.inputs.arrays]
+type = "cel-directory"
+[tools.qc-report.inputs.samples]
+type = "sample-sheet"
+[tools.qc-report.params.group]
+type = "string"
+description = "Grouping column"
+default = "group"
+[tools.qc-report.outputs.report]
+type = "html-report"
+[[tools.qc-report.wraps]]
+step = "read"
+library = "bioc-affy"
+call = "affy::ReadAffy"
+takes = { "celfile.path" = "arrays", phenoData = "samples" }
+[[tools.qc-report.wraps]]
+step = "render"
+library = "bioc-aqm"
+call = "arrayQualityMetrics::arrayQualityMetrics"
+takes = { expressionset = "read", outdir = "report", intgroup = "group" }
+fixes = { "do.logtransform" = "TRUE", force = "FALSE" }
+[[tools.qc-report.effects]]
+kind = "writes"
+target = "R temp directory"
+by = "render"
+''')
+    put(root, "sources.toml", '''[bioc-affy]
+kind = "software"
+title = "affy"
+package = "affy"
+version = "1.92.0"
+document = "affy vignette"
+[bioc-aqm]
+kind = "software"
+title = "arrayQualityMetrics"
+package = "arrayQualityMetrics"
+version = "3.70.0"
+document = "aqm vignette"
+[bioc-affyplm]
+kind = "software"
+title = "affyPLM"
+package = "affyPLM"
+version = "1.90.0"
+document = "affyPLM vignette"
+[paper]
+kind = "publication"
+title = "Paper"
+doi = "10.1000/p"
+''')
+    put(root, "schemas/samples.json", '''{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [
+    {"name": "sample", "type": "string", "constraints": {"required": true, "unique": true}},
+    {"name": "group", "type": "string", "constraints": {"required": true}}
+  ]
+}
+''')
+    put(root, "builds/b1/BUILD.toml", '''strategy = "quick"
+before = "none"
+exclusions = []
+exclusions_kept = true
+gaps = []
+read = []
+[seed]
+prompt = "wrap qc"
+sources = ["bioc-affy"]
+[[steps]]
+what = "build"
+session = "s"
+model = "m"
+start = "2026-12-07T00:00:00Z"
+end = "2026-12-07T00:10:00Z"
+''')
+    script(tmp_path, "bin/probe", 'print("Rscript 4.6.2")\n')
+    script(root, "tools/qc_report", f'''import csv, os, sys
+from pathlib import Path
+if sys.argv[1:] == ["--versions"]:
+{versions_body}
+    sys.exit(0)
+args = dict(zip(sys.argv[1::2], sys.argv[2::2], strict=True))
+out = Path(args["--out"])
+{tool_body}
+''')
+    put(root, "cases/qc-report/basic/inputs/arrays/s2.CEL", "cel2")
+    put(root, "cases/qc-report/basic/inputs/arrays/s1.CEL", "cel1")
+    put(root, "cases/qc-report/basic/inputs/samples.csv", "sample,group\ns1,ctrl\ns2,treat\n")
+    script(root, "cases/qc-report/basic/check", check_body)
+    put(root, "cases/qc-report/mismatch/inputs/arrays/other.CEL", "cel")
+    put(root, "cases/qc-report/mismatch/inputs/samples.csv", "sample,group\ns1,ctrl\n")
+    put(root, "cases/qc-report/mismatch/refuses", "missing CEL for s1\n")
+    return root
+
+
+QC_VERSIONS = '''    print("bioc-affy 1.92.0")
+    print("bioc-aqm 3.70.0")
+    print("bioc-affyplm 1.90.0")
+'''
+
+QC_TOOL = '''arrays = {p.stem for p in Path(args["--arrays"]).glob("*.CEL")}
+with Path(args["--samples"]).open() as f:
+    rows = list(csv.DictReader(f))
+for row in rows:
+    if row["sample"] not in arrays:
+        print(f"missing CEL for {row['sample']}", file=sys.stderr)
+        sys.exit(1)
+report = out / "report"
+report.mkdir()
+body = "".join(f"<tr><td>{r['sample']}</td><td>{r[args['--group']]}</td></tr>" for r in rows)
+(report / "index.html").write_text(f"<html><body><table>{body}</table><section>RLE NUSE</section></body></html>")
+'''
+
+QC_CHECK = '''import os, sys
+from pathlib import Path
+assert os.environ["LC_ALL"] == "C" and os.environ["TZ"] == "UTC"
+assert "SECRET_SENTINEL" not in os.environ
+assert len(sys.argv) == 3 and sys.argv[1] == "--out"
+html = (Path(sys.argv[2]) / "report/index.html").read_text()
+assert "<tr><td>s1</td><td>ctrl</td></tr>" in html
+assert "<tr><td>s2</td><td>treat</td></tr>" in html
+assert "RLE" in html and "NUSE" in html
+'''
+
+
+def test_wrapped_tool_exercise_with_versions_and_check_case(tmp_path):
+    root = wrapped_tool_pack(tmp_path, versions_body=QC_VERSIONS, tool_body=QC_TOOL, check_body=QC_CHECK)
+    emitted = run(root, path=str(tmp_path / "bin"))
+    record = tomllib.loads(emitted)["exercised"]["qc-report"]
+    assert record["runtime"] == ["Rscript 4.6.2"]
+    assert record["versions"] == {"bioc-affy": "1.92.0", "bioc-affyplm": "1.90.0", "bioc-aqm": "3.70.0"}
+    assert len(record["digest"]) == 64
+    with (root / "builds/b1/BUILD.toml").open("a") as out:
+        out.write("\n" + emitted)
+    pack = load_pack(working_tree(root.parent), root.name)
+    assert pack.exercised == {"qc-report"}
+
+
+@pytest.mark.parametrize("versions_body,reason", [
+    ('    sys.exit(2)\n', "--versions"),
+    ('    pass\n', "--versions"),
+    ('    print("bioc-affy")\n', "--versions"),
+    ('    print("bioc-affy 1.92.0")\n', "bioc-aqm"),
+    ('    print("bioc-affy 1.91.0")\n    print("bioc-aqm 3.70.0")\n', "1.91.0"),
+    ('    print("bioc-affy 1.92.0")\n    print("bioc-aqm 3.70.0")\n    print("bioc-affyplm 1.89.0")\n', "1.89.0"),
+    ('    print("bioc-affy 1.92.0")\n    print("bioc-aqm 3.70.0")\n    print("unknown 1.0")\n', "unknown"),
+    ('    print("bioc-affy 1.92.0")\n    print("bioc-aqm 3.70.0")\n    print("paper 1.0")\n', "paper"),
+    ('    print("bioc-affy 1.92.0")\n    print("bioc-affy 1.92.0")\n    print("bioc-aqm 3.70.0")\n', "bioc-affy"),
+])
+def test_wrapped_callable_refuses_bad_versions_report(tmp_path, versions_body, reason):
+    root = wrapped_tool_pack(tmp_path, versions_body=versions_body, tool_body=QC_TOOL, check_body=QC_CHECK)
+    with pytest.raises(PackError, match=reason):
+        run(root, "qc-report", path=str(tmp_path / "bin"))
+
+
+def test_tool_check_failure_reports_case_and_diagnostic(tmp_path):
+    bad_check = 'import sys\nprint("missing RLE section", file=sys.stderr)\nsys.exit(1)\n'
+    root = wrapped_tool_pack(tmp_path, versions_body=QC_VERSIONS, tool_body=QC_TOOL, check_body=bad_check)
+    with pytest.raises(PackError, match="qc-report/basic.*missing RLE section"):
+        run(root, "qc-report", path=str(tmp_path / "bin"))
+
+
+@pytest.mark.parametrize("damage,reason", [
+    ('pass', "missing output report"),
+    ('(out / "report").write_text("not a dir")', "directory"),
+    ('(out / "report").mkdir(); (out / "stray.txt").write_text("x")', "unexpected output stray.txt"),
+    ('(out / "report").mkdir(); (out / "report/link").symlink_to(out / "report")', "regular files"),
+])
+def test_tool_check_validates_declared_outputs_before_running_check(tmp_path, damage, reason):
+    marker = tmp_path / "check-ran"
+    check = f'from pathlib import Path\nPath({str(marker)!r}).touch()\n'
+    root = wrapped_tool_pack(tmp_path, versions_body=QC_VERSIONS, tool_body=damage, check_body=check)
+    (root / "cases/qc-report/mismatch/refuses").unlink()
+    shutil.rmtree(root / "cases/qc-report/mismatch")
+    with pytest.raises(PackError, match=reason):
+        run(root, "qc-report", path=str(tmp_path / "bin"))
+    assert not marker.exists()
+
+
+def test_tool_check_validates_typed_csv_output_before_check(tmp_path):
+    root = tmp_path / "pack" / "csvtool"
+    put(root, "PACK.toml", '''name = "csvtool"
+description = "Typed tool output"
+builds = []
+[types.scores]
+description = "Scores"
+format = "csv"
+schema = "schemas/scores.json"
+[tools.score]
+description = "Write scores"
+path = "tools/score"
+needs = []
+reproducible = false
+effects = []
+[tools.score.outputs.scores]
+type = "scores"
+''')
+    put(root, "sources.toml", "")
+    put(root, "schemas/scores.json", '''{
+  "$schema": "https://datapackage.org/profiles/2.0/tableschema.json",
+  "fields": [{"name": "n", "type": "integer", "constraints": {"required": true}}]
+}
+''')
+    script(root, "tools/score", HEADER + '(out / "scores.csv").write_text("n\\nnot-an-int\\n")\n')
+    marker = tmp_path / "check-ran"
+    script(root, "cases/score/one/check", f'from pathlib import Path\nPath({str(marker)!r}).touch()\n')
+    with pytest.raises(PackError, match="integer"):
+        run(root, "score")
+    assert not marker.exists()
+
+
+def test_refusal_only_tool_stays_declared_with_reason(tmp_path, capsys):
+    root = wrapped_tool_pack(tmp_path, versions_body=QC_VERSIONS, tool_body=QC_TOOL, check_body=QC_CHECK)
+    shutil.rmtree(root / "cases/qc-report/basic")
+    assert run(root, "qc-report", path=str(tmp_path / "bin")) == ""
+    err = capsys.readouterr().err
+    assert "qc-report" in err and "check" in err
+
+
+def test_wrapped_transform_checks_versions_and_emits_them(tmp_path):
+    root = tmp_path / "pack" / "wtrans"
+    put(root, "PACK.toml", '''name = "wtrans"
+description = "Wrapped transform"
+builds = []
+[types.out]
+description = "Out"
+format = "text"
+[transforms.norm]
+description = "Normalize"
+path = "tools/norm"
+needs = []
+[transforms.norm.outputs.val]
+type = "out"
+[[transforms.norm.wraps]]
+step = "calc"
+library = "lib-a"
+call = "a::calc"
+output = "val"
+''')
+    put(root, "sources.toml", '''[lib-a]
+kind = "software"
+title = "Lib A"
+package = "a"
+version = "1.2"
+document = "doc"
+''')
+    script(root, "tools/norm", '''import sys
+from pathlib import Path
+if sys.argv[1:] == ["--versions"]:
+    print("lib-a 1.2")
+    sys.exit(0)
+args = dict(zip(sys.argv[1::2], sys.argv[2::2], strict=True))
+(Path(args["--out"]) / "val.txt").write_text("42\\n")
+''')
+    put(root, "cases/norm/one/expected/val.txt", "42\n")
+    emitted = run(root, "norm")
+    assert tomllib.loads(emitted)["exercised"]["norm"]["versions"] == {"lib-a": "1.2"}

@@ -151,7 +151,7 @@ def load_pack(reader, base):
             errors.append(str(error))
     type_declarations = row.get("types", {})
     types = collect(parse_types, {}, reader, base, type_declarations)
-    transforms, tools = collect(parse_callables, ({}, {}), reader, base, row, types, seen)
+    transforms, tools = collect(parse_callables, ({}, {}), reader, base, row, types, seen, sources)
     callables = {**transforms, **tools}
     cases = collect(_cases.load_cases, {}, reader, base, callables, types)
     builds = row.get("builds")
@@ -174,16 +174,30 @@ def load_pack(reader, base):
         errors.append(f"{base}/flows/{key}: no passing build record for tree {tree}")
     if errors:
         raise PackError("\n".join(errors))
-    digests = {key: _cases.exercise_digest(reader, base, transform, types, type_declarations)
-               for key, transform in transforms.items()}
+    digests = {key: _cases.exercise_digest(reader, base, component, types, type_declarations, sources)
+               for key, component in callables.items()}
     exercised = set()
     for path, records in exercised_records:
-        for key, (digest, runtime) in records.items():
-            if digests.get(key) != digest:
+        for key, entry in records.items():
+            if digests.get(key) != entry.digest:
                 continue
-            if len(runtime) != len(transforms[key].needs):
+            component = callables[key]
+            if len(entry.runtime) != len(component.needs):
                 raise PackError(f"{path}: exercised.{key}.runtime must record one version per need")
-            if any(case.expected is not None for case in cases[key]):
+            if component.wraps:
+                if entry.versions is None:
+                    raise PackError(f"{path}: exercised.{key}.versions is required for a wrapped callable")
+                wrapped_libs = {step["library"] for step in component.wraps}
+                missing = wrapped_libs - entry.versions.keys()
+                if missing:
+                    raise PackError(f"{path}: exercised.{key}.versions missing wrapped libraries {', '.join(sorted(missing))}")
+                if any(lib not in sources or sources[lib].kind != "software"
+                       or sources[lib].fields["version"] != version
+                       for lib, version in entry.versions.items()):
+                    continue
+            elif entry.versions is not None:
+                raise PackError(f"{path}: exercised.{key}.versions applies only to wrapped callables")
+            if any(case.expected is not None or case.check is not None for case in cases[key]):
                 exercised.add(key)
     return Pack(name=name, description=row["description"], sources=sources, topics=tuple(topics),
                 skills=skills, flows=flows, types=types, transforms=transforms, tools=tools,

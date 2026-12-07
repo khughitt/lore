@@ -19,7 +19,8 @@ def run_pack(args, cwd, env):
                 status = "exercised" if name in pack.exercised else "declared"
                 print(f"transform {name}: {status}")
             for name in pack.tools:
-                print(f"tool {name}: declared")
+                status = "exercised" if name in pack.exercised else "declared"
+                print(f"tool {name}: {status}")
         if args.command == "exercise":
             from .._exercise import exercise
             print(exercise(root, pack, args.names, env), end="")

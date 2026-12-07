@@ -25,6 +25,14 @@ When a document prescribes an order and says when to advance, declare it under `
 
 Stage the checked flow directory, including deletions. From the store root, read its tree ID with `git rev-parse "$(git write-tree):packs/<pack>/flows/<name>"`. Record that ID as `passed_tree` under `[flow_checks.<name>]` in this build’s `BUILD.toml`. Run `lore pack check DIR` on the pack. Any later change to the flow requires a new check of the exact candidate tree.
 
+## Adding or changing a callable
+
+Declare pack-local input and output types in `PACK.toml`. Use a transform for a script that claims confinement and reproducibility. Declare a tool’s effects, reproducibility and retry safety as the format requires. Give each script named input and parameter flags and write its declared outputs under `--out DIR`.
+
+For a transform, write cases under `cases/<name>/<case>/`. Include at least one successful case with expected output bytes written by hand or calculated independently. Add refusal cases with the expected stderr text for invalid inputs. Record how you derived the expectations in a build step.
+
+Run `lore pack exercise DIR NAME` with the declared commands on PATH. If it succeeds, copy the emitted `[exercised.<name>]` block into the listed build’s `BUILD.toml`. Run `lore pack check DIR` and confirm the transform is marked `exercised`. The static check reads the declarations and evidence. Tools carry a `declared` status.
+
 ## Build record
 
 Record the strategy, preceding store commit (or `none` for the first build), exclusions and whether they were kept, gaps and source IDs read. The seed table holds the original prompt and source identifiers. Each step names the work, session, model, start and end times. Put reading notes beside the record under `notes/<source-id>.md`. The completing commit identifies the resulting revision.

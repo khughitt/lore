@@ -2,24 +2,24 @@
 
 Type: data model, guide; document types 1.
 
-A **pack** groups sourced statements, open questions, domain skills, flows and tools in one store directory. Its Git tree ID identifies its content.
+A **pack** groups sourced statements, open questions, domain skills, flows, transforms and tools in one store directory. Its Git tree ID identifies its content.
 
 A **specialist** is a recipe with a role, pack pins and optional shared recipe includes. A consuming project can add private local files to its recipe.
 
 A **build** records the seed, strategy, steps, reading notes and gaps behind a pack change. Its completing commit identifies the resulting revision.
 
-**Delivery** starts with the loaded role, provenance and an index. A session pulls individual topics, skills, flows or tools when needed.
+**Delivery** starts with the loaded role, provenance and an index. A session pulls individual topics, skills, flows, transforms or tools when needed.
 
 ## Pack files
 
 The store is a Git repository. Under `packs/<name>/` create:
 
-- `PACK.toml` with `name` matching the directory, a nonempty `description` and `builds`, an array of build-directory names. Declare each skill or flow with a description under `[skills.<name>]` or `[flows.<name>]`. Declare each tool with a description and a relative file path under `tools/` in `[tools.<name>]`. The checker refuses unknown top-level fields. Pack, skill, flow, tool and source names start with a lowercase letter and continue with lowercase letters, digits or hyphens.
+- `PACK.toml` with `name` matching the directory, a nonempty `description` and `builds`, an array of build-directory names. Declare each skill or flow with a description under `[skills.<name>]` or `[flows.<name>]`. Declare typed callables under `[transforms.<name>]` and `[tools.<name>]` as described below. The checker refuses unknown top-level fields. Pack, skill, flow, type, callable and source names start with a lowercase letter and continue with lowercase letters, digits or hyphens.
 - `sources.toml` with a table per source ID. Include a nonempty `kind`, `title` and the fields below. Source field values are strings. TOML local dates are also accepted and normalized to ISO dates.
 - `knowledge/<topic>.md` for each topic. A pack can have zero topics.
 - `skills/<name>/SKILL.md` and its supporting files. Skills can hold reference material and unordered checklists. The checker validates the declaration and file, while statement-level evidence checks apply to topics.
 - `flows/<name>/` for each declared flow. A document is a flow when it tells the reader to do things in an order and says when to move on. Apply this rule at review. A flow replaces the skill it migrates and a pack cannot declare both under one name.
-- `tools/<file>` for each declared tool. Preserve the executable bit on runnable files.
+- `tools/<file>` for each callable. Its script must be executable on disk and in Git. Table descriptors live under `schemas/` and callable fixtures under `cases/<name>/`.
 - `builds/<id>/BUILD.toml` and `builds/<id>/notes/<source-id>.md` for each source read. Pack trees support regular files and directories.
 
 | Source kind | Required fields beyond title and kind |
@@ -30,6 +30,58 @@ The store is a Git repository. Under `packs/<name>/` create:
 | document | `origin`, `version` (date or version), `locator` |
 | analysis | `project`, `date`, `summary`, `locator` (run-specific revision and path, or task ID) |
 | statement | `who`, `date` |
+
+## Typed callables
+
+A transform claims that it reads only its inputs, script and declared runtime, writes only its outputs, makes no network calls, and reproduces the same bytes with the same inputs, parameters and versions. A tool declares which property it lacks. A declared effect tells the caller what could happen. Permission comes from the caller's session and the user.
+
+For example, this transform reads a table with a pack-local schema and outputs the number of rows as text.
+
+```toml
+[types.samples]
+description = "One row per sample."
+format = "csv"
+schema = "schemas/samples.json"
+
+[types.summary]
+description = "A decimal count followed by a newline."
+format = "text"
+
+[transforms.count]
+description = "Count sample rows."
+path = "tools/count"
+needs = ["python3"]
+
+[transforms.count.inputs.sheet]
+type = "samples"
+
+[transforms.count.outputs.rows]
+type = "summary"
+```
+
+Type formats are `csv`, `tsv`, `json`, `text`, `file` and `directory`. Tables have a UTF-8 header and consistent row widths. Only tables take an optional schema. For example, a wide expression matrix can have its varying column names explained by its description. Each schema is a JSON Table Schema with `$schema` equal to `https://datapackage.org/profiles/2.0/tableschema.json`. The checker accepts `fields` with name, type (string, integer, number), optional description and constraints (required, unique, enum, minimum, maximum). It supports `fieldsMatch` (exact header order by default, or subset matched by name), `missingValues` and single or composite `primaryKey`. Unrecognized descriptor keys are errors.
+
+Both kinds require a description, a relative executable path under `tools/`, and `needs`, an array of command names that may be empty. Optional `evidence` lists statement IDs from this pack. An input or output names a type and may describe its role. An input may set `optional = true`. Each `params.<name>` needs a description and a type (string, integer, number or boolean). A parameter without a default is required. Port and parameter names must be distinct, and `out` and `versions` are reserved.
+
+A tool requires `reproducible` (boolean) and `effects` (array). Each effect has a kind (reads, writes or network), target and optional condition `when`. Nonempty effects require `repeat` set to `safe` or `unsafe` after a failure. An effect-free, reproducible operation belongs in transforms. Transforms refuse all three tool boundary keys. The typed sections are closed at each level. A historical pin containing a description/path-only tool will fail this checker; a pack without callable declarations remains valid.
+
+Run the pinned executable with `--<input> PATH`, `--<param> VALUE` and `--out DIR`. Pass a boolean as `true` or `false`. The output directory must exist and be empty. On success it contains exactly the named outputs with extensions `.csv`, `.tsv`, `.json`, `.txt`, or no extension for file and directory. The example writes `rows.txt`. Callables validate inputs and parameters, keep stdout empty and report refusals on stderr with a nonzero status. Discard the output directory after a failed call.
+
+### Cases and exercised evidence
+
+Place a case in `cases/<callable>/<case>/`. Name each input by port and extension under `inputs/`. Supply explicit parameter values as keys in an optional `params.toml`. Either provide all output files under `expected/`, authored independently of the executable, or a single-line `refuses` file naming a substring of the expected stderr. Both tool and transform cases are checked statically. A success case must supply required inputs and parameters and conform to its declared types. A refusal may contain invalid inputs and mistyped scalar values. The CLI scalar forms are string, integer, number and boolean. Git must be able to represent every directory fixture, including expected output: include a file in every leaf directory.
+
+Use `lore pack exercise DIR [NAME...]` on a trusted working pack to run selected transforms or all transforms by default. Each case gets fresh working, home and output directories, an explicit PATH, fixed locale and time zone. Success requires exact output names, kinds and bytes. A refusal requires a nonzero exit and the expected diagnostic. A tool stays declared. A transform needs at least one successful case plus a pass on every case to receive evidence. Case execution exercises the supplied fixtures; the environment does not enforce confinement.
+
+Copy the emitted TOML into the listed build that ran the cases and explain how its expectations were produced. For example:
+
+```toml
+[exercised.count]
+digest = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"
+runtime = ["Python 3.13.1"]
+```
+
+The digest is the lowercase SHA-256 of UTF-8 JSON with sorted keys, compact separators, unescaped Unicode and no trailing newline. Its object contains `kind`, `name`, `declaration` (the raw callable table), `types` (each referenced name mapped to its raw type table), and `files` (pairs of pack-relative path and lowercase SHA-256 of raw bytes, sorted by path). File coverage includes the executable, referenced schemas and all files in this callable's case tree. TOML nonfinite defaults take the JSON form `{"$float":"inf"}`, `{"$float":"-inf"}` or `{"$float":"nan"}` in this encoding. Array order is significant. Paths below directory-valued ports are included recursively; Git preserves only directories containing files. Changing a covered input makes the mark stale. Build metadata and unrelated files are outside the digest. A listed build matching the current bytes and a current success case marks a transform exercised; otherwise it loads as declared. Checking and loading never invoke a pack script.
 
 ## Topic grammar and review
 
@@ -48,7 +100,7 @@ A statement ID is unique across the pack. Separate source references with semico
 
 A reviewed statement adds `check: reviewed; by: person:<name>; date: YYYY-MM-DD; digest: <64 lowercase hex>`. An independent agent can be identified by `harness/model`. When all cited evidence is an analysis or a personal statement, a person must confirm it. Record each open question with `- ?`. Questions have no evidence requirement and are counted separately.
 
-Check a working pack with `lore pack check DIR`. Success prints one freshness line per flow and is silent for a pack without flows. For review, start with a valid sourced statement and run `lore pack digest DIR STATEMENT_ID`. Write the returned digest and review marks together. After an edit invalidates an old mark, return the statement to sourced before reviewing it again.
+Check a working pack with `lore pack check DIR`. Success prints a freshness line per flow and a status line per callable. For review, start with a valid sourced statement and run `lore pack digest DIR STATEMENT_ID`. Write the returned digest and review marks together. After an edit invalidates an old mark, return the statement to sourced before reviewing it again.
 
 The digest is SHA-256 over UTF-8 lines joined by LF with no trailing LF. The first two lines are statement text and reference-block content, each trimmed with whitespace runs collapsed to one space. Each remaining line describes a distinct cited source in sorted ID order. Serialize `id`, `kind`, `title` and the remaining `fields` dictionary as sorted-key JSON with compact separators and unescaped Unicode. Editing the evidence entry under an unchanged ID invalidates the review.
 
@@ -84,15 +136,15 @@ rev = "0123456789abcdef0123456789abcdef01234567"
 
 A `[[packs]]` entry uses `name` and `rev`. Each written revision is a full lowercase 40-digit commit ID. A local recipe requires every revision. A shared recipe inherits its own commit wherever a revision is omitted, including nested includes. Only the loaded recipe contributes its role. Shared recipes cannot declare local files. Each local file must be a regular UTF-8 file inside the consuming project.
 
-Includes contribute their packs transitively. Equal names and tree IDs deduplicate to the first pin. Different trees for the same name, duplicate skill, flow or tool names across packs, and cycles refuse the load. Semantic disagreements between statements are outside these checks.
+Includes contribute their packs transitively. Equal names and tree IDs deduplicate to the first pin. Different trees for the same name, duplicate skill, flow or callable names across packs, and cycles refuse the load. Semantic disagreements between statements are outside these checks.
 
 ## Load and pull
 
 Run `lore specialist load NAME` in the consuming project for a local recipe. Use `--at REV` for a shared recipe, including `--at HEAD` for the committed head. The store comes from the registered project named `packs`, or from `--store PATH`.
 
-The header identifies the specialist, resolution, pin scope, each pack's commit and tree ID, and each local path with its SHA-256. Included specialist names and commits follow. The body contains the loaded role, local file text when present, and an index with topic counts by check, exercise and source kind. One statement counts once under each distinct kind it cites. The index also lists the declared skills, flows and tools.
+The header identifies the specialist, resolution, pin scope, each pack's commit and tree ID, and each local path with its SHA-256. Included specialist names and commits follow. The body contains the loaded role, local file text when present, and an index with topic counts by check, exercise and source kind. One statement counts once under each distinct kind it cites. The index also lists the declared skills, flows, transforms and tools.
 
-Use the printed `lore specialist show NAME --resolution ID` command with its revision and store arguments and exactly one of `--topic PACK/TOPIC`, `--skill PACK/SKILL`, `--flow PACK/FLOW` or `--tool PACK/TOOL`. A changed resolution requires a new load. The resolution ID hashes compact sorted-key JSON with name, recipe (SHA-256 of its bytes), shared_at (commit or null), includes (name/commit pairs in first-seen order) and packs (name/tree pairs sorted by name). Local files come from the working tree on each load. Their separate digests identify the bytes read.
+Use the printed `lore specialist show NAME --resolution ID` command with its revision and store arguments and exactly one of `--topic PACK/TOPIC`, `--skill PACK/SKILL`, `--flow PACK/FLOW`, `--transform PACK/NAME` or `--tool PACK/NAME`. A changed resolution requires a new load. The resolution ID hashes compact sorted-key JSON with name, recipe (SHA-256 of its bytes), shared_at (commit or null), includes (name/commit pairs in first-seen order) and packs (name/tree pairs sorted by name). Local files come from the working tree on each load. Their separate digests identify the bytes read.
 
-A topic pull prints headings, statement IDs, references, check and exercise marks, and questions in document order. A skill pull prints its instructions and identifies its supporting files. A flow pull prints its rendered skill and lists pinned files, including the fragments to read on entry. A tool pull prints its path. These file pulls use a whole-pack export keyed by tree ID under the XDG cache directory's `lore/packs/` (default `~/.cache/lore/packs/`). Before reuse the loader checks paths, Git blob IDs and executable bits against the pin. It replaces mismatched exports and reports the replacement on stderr.
+A topic pull prints headings, statement IDs, references, check and exercise marks, and questions in document order. A skill pull prints its instructions and identifies its supporting files. A flow pull prints its rendered skill and lists pinned files, including the fragments to read on entry. A callable pull prints its pinned executable path, usage, typed inputs and outputs, parameters, requirements, evidence and status. A tool also describes its effects, reproducibility and repeat safety. These file pulls use a whole-pack export keyed by tree ID under the XDG cache directory's `lore/packs/` (default `~/.cache/lore/packs/`). Before reuse the loader checks paths, Git blob IDs and executable bits against the pin. It replaces mismatched exports and reports the replacement on stderr.
 

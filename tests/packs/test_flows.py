@@ -162,3 +162,12 @@ def test_resolved_evidence_citations_pass(pack):
     restamp(pack.parents[1], pack, flow)
     result = lore(pack, "pack", "check", ".")
     assert result.returncode == 0, result.stderr
+
+
+def test_non_utf8_fragment_is_refused(pack):
+    flow = pack / "flows/inspect"
+    (flow / "nodes/raw.md").write_bytes(b"Evidence: `wid-meas-001`.\xff\n")
+    restamp(pack.parents[1], pack, flow)
+    result = lore(pack, "pack", "check", ".")
+    assert result.returncode == 1
+    assert b"widgets/flows/inspect/nodes/raw.md: 'utf-8' codec can't decode" in result.stderr, result.stderr

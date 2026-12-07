@@ -167,7 +167,7 @@ def _parse(reader, base, name, kind, row, types, statement_ids, sources):
     if not _format.name(name):
         raise PackError(f"{where}: invalid callable name")
     required = {"description", "needs", "path"}
-    optional = {"evidence", "inputs", "outputs", "params", "wraps"}
+    optional = {"evidence", "inputs", "outputs", "params", "wraps", "environment_recipe"}
     if kind == "tool":
         required.update(("effects", "reproducible"))
         optional.add("repeat")
@@ -178,6 +178,10 @@ def _parse(reader, base, name, kind, row, types, statement_ids, sources):
         raise PackError(f"{where}.path: expected a file under tools/, got {path!r}")
     if not reader.executable(f"{base}/{path}"):
         raise PackError(f"{where}.path: {path} must be a regular executable file")
+    if "environment_recipe" in row:
+        recipe = row["environment_recipe"]
+        if not _format.string(recipe) or not relative(recipe) or reader.kind(f"{base}/{recipe}") != "file":
+            raise PackError(f"{where}.environment_recipe: expected a regular pack-local file")
     needs = row["needs"]
     if not _format.strings(needs) or any(not relative(n) or "/" in n for n in needs):
         raise PackError(f"{where}.needs: expected a list of command names on PATH")

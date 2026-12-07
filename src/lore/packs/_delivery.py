@@ -173,6 +173,8 @@ def callable_text(resolution, store, pack, kind, name, cache):
     lines = [f"{kind} {pack}/{name}: {item.description}", f"path: {path}",
              "usage: " + shlex.join(usage), "--out DIR must be an existing empty directory.", *ports,
              "needs: " + (", ".join(item.needs) or "none")]
+    if recipe := item.declaration.get("environment_recipe"):
+        lines.append(f"environment recipe: {root / recipe}")
     if item.wraps:
         lines.append("wraps:")
         lines.extend(_wrap_line(step, p.sources) for step in item.wraps)

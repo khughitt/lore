@@ -497,3 +497,30 @@ args = dict(zip(sys.argv[1::2], sys.argv[2::2], strict=True))
     put(root, "cases/norm/one/expected/val.txt", "42\n")
     emitted = run(root, "norm")
     assert tomllib.loads(emitted)["exercised"]["norm"]["versions"] == {"lib-a": "1.2"}
+
+
+def test_launcher_image_and_recipe_evidence(tmp_path, capsys):
+    from lore.cli import main
+
+    root = wrapped_tool_pack(tmp_path, versions_body=QC_VERSIONS, tool_body=QC_TOOL, check_body=QC_CHECK)
+    manifest = root / "PACK.toml"
+    manifest.write_text(manifest.read_text().replace("[tools.qc-report]\n",
+                        '[tools.qc-report]\nenvironment_recipe = "env/Dockerfile"\n'))
+    recipe = put(root, "env/Dockerfile", "FROM example\n")
+    image = "sha256:" + "7" * 64
+    argv = ["pack", "exercise", str(root), "qc-report", "--docker-image-id", image]
+    assert main(argv, {"PATH": str(tmp_path / "bin")}, tmp_path) == 0
+    emitted = capsys.readouterr().out
+    assert tomllib.loads(emitted)["exercised"]["qc-report"]["docker_image_id"] == image
+    with (root / "builds/b1/BUILD.toml").open("a") as out:
+        out.write("\n" + emitted)
+    put(root, "README.md", "unrelated")
+    assert load_pack(working_tree(root.parent), root.name).exercised == {"qc-report"}
+    recipe.write_text("FROM other\n")
+    assert not load_pack(working_tree(root.parent), root.name).exercised
+    assert main(argv[:-1] + ["latest"], {"PATH": ""}, tmp_path) == 1
+    assert "docker_image_id" in capsys.readouterr().err
+    build = root / "builds/b1/BUILD.toml"
+    build.write_text(build.read_text().replace(image, "latest"))
+    with pytest.raises(PackError, match="docker_image_id"):
+        load_pack(working_tree(root.parent), root.name)

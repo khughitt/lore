@@ -23,7 +23,7 @@ def run_pack(args, cwd, env):
                 print(f"tool {name}: {status}")
         if args.command == "exercise":
             from .._exercise import exercise
-            print(exercise(root, pack, args.names, env), end="")
+            print(exercise(root, pack, args.names, env, args.docker_image_id), end="")
         if args.command == "digest":
             for topic in pack.topics:
                 for statement in topic.statements:

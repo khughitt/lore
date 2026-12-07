@@ -57,6 +57,9 @@ def test_transform_and_tool_signatures(parse):
 @pytest.mark.parametrize("changes,reason", [
     ({"path": "tools/../run"}, "tools/"),
     ({"path": "tools/absent"}, "tools/absent"),
+    ({"environment_recipe": 42}, "environment_recipe"),
+    ({"environment_recipe": "tools"}, "environment_recipe"),
+    ({"environment_recipe": "absent.lock"}, "environment_recipe"),
     ({"needs": "python3"}, "needs"),
     ({"needs": ["../python3"]}, "needs"),
     ({"evidence": ["missing-1"]}, "missing-1"),

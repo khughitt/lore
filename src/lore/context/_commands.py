@@ -11,6 +11,7 @@ from ._band_shadow import render, report
 from ._corpus import APPLICABILITY, load
 from ._errors import ContextError
 from ._git import EXECUTING_ROOT
+from ._homes import write_homes
 
 
 def run(args, cwd, root=EXECUTING_ROOT):
@@ -24,6 +25,9 @@ def run(args, cwd, root=EXECUTING_ROOT):
             return _select(root, args)
         if args.command == 'explain':
             return _explain(root, args)
+        if args.command == 'homes':
+            write_homes(root)
+            return 0
         if args.command == 'check':
             return _check(root)
         if args.command == 'approve':

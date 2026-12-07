@@ -94,6 +94,7 @@ def _context_parser(groups):
     explain.add_argument('--context', required=True, metavar='FILE')
     explain.add_argument('--shadow', action='store_true')
     commands.add_parser('check', help='validate the applicability file and the empty-context invariant')
+    commands.add_parser('homes', help='write selected home files and their manifests')
     approve = commands.add_parser('approve', help='write reviewed digests for user-approved entries')
     approve.add_argument('rules', nargs='+', metavar='RULE_ID')
     band = commands.add_parser('shadow-band', help="what band's pi worker would receive, per recorded attempt")

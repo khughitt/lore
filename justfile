@@ -177,3 +177,4 @@ hook-pre-push-fast:
 # Build delivered instructions and their provenance; pass explicit owner roots in preparation.
 assemble *args:
     {{tt}} assemble -- python3 bin/assemble-instructions write "$@"
+    python3 bin/lore context homes

@@ -10,7 +10,8 @@ from ._errors import ContextError
 ARTIFACT = 'instructions/AGENTS.md'
 MANIFEST = 'instructions/AGENTS.manifest.json'
 APPLICABILITY = 'instructions/applicability.toml'
-INPUTS = (ARTIFACT, MANIFEST, APPLICABILITY)
+HOMES = 'instructions/homes'
+INPUTS = (ARTIFACT, MANIFEST, APPLICABILITY, HOMES)
 
 
 @dataclass(frozen=True)
@@ -37,19 +38,31 @@ def load(root, view='auto'):
     'auto' reads the index when any input is staged, so a pre-commit check judges what the
     commit publishes, and the working tree otherwise.
     """
-    root = pathlib.Path(root)
+    view = resolve_view(root, view)
+    return _verify(read_view(root, ARTIFACT, view), read_view(root, MANIFEST, view),
+                   read_view(root, APPLICABILITY, view, required=False))
+
+
+def resolve_view(root, view):
     if view == 'auto':
-        view = 'index' if _staged(root) else 'working'
-    if view == 'working':
-        artifact, manifest = _disk(root, ARTIFACT), _disk(root, MANIFEST)
-        path = root / APPLICABILITY
-        applicability = path.read_bytes() if path.is_file() else None
-    elif view == 'index':
-        artifact, manifest = _indexed(root, ARTIFACT), _indexed(root, MANIFEST)
-        applicability = _indexed(root, APPLICABILITY, required=False)
-    else:
+        return 'index' if _staged(root) else 'working'
+    if view not in ('index', 'working'):
         raise ContextError(f'unknown view {view!r}')
-    return _verify(artifact, manifest, applicability)
+    return view
+
+
+def read_view(root, path, view, *, required=True):
+    root = pathlib.Path(root)
+    if view == 'index':
+        return _indexed(root, path, required)
+    try:
+        return (root / path).read_bytes()
+    except FileNotFoundError:
+        if not required:
+            return None
+        raise ContextError(f'cannot read {path}: file not found') from None
+    except OSError as error:
+        raise ContextError(f'cannot read {path}: {error.strerror}') from None
 
 
 def from_bytes(artifact, manifest, applicability=None):
@@ -112,13 +125,6 @@ def _text(obj, key, where):
     if not isinstance(value, str) or not value:
         raise ContextError(f'{where} {key} is not a nonempty string: {value!r}')
     return value
-
-
-def _disk(root, path):
-    try:
-        return (root / path).read_bytes()
-    except OSError as error:
-        raise ContextError(f'cannot read {path}: {error.strerror}') from None
 
 
 def _staged(root):

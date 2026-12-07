@@ -661,7 +661,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 2422bf690eb13a16) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 2422bf690eb13a16. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 2422bf690eb13a16 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 7b353adcd3af1de6) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 7b353adcd3af1de6. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 7b353adcd3af1de6 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 

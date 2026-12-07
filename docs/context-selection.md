@@ -4,25 +4,26 @@ Type: data model, guide; document types 1. Covers the selection context (schema 
 `instructions/selection-context.json`), the applicability file
 (`instructions/applicability.toml`), the selection record (schema 1) and the `lore context`
 commands. Band change workers requesting global context are the live selection
-consumer. Interactive harnesses continue receiving the full `instructions/AGENTS.md`.
-The package is
+consumer. The personal Claude home has a selected-file and start-hook delivery route.
+Its activation is tracked separately in lore-bc38c3. The package is
 `src/lore/context/`; the assembler and the manifest format are in
 [instruction-formats.md](instruction-formats.md).
 
 ## What selection reads
 
-Three committed files and nothing else: the delivered artifact `instructions/AGENTS.md`,
-its manifest `instructions/AGENTS.manifest.json` (version 2) and `instructions/applicability.toml`.
-It never reads fragments or the catalog and never calls `tasks`.
+`lore context select` reads `instructions/AGENTS.md`, its version 2 manifest and
+`instructions/applicability.toml`. The home generator also reads a home context.
+These selections compute decisions from supplied facts. The checkout lookup and
+start hook collect their checkout facts through Git, `tasks where` and local files.
 
 Before selecting, the reader verifies that the artifact's sha256 equals the manifest's
 `artifact.sha256` ("run just assemble" when it does not), that every rule range starts at
 a line start and ends with a newline, and that each range hashes to its manifest sha256.
 Any failure refuses the selection.
 
-When any of the three files is staged, the reader takes all three from the index (`git
-show :<path>`); a file absent from the index is absent, whatever is on disk. Otherwise it
-reads the working tree. Git calls on any repository other than the checkout `bin/lore`
+When any corpus input or home input or output is staged, the reader and home
+freshness check take the complete set from the index via `git show :<path>`. The
+index determines which files are present. Otherwise checks read the working tree. Git calls on any repository other than the checkout `bin/lore`
 runs from drop the variables `git rev-parse --local-env-vars` names, so a commit hook's
 `GIT_DIR` or `GIT_INDEX_FILE` cannot redirect them.
 
@@ -166,7 +167,8 @@ the artifact byte for byte, which `check` verifies for the empty context in both
 
 ## Commands
 
-All run against the checkout `bin/lore` runs from.
+These commands read the checkout `bin/lore` runs from. The deployed checkout lookup
+resolves the registered Lore checkout through `tasks`.
 
 - `lore context select --context FILE [--shadow] [--json] [--record FILE]`: the selected
   text; `--json` prints the record instead; `--record` writes the record and prints the
@@ -177,13 +179,28 @@ All run against the checkout `bin/lore` runs from.
   terminal width is unknown.
 - `lore context check`: problems on stderr with exit 1; stale-entry warnings on stderr
   with exit 0. `just check` and the documentation-only pre-commit check run it.
-- `lore context approve RULE_ID...`: see Review state.
+- `lore context homes` generates the home files and manifests from the working tree.
+  `just assemble` runs it after the instruction assembler.
+- `lore context approve RULE_ID...` records approved entry digests. See Review state.
+  Regenerate home files after changing entry review state.
+- `lore context checkout-rules [--home NAME] [--generation ID] [--path DIR] [--json]`
+  serves the routed rules for a checkout. The defaults are `claude`, the current
+  generation and the current directory. JSON includes the fact evidence, served
+  generation and historical commit when applicable.
+- `lore context project --home NAME --cells FILE [--json]` reports launch bytes
+  for recorded checkout cells. Each JSON cell has `name`, `facts` and
+  `preexisting_hook_mean`. The last field is the unrounded mean in bytes of all
+  preexisting start-hook parts. `F` is home-file bytes and `B` is block bytes.
+  `replaced` is zero. `H = preexisting_hook_mean + B - replaced` and `U = F + H`.
+  JSON also includes the input hashes and generation.
 - `lore context shadow-band --attempts DIR --fixture FILE [--json]`: the shadow selection
   for each recorded band attempt, with the fixture context plus target facts read at
   the attempt's branch point (`git show <branchPoint>:<path>`); unrecoverable facts are
   unknown. Markdown by default, JSON with `--json`.
 
-Any refusal prints `lore context: <message>` and exits 1.
+Argument and input refusals print `lore context: <message>` and exit 1. A checkout
+lookup that cannot serve the generation prints its recovery line on stdout and
+exits 2, including when `--json` was requested.
 
 ## Selection record
 
@@ -226,3 +243,45 @@ ends the attempt before a prompt. Band records persisted receipt separately.
 
 The selector reads no live state. Every fact comes from the supplied context.
 `by` records a deadline for future delivery work.
+
+
+## Home files and checkout rules
+
+`instructions/homes/claude.json` declares the facts shared by readers of the
+personal Claude home. The generator selects the live rules for those facts.
+A current applicability entry can route a rule to the hook when it depends on a
+checkout or host fact, its other facts are known in the home, and its tests name
+no duty. Rules joined by `requires` or `accompanies` stay in the file when selected.
+A proposed entry can route a rule. Only reviewed entries can omit rules on known facts.
+
+The generated `claude.md` gives the generation and explains how to obtain the
+checkout block before working in each checkout. The matching
+`claude.manifest.json` records the input hashes, routed IDs and hashes in artifact
+order, omitted IDs and reasons, home size, and home hash with the generation slots
+blanked. The generation is the first 16 hexadecimal digits of the SHA-256 of
+the canonical manifest data with its generation field removed. The writer replaces
+the manifest first and then the home file. `lore context check` compares both
+with a fresh render and checks the success, degraded and recovery size bounds.
+
+`lore context checkout-rules` uses `tasks resolve lore --json` to find the registered
+Lore checkout. It reads the current generation from disk. For a different
+generation it walks the home manifest's Git history newest first, reading the
+inputs at the first matching commit. A lookup whose generation is unavailable
+prints the full-artifact recovery line. If only applicability or home context
+drifted, lookup prints every routed rule and the reason. Artifact, manifest and
+routed-rule hash failures give the full-artifact recovery line.
+
+The checkout reader uses the Git top level for `.tt.toml`, `AGENTS.md` and the
+justfile, `tasks where` for project and stage, and `PATH` for `host-budget`. It
+follows vendored `tt` for `test` and `test-fast`, ignoring the per-run `TT_FORCE`
+override. A policy that skips both supplies `off`, and one that runs both supplies
+`broad`. Partial coverage or a policy error leaves the policy unknown and both
+branches are kept.
+
+`lore hook checkout-rules` accepts native Claude Code SessionStart and
+SubagentStart JSON. It emits a separate `additionalContext` block for the current
+generation. Explore and Plan subagents produce empty output. A failure prints a
+recovery line and exits successfully. The block names its generation and ends
+with the lookup pointer. When the heading differs from the generation in the
+home file, use the home file's generation in the lookup before a governed action.
+The size check and runtime bound use 9,000 UTF-16 code units for a hook string.

@@ -56,9 +56,9 @@ is a warning, while broken bindings or uncovered obligations are fatal.
 ## Layout
 
 - `src/lore/packs/` checks domain packs and delivers pinned specialists. The two specialist skills use the contracts in `docs/specialist-packs.md`.
-- `instructions/AGENTS.md`: generated global instructions served through hq
-  `./links.toml`; `instructions/AGENTS.manifest.json`: generated provenance.
-  Root `AGENTS.md` is this repository's guide.
+- `instructions/AGENTS.md` and its manifest hold global instructions and provenance.
+  hq `./links.toml` serves the instructions. Root `AGENTS.md` guides this repository.
+- `instructions/homes/` holds home contexts and the outputs refreshed by `just assemble`.
 - `instructions/assembly.toml` and `instructions/fragments/`: editable catalog and
   policy sources; `projects.md` is generated from `tasks resolve`.
 - `profiles/`: public definitions and profile/store prose resolved by lore; private values stay in records.

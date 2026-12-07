@@ -1,8 +1,38 @@
 """Resolution outcomes, real Git discovery, and the tasks response trust boundary."""
 import json
+from pathlib import Path
 import pytest
 from lore import ProfileError, resolve
 from conftest import git, init_repo
+
+
+def test_enrolled_client_resolves_work_without_the_moved_profile_store(profile_world):
+    w = profile_world
+    config = Path(w.env["XDG_CONFIG_HOME"])
+    tasks = config / "tasks"
+    tasks.mkdir(parents=True)
+    (tasks / "records-route.enrolled").write_text("1\n")
+    host = Path("/proc/sys/kernel/hostname").read_text().strip()
+    (tasks / "records-route.toml").write_text(
+        f'version = 1\nhost = "{host}"\nauthority_host = "fixture-authority"\n'
+        f'retired_roots = ["{w.records}"]\n[projects]\n'
+    )
+    private = config / "lore/profiles.toml"
+    private.parent.mkdir()
+    w.private.rename(private)
+    w.row["entry"]["kind"] = "linked"
+    w.row["entry"]["profile"] = "work"
+    w.data["resolve lore --json"]["results"] = [{"status": "unregistered", "prefix": "lore"}]
+    w.data["resolve --all --json"]["results"] = [w.row]
+    w.save()
+    result = resolve(
+        w.checkout, w.env, {"transcript_path": str(w.records.parent / ".codex-work/sessions/s.jsonl")}
+    )
+    assert result["home"]["name"] == "work"
+    assert result["keys"]["git_identity"]["value"] == "Test <work@example.invalid>"
+    private.unlink()
+    with pytest.raises(ProfileError, match="profiles.toml"):
+        resolve(w.checkout, w.env)
 
 
 def test_registered_assignment_and_repository_override(profile_world):

@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import shlex
+import subprocess
 import sys
 
 from lore.packs._delivery import load_text, topic_text
@@ -74,6 +75,7 @@ from pathlib import Path
 import sys
 Path({str(sentinel)!r}).touch()
 args = dict(zip(sys.argv[1::2], sys.argv[2::2], strict=True))
+assert args["--verbose"] == "false"
 (Path(args["--out"]) / "summary.txt").write_text(args["--title"])
 """
     put(base, "tools/summarize", script).chmod(0o755)
@@ -117,7 +119,6 @@ args = dict(zip(sys.argv[1::2], sys.argv[2::2], strict=True))
     usage = next(s.removeprefix("usage: ") for s in signature.splitlines() if s.startswith("usage: "))
     executable, *argv = shlex.split(usage)
     assert Path(executable).is_relative_to(cache) and Path(executable).read_text() == script
-    assert argv == ["--samples", "PATH", "--title", "VALUE", "--out", "DIR"]
     exported_schema = Path(executable).parents[1] / "schemas/measurements.json"
     assert str(exported_schema) in signature and exported_schema.read_text() == schema
     for detail in ("--samples PATH (required)", "measurements", "Source rows", "One measurement per widget.",
@@ -129,6 +130,15 @@ args = dict(zip(sys.argv[1::2], sys.argv[2::2], strict=True))
     for detail in ("network", "example.invalid", "publishing", "repeat: unsafe", "reproducible: true", "status: declared"):
         assert detail in effectful
     assert not sentinel.exists()
+
+    output = tmp_path / "direct output"
+    output.mkdir()
+    case = base / "cases/summarize/one"
+    values = {"PATH": str(case / "inputs/samples.csv"), "VALUE": "My report", "DIR": str(output)}
+    result = subprocess.run([executable, *(values.get(arg, arg) for arg in argv)],
+                            env=GIT_ENV, cwd=tmp_path, capture_output=True)
+    assert result.returncode == 0, result.stderr
+    assert (output / "summary.txt").read_bytes() == (case / "expected/summary.txt").read_bytes()
 
     command = shlex.split(next(s for s in index if "--transform widgets/summarize" in s))
     command[command.index("--at") + 1] = declared_pin

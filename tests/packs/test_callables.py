@@ -66,6 +66,7 @@ def test_transform_and_tool_signatures(parse):
     ({"params": {"p": {"type": "boolean", "description": "Switch", "default": 1}}}, "default"),
     ({"params": {"p": {"type": "integer", "description": "Limit", "default": True}}}, "default"),
     ({"params": {"p": {"type": "number", "description": "Limit", "default": False}}}, "default"),
+    ({"params": {"p": {"type": "string", "description": "Label", "default": "x\0y"}}}, "default"),
     ({"params": {"p": {"type": [], "description": "Limit"}}}, "type"),
     ({"params": {"p": {"type": "number", "description": "Limit", "min": 0}}}, "min"),
 ])

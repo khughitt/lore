@@ -3,6 +3,7 @@ from collections import Counter
 import json
 import shlex
 
+from ._callables import argv_value
 from ._errors import PackError
 from ._export import export_pack
 from ._statements import Heading, Question
@@ -148,9 +149,11 @@ def callable_text(resolution, store, pack, kind, name, cache):
     for key, param in item.params.items():
         if "default" in param:
             presence = "default " + json.dumps(param["default"], ensure_ascii=False)
+            value = argv_value(param["default"])
         else:
             presence = "required"
-            usage.extend([f"--{key}", "VALUE"])
+            value = "VALUE"
+        usage.extend([f"--{key}", value])
         ports.append(f"parameter --{key} VALUE: {param['type']} ({presence}) — {param['description']}")
     usage.extend(["--out", "DIR"])
     lines = [f"{kind} {pack}/{name}: {item.description}", f"path: {path}",

@@ -6,7 +6,7 @@ import math
 import re
 
 from . import _format
-from ._callables import valid_param
+from ._callables import cli_scalar, valid_param
 from ._errors import PackError
 from ._types import filename, validate_value
 
@@ -76,7 +76,7 @@ def _params(reader, path, params, success):
     for key, value in values.items():
         if key not in params:
             raise PackError(f"{path}: unknown parameter {key}")
-        if type(value) not in (str, int, float, bool) or (isinstance(value, str) and "\0" in value):
+        if not cli_scalar(value):
             raise PackError(f"{path}: {key} requires a scalar command-line value")
         if success and not valid_param(value, params[key]["type"]):
             raise PackError(f"{path}: {key} requires a value of type {params[key]['type']}")

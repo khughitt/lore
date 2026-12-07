@@ -26,9 +26,17 @@ class Callable:
 _PARAM_TYPES = {"string": (str,), "integer": (int,), "number": (int, float), "boolean": (bool,)}
 
 
+def cli_scalar(value):
+    return type(value) in (str, int, float, bool) and not (isinstance(value, str) and "\0" in value)
+
+
+def argv_value(value):
+    return str(value).lower() if isinstance(value, bool) else str(value)
+
+
 def valid_param(value, kind):
     """Check TOML scalar types, distinguishing booleans from integers."""
-    return type(value) in _PARAM_TYPES[kind]
+    return type(value) in _PARAM_TYPES[kind] and cli_scalar(value)
 
 
 def _table(value, where):

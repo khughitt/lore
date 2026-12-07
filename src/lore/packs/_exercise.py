@@ -8,6 +8,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+from ._callables import argv_value
 from ._errors import PackError
 from ._pack import load_pack
 from ._reader import working_tree
@@ -75,7 +76,7 @@ def _case(root, transform, case, work, path):
         if name not in case.params and "default" not in param:
             continue
         value = case.params[name] if name in case.params else param["default"]
-        argv.extend((f"--{name}", str(value).lower() if isinstance(value, bool) else str(value)))
+        argv.extend((f"--{name}", argv_value(value)))
     out = work / "out"
     out.mkdir()
     argv.extend(("--out", out))

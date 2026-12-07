@@ -23,9 +23,12 @@ def main(argv, env, cwd):
     hook = groups.add_parser('hook', help='relay notice subscribers; one envelope on stdin')
     hooks = hook.add_subparsers(dest='command', required=True)
     for name in ('profile-notice', 'stale-notice'): hooks.add_parser(name)
-    pack = groups.add_parser('pack', help='check a domain pack or compute a review digest')
+    pack = groups.add_parser('pack', help='check or exercise a domain pack, or compute a review digest')
     commands = pack.add_subparsers(dest='command', required=True)
     commands.add_parser('check').add_argument('dir')
+    exercise = commands.add_parser('exercise')
+    exercise.add_argument('dir')
+    exercise.add_argument('names', nargs='*', metavar='NAME')
     digest = commands.add_parser('digest')
     digest.add_argument('dir')
     digest.add_argument('statement_id')
@@ -39,7 +42,7 @@ def main(argv, env, cwd):
         sub.add_argument('--store', metavar='PATH')
     show.add_argument('--resolution', required=True)
     item = show.add_mutually_exclusive_group(required=True)
-    for option in ('--topic', '--skill', '--flow', '--tool'):
+    for option in ('--topic', '--skill', '--flow', '--transform', '--tool'):
         item.add_argument(option, metavar='PACK/ITEM')
     _context_parser(groups)
     args = parser.parse_args(argv)

@@ -2,17 +2,13 @@
 from dataclasses import dataclass
 from pathlib import PurePosixPath
 
-from . import _flows, _format
+from . import _cases, _flows, _format
+from ._callables import Callable, parse_callables
+from ._types import PackType, parse_types
 from ._errors import PackError
 from ._reader import relative
 from ._sources import Source, parse_sources
 from ._statements import Topic, parse_topic, statement_digest
-
-
-@dataclass(frozen=True)
-class Tool:
-    path: str
-    description: str
 
 
 @dataclass(frozen=True)
@@ -23,7 +19,12 @@ class Pack:
     topics: tuple[Topic, ...]
     skills: dict[str, str]
     flows: dict[str, str]
-    tools: dict[str, Tool]
+    types: dict[str, PackType]
+    transforms: dict[str, Callable]
+    tools: dict[str, Callable]
+    cases: dict[str, list[_cases.Case]]
+    digests: dict[str, str]
+    exercised: set[str]
     builds: tuple[str, ...]
 
 
@@ -104,7 +105,7 @@ def load_pack(reader, base):
         errors.append(f"{manifest}: name must match the pack directory {name}")
     if not _format.string(row.get("description")):
         errors.append(f"{manifest}: missing description")
-    for key in sorted(row.keys() - {"name", "description", "builds", "skills", "flows", "tools"}):
+    for key in sorted(row.keys() - {"name", "description", "builds", "skills", "flows", "tools", "types", "transforms"}):
         errors.append(f"{manifest}: unknown key {key}")
     source_path = f"{base}/sources.toml"
     sources = collect(lambda: parse_sources(reader.read(source_path), source_path), {})
@@ -148,18 +149,17 @@ def load_pack(reader, base):
             trees.add((key, reader.tree_id(directory)))
         except PackError as error:
             errors.append(str(error))
-    tools = {}
-    for key, entry in _declarations(row, "tools", manifest, errors):
-        path = entry.get("path")
-        if not _format.string(path) or not relative(path) or not path.startswith("tools/") or f"{base}/{path}" not in files:
-            errors.append(f"{manifest}: {key}: expected a file under tools/, got {path!r}")
-        else:
-            tools[key] = Tool(path, entry["description"])
+    type_declarations = row.get("types", {})
+    types = collect(parse_types, {}, reader, base, type_declarations)
+    transforms, tools = collect(parse_callables, ({}, {}), reader, base, row, types, seen)
+    callables = {**transforms, **tools}
+    cases = collect(_cases.load_cases, {}, reader, base, callables, types)
     builds = row.get("builds")
     if not _format.strings(builds):
         errors.append(f"{manifest}: builds must be a list of build ids")
         builds = []
     passes = set()
+    exercised_records = []
     for build in builds:
         if not relative(build) or "/" in build:
             errors.append(f"{manifest}: invalid build id {build!r}")
@@ -169,9 +169,23 @@ def load_pack(reader, base):
         if record is not None:
             errors.extend(_build_errors(record, path, files, sources))
             passes.update(collect(_flows.passing_trees, (), record, path))
+            exercised_records.append((path, collect(_cases.build_records, {}, record, path)))
     for key, tree in sorted(trees - passes):
         errors.append(f"{base}/flows/{key}: no passing build record for tree {tree}")
     if errors:
         raise PackError("\n".join(errors))
-    return Pack(name, row["description"], sources, tuple(topics), skills, flows, tools, tuple(builds))
+    digests = {key: _cases.exercise_digest(reader, base, transform, types, type_declarations)
+               for key, transform in transforms.items()}
+    exercised = set()
+    for path, records in exercised_records:
+        for key, (digest, runtime) in records.items():
+            if digests.get(key) != digest:
+                continue
+            if len(runtime) != len(transforms[key].needs):
+                raise PackError(f"{path}: exercised.{key}.runtime must record one version per need")
+            if any(case.expected is not None for case in cases[key]):
+                exercised.add(key)
+    return Pack(name=name, description=row["description"], sources=sources, topics=tuple(topics),
+                skills=skills, flows=flows, types=types, transforms=transforms, tools=tools,
+                builds=tuple(builds), cases=cases, digests=digests, exercised=exercised)
 

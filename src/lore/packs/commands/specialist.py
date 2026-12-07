@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys
 
-from .._delivery import instruction_text, load_text, tool_path, topic_text
+from .._delivery import callable_text, instruction_text, load_text, topic_text
 from .._errors import PackError
 from .._format import name
 from .._recipe import resolve_local, resolve_shared
@@ -27,7 +27,7 @@ def run_specialist(args, cwd, env):
             return 0
         if resolved.id != args.resolution:
             raise PackError("the specialist now resolves differently from the load that printed this command; run load again")
-        item = args.topic or args.skill or args.flow or args.tool or ""
+        item = args.topic or args.skill or args.flow or args.transform or args.tool or ""
         parts = item.split("/")
         if len(parts) != 2 or not all(parts):
             raise PackError(f"{item!r}: expected PACK/ITEM")
@@ -40,7 +40,8 @@ def run_specialist(args, cwd, env):
                 kind = "flow" if args.flow else "skill"
                 print(instruction_text(resolved, store, parts[0], kind, parts[1], cache), end="")
             else:
-                print(tool_path(resolved, store, *parts, cache))
+                kind = "transform" if args.transform else "tool"
+                print(callable_text(resolved, store, parts[0], kind, parts[1], cache), end="")
     except (PackError, OSError) as error:
         print(f"lore specialist: {error}", file=sys.stderr)
         return 1

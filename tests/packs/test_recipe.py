@@ -95,3 +95,16 @@ def test_colliding_names_and_invalid_pack(tmp_path):
     with pytest.raises(PackError, match=head):
         resolve_shared(store, "combo", head)
 
+
+
+def test_tool_and_transform_share_provider_namespace(tmp_path):
+    store = make_store(tmp_path / "store")
+    other = write_pack(store, "gadgets")
+    manifest = other / "PACK.toml"
+    manifest.write_text(manifest.read_text().split("[skills.widget-qa]")[0] +
+                        '[transforms.count-widgets]\ndescription="Count"\npath="tools/count"\nneeds=[]\n')
+    (other / "skills/widget-qa/SKILL.md").unlink()
+    put(store, "specialists/combo.toml", BASE + PACK + PACK.replace("widgets", "gadgets"))
+    commit_all(store, "two providers")
+    with pytest.raises(PackError, match="count-widgets supplied by both"):
+        resolve_shared(store, "combo", "HEAD")

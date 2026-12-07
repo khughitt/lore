@@ -38,7 +38,7 @@ def pack(tmp_path):
 def test_fresh_flow(pack):
     result = lore(pack, "pack", "check", ".")
     assert result.returncode == 0, result.stderr
-    assert result.stdout == b"flow inspect: fresh\n"
+    assert result.stdout == b"flow inspect: fresh\ntool count-widgets: declared\n"
 
 
 @pytest.mark.parametrize("change,reason", [

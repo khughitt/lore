@@ -1,4 +1,4 @@
-"""Check one working-tree pack or print a statement's review digest."""
+"""Check or exercise a working pack, or print a statement review digest."""
 from pathlib import Path
 import sys
 
@@ -15,6 +15,14 @@ def run_pack(args, cwd, env):
         if args.command == "check":
             for name in pack.flows:
                 print(f"flow {name}: fresh")
+            for name in pack.transforms:
+                status = "exercised" if name in pack.exercised else "declared"
+                print(f"transform {name}: {status}")
+            for name in pack.tools:
+                print(f"tool {name}: declared")
+        if args.command == "exercise":
+            from .._exercise import exercise
+            print(exercise(root, pack, args.names, env), end="")
         if args.command == "digest":
             for topic in pack.topics:
                 for statement in topic.statements:

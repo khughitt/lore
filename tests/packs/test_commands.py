@@ -4,7 +4,7 @@ from .conftest import lore, write_pack
 def test_pack_cli(tmp_path):
     base = write_pack(tmp_path)
     check = lore(tmp_path, "pack", "check", base)
-    assert (check.returncode, check.stdout, check.stderr) == (0, b"", b"")
+    assert (check.returncode, check.stdout, check.stderr) == (0, b"tool count-widgets: declared\n", b"")
     digest = lore(tmp_path, "pack", "digest", base, "wid-meas-002")
     assert digest.returncode == 0 and digest.stdout.strip() in (base / "knowledge/measuring.md").read_bytes()
     (base / "tools/count").unlink()
@@ -103,7 +103,8 @@ def test_export_repairs_edits_partial_content_and_modes(tmp_path):
     for damage in ("content", "mode", "extra", "none"):
         result = show("--tool", "widgets/count-widgets")
         assert b"replac" in result.stderr
-        tool = Path(result.stdout.decode().strip())
+        usage = next(line for line in result.stdout.decode().splitlines() if line.startswith("usage: "))
+        tool = Path(shlex.split(usage.removeprefix("usage: "))[0])
         assert subprocess.check_output([tool], env=GIT_ENV) == b"counted\n"
         if damage == "content":
             tool.write_text("edited")
@@ -146,3 +147,19 @@ def test_unreadable_export_is_repaired(tmp_path):
         pytest.skip("requires an unprivileged user")
     result = pull()
     assert result.returncode == 0 and b"replac" in result.stderr and support.read_text() == "Check widths.\n"
+
+
+def test_historical_pins_check_tool_contract_at_the_selected_revision(tmp_path):
+    store = make_store(tmp_path / "store")
+    path = store / "packs/widgets/PACK.toml"
+    without_tools = path.read_text().split("[tools.count-widgets]")[0]
+    path.write_text(without_tools + '[tools.count-widgets]\ndescription="Count"\npath="tools/count"\n')
+    untyped = commit_all(store, "untyped declaration")
+    path.write_text(without_tools)
+    no_tools = commit_all(store, "no callable")
+    old = lore(store, "specialist", "load", "widgets", "--at", untyped, "--store", store)
+    assert old.returncode == 1 and b"count-widgets" in old.stderr
+    earlier = lore(store, "specialist", "load", "widgets", "--at", no_tools, "--store", store)
+    assert earlier.returncode == 0, earlier.stderr
+    assert b"--topic widgets/measuring" in earlier.stdout
+    assert b"--tool" not in earlier.stdout

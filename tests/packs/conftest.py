@@ -63,6 +63,9 @@ description="Check a batch"
 [tools.count-widgets]
 description="Count a batch"
 path="tools/count"
+needs=[]
+effects=[]
+reproducible=false
 ''')
     put(base, "sources.toml", '''[smith2001]
 kind="publication"

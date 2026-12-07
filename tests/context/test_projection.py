@@ -68,3 +68,11 @@ def test_projection_refuses_a_stale_home(candidate):
     (candidate / FILE).write_bytes(b'wrong home file')
     result = projection(candidate, [dict(name='off', facts=policy('off'), preexisting_hook_mean=0)])
     assert result.returncode == 1 and b'stale' in result.stderr
+
+
+def test_projection_names_the_cell_for_a_malformed_label_fact(candidate):
+    cell = dict(name='malformed', facts={'target.project': None}, preexisting_hook_mean=0)
+    result = projection(candidate, [cell])
+    assert result.returncode == 1
+    assert b'lore context: cell 1 (malformed): fact target.project must be an object' in result.stderr
+    assert b'Traceback' not in result.stderr

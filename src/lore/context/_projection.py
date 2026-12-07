@@ -4,6 +4,7 @@ import math
 from ._checkout import label
 from ._corpus import read_view
 from ._errors import ContextError
+from ._facts import load_context
 from ._homes import check_homes, home_path
 from ._serving import resolve, serve
 
@@ -26,6 +27,10 @@ def project(root, home, cells):
             raise ContextError(f'cell {index}: expected a nonempty name and a facts object')
         if type(mean) not in (int, float) or mean < 0 or (type(mean) is float and not math.isfinite(mean)):
             raise ContextError(f'cell {index}: preexisting_hook_mean must be a finite, nonnegative byte count')
+        try:
+            load_context({'schema': 1, 'name': name, 'facts': facts})
+        except ContextError as error:
+            raise ContextError(f'cell {index} ({name}): {error}') from None
         delivery = serve(candidate, facts, label(facts, None), root=root)
         if delivery.recovery or delivery.context is None:
             raise ContextError(f'cell {index} ({name}): {delivery.text.splitlines()[0]}')

@@ -161,3 +161,19 @@ def test_front_door_budget_project_and_label(checkout):
         assert facts[name]['value'] is None
         assert 'fixture refused' in facts[name]['reason']
     assert label(facts, root) == 'an unregistered checkout'
+
+
+@pytest.mark.parametrize(('source', 'expected'), [
+    ('@test-fast:\n    true\n', True),
+    ('import "shared.just"\n', None),
+    ('import? "shared.just"\n', None),
+])
+def test_front_door_handles_quiet_recipes_and_preserves_guidance_for_imports(checkout, source, expected):
+    root, _, env = checkout
+    init_git(root, env)
+    (root / 'justfile').write_text(source)
+    (root / 'shared.just').write_text('test-fast:\n    true\n')
+    result = checkout_facts(root, env)['target.test_front_door']
+    assert result['value'] is expected
+    if expected is None:
+        assert 'import' in result['reason']

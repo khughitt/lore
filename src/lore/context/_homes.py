@@ -104,9 +104,21 @@ def home_names(root, view):
         if result.returncode:
             raise ContextError(f'cannot list {HOMES} from the index')
         paths = [Path(os.fsdecode(path)) for path in result.stdout.split(b'\0') if path]
+        files = [path.name for path in paths if path.parent == Path(HOMES)]
     else:
-        paths = list((Path(root) / HOMES).glob('*.json'))
-    return sorted(p.stem for p in paths if p.suffix == '.json' and not p.name.endswith('.manifest.json'))
+        try:
+            files = [path.name for path in (Path(root) / HOMES).iterdir()]
+        except FileNotFoundError:
+            files = []
+        except OSError as error:
+            raise ContextError(f'cannot list {HOMES}: {error.strerror}') from None
+    names = set()
+    for filename in files:
+        for suffix in ('.manifest.json', '.json', '.md'):
+            if filename.endswith(suffix):
+                names.add(filename.removesuffix(suffix))
+                break
+    return sorted(names)
 
 
 def home_path(home, suffix):

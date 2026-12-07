@@ -15,7 +15,7 @@ from ._git import EXECUTING_ROOT
 from ._homes import write_homes
 from ._projection import project
 from ._record import build_record, selector_identity
-from ._serving import recovery_line, registered_root, resolve, serve, validate_lookup
+from ._serving import recovery_line, registered_root, resolve, serve, source_revision, validate_lookup
 
 
 def run(args, cwd, root=EXECUTING_ROOT, *, env=None):
@@ -134,7 +134,9 @@ def _checkout_rules(args, cwd, env):
         return 2 if result.recovery else 0
     record = build_record('live', result.context, candidate.corpus, result.decisions, result.text.encode(),
                           selector_identity(EXECUTING_ROOT))
-    record.update(served_generation=candidate.generation, served_revision=candidate.revision, facts=facts)
+    revision = source_revision(root, args.home, candidate) if result.context is not None else None
+    record['replayable'] = bool(record['replayable'] and revision)
+    record.update(served_generation=candidate.generation, served_revision=revision, facts=facts)
     sys.stdout.write(json.dumps(record, indent=2) + '\n')
     return 0
 

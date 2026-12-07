@@ -256,3 +256,25 @@ def resolve(root, home, generation=None):
     except (ContextError, OSError, UnicodeError) as error:
         raise GenerationMissing(f'cannot read generation {generation}: {error}') from None
     raise GenerationMissing(f'unknown generation {generation} for {home}')
+
+
+def source_revision(root, home, served):
+    """Name a commit only when it can replay the served generation's inputs."""
+    if served.revision is not None:
+        return served.revision
+    try:
+        head = _git.run(root, 'rev-parse', '--verify', 'HEAD')
+        if head.returncode:
+            return None
+        revision = head.stdout.decode('ascii').strip()
+
+        def read(path, *, required=True):
+            return _git_read(root, revision, path, required=required)
+
+        manifest = _manifest(read(home_path(home, '.manifest.json')), home)
+        if manifest != served.manifest:
+            return None
+        committed = _load_generation(home, manifest, read, revision)
+    except (ContextError, OSError, UnicodeError):
+        return None
+    return revision if isinstance(verify(committed), Verified) else None

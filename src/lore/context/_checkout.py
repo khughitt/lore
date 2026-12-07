@@ -14,7 +14,8 @@ _PROTECTED = {'test-one', 'test-full', 'setup', 'docs', 'check-hygiene'}
 _PREFIX = re.compile(r'[a-z][a-z0-9_-]*')
 _GUIDE = re.compile(r'^Code follows `(?:docs|tools)/code-organization\.md`\.'
                     r'|^Authority:[^\n]*`docs/code-organization\.md`', re.MULTILINE)
-_FRONT_DOOR = re.compile(r'^test-fast(?:[ \t]+[^:\n]*)?:(?!=)', re.MULTILINE)
+_FRONT_DOOR = re.compile(r'^@?test-fast(?:[ \t]+[^:\n]*)?:(?!=)', re.MULTILINE)
+_IMPORT = re.compile(r'^[ \t]*import\??[ \t]+', re.MULTILINE)
 _OUTSIDE = 'Git: outside a work tree'
 
 
@@ -121,15 +122,23 @@ def _test_policy(top, project, where_error, env):
     return _known('broad' if stage == 'supported' else 'off', f'project stage {stage}')
 
 
+def _front_door(text):
+    if _FRONT_DOOR.search(text):
+        return True
+    if _IMPORT.search(text):
+        raise ValueError('justfile imports may define test-fast')
+    return False
+
+
 def _text_fact(top, names, predicate):
     for name in names:
         path = top / name
         try:
-            return _known(bool(predicate.search(path.read_text(encoding='utf-8'))), f'Git top-level {name}')
+            return _known(bool(predicate(path.read_text(encoding='utf-8'))), f'Git top-level {name}')
         except FileNotFoundError:
             if path.is_symlink():
                 return _unknown(f'{name} symlink has no readable target')
-        except (OSError, UnicodeError) as error:
+        except (OSError, ValueError) as error:
             return _unknown(error)
     return _known(False, f'No {names[0]} at the Git top level')
 
@@ -160,9 +169,9 @@ def checkout_facts(path, env):
         facts['target.test_policy'] = _test_policy(top, project, where_error, env)
     except (OSError, ValueError) as error:
         facts['target.test_policy'] = _unknown(error)
-    facts['target.code_guide'] = (_text_fact(top, ('AGENTS.md',), _GUIDE)
+    facts['target.code_guide'] = (_text_fact(top, ('AGENTS.md',), _GUIDE.search)
                                   if top else _known(False, _OUTSIDE))
-    facts['target.test_front_door'] = (_text_fact(top, ('justfile', 'Justfile', '.justfile'), _FRONT_DOOR)
+    facts['target.test_front_door'] = (_text_fact(top, ('justfile', 'Justfile', '.justfile'), _front_door)
                                        if top else _known(False, _OUTSIDE))
     return facts
 

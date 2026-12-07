@@ -186,7 +186,8 @@ resolves the registered Lore checkout through `tasks`.
 - `lore context checkout-rules [--home NAME] [--generation ID] [--path DIR] [--json]`
   serves the routed rules for a checkout. The defaults are `claude`, the current
   generation and the current directory. JSON includes the fact evidence, served
-  generation and historical commit when applicable.
+  generation and its source commit when verifiable. A working generation
+  without a matching commit and a degraded lookup both set `replayable` to false.
 - `lore context project --home NAME --cells FILE [--json]` reports launch bytes
   for recorded checkout cells. Each JSON cell has `name`, `facts` and
   `preexisting_hook_mean`. The last field is the unrounded mean in bytes of all
@@ -276,7 +277,9 @@ justfile, `tasks where` for project and stage, and `PATH` for `host-budget`. It
 follows vendored `tt` for `test` and `test-fast`, ignoring the per-run `TT_FORCE`
 override. A policy that skips both supplies `off`, and one that runs both supplies
 `broad`. Partial coverage or a policy error leaves the policy unknown and both
-branches are kept.
+branches are kept. Quiet `@test-fast` recipes count as a test front door. When a
+justfile imports recipes and the local file cannot establish that `test-fast`
+is absent, the fact stays unknown. The reader does not execute recipes.
 
 `lore hook checkout-rules` accepts native Claude Code SessionStart and
 SubagentStart JSON. It emits a separate `additionalContext` block for the current

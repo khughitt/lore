@@ -136,3 +136,12 @@ def test_interrupted_write_preserves_whole_files_and_reruns(home_repo, monkeypat
     assert check(root)[0]
     write_homes(root)
     assert not check(root)[0]
+
+
+@pytest.mark.parametrize('staged', [False, True])
+def test_missing_home_context_cannot_leave_its_outputs_unchecked(home_repo, staged):
+    root = home_repo
+    (root / CONTEXT).unlink()
+    if staged:
+        git(root, 'add', CONTEXT)
+    assert any(CONTEXT in problem for problem in check(root)[0])

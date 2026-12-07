@@ -4,10 +4,12 @@ import shutil
 import subprocess
 import sys
 
+import pytest
+
 from lore.context._corpus import APPLICABILITY
 from lore.context._homes import write_homes
 
-from .conftest import ROOT, _git_env, git, git_repo
+from .conftest import ROOT, _git_env, git, git_repo, write_tree
 from .test_homes import CONTEXT, FILE, MANIFEST, RAW, example
 
 
@@ -34,8 +36,8 @@ def tools_env(tmp_path, root):
     return env
 
 
-def lookup(root, env, *args):
-    return subprocess.run([sys.executable, str(ROOT / 'bin/lore'), 'context', 'checkout-rules',
+def lookup(root, env, *args, launcher=ROOT / 'bin/lore'):
+    return subprocess.run([sys.executable, str(launcher), 'context', 'checkout-rules',
                            '--path', str(root), *args], cwd=root, env=env, capture_output=True, text=True)
 
 
@@ -89,3 +91,33 @@ def test_unresolvable_registered_root_fails_before_lookup(tmp_path):
     assert run.returncode == 1
     assert 'lore context:' in run.stderr and 'registered lore root' in run.stderr
     assert not run.stdout
+
+
+@pytest.mark.parametrize('working_input', ['committed', 'degraded', 'regenerated'])
+def test_only_a_verified_generation_at_a_commit_is_replayable(repo, tmp_path, working_input):
+    root = repo
+    write_tree(root, *example())
+    (root / CONTEXT).parent.mkdir()
+    (root / CONTEXT).write_bytes(RAW)
+    write_homes(root)
+    tooling = tmp_path / 'tooling'
+    tooling.mkdir()
+    env = tools_env(tooling, root)
+    git(root, 'add', '-A', env=env)
+    git(root, 'commit', '-qm', 'committed generation', env=env)
+    head = git(root, 'rev-parse', 'HEAD', env=env).decode().strip()
+    if working_input != 'committed':
+        (root / CONTEXT).write_bytes(RAW + b'\n')
+    if working_input == 'regenerated':
+        write_homes(root)
+
+    result = lookup(root, env, '--json', launcher=root / 'bin/lore')
+    assert result.returncode == 0, result.stderr
+    record = json.loads(result.stdout)
+    if working_input == 'committed':
+        assert record['served_revision'] == head
+        assert record['replayable'] is True
+    else:
+        assert record['served_revision'] is None
+        assert record['replayable'] is False
+        assert (record['context'] is None) == (working_input == 'degraded')

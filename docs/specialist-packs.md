@@ -123,6 +123,8 @@ passed_tree = "0123456789abcdef0123456789abcdef01234567"
 
 Lore reads the flow directory and requires `flow.json` to name the declared flow. It verifies the version 1 stamp directly after the frontmatter in `SKILL.md`. The inputs digest covers the sorted paths and bytes of every file except the rendered skill and files under `steps/`. The body digest covers the rendered skill with only the stamp line removed. The output `flow inspect: fresh` reports render freshness. Lore does not invoke the renderer or validator. For both a working pack and a pinned commit it requires a listed build to record a pass for the current flow tree, including the rendered skill, step records and file modes. Historical records stay with their builds.
 
+A flow cites statements in an Evidence list: `Evidence: ` followed by comma-separated backticked statement IDs on one line, for example ``Evidence: `wid-meas-001`, `wid-meas-002`.`` For a working pack and a pinned commit alike, the checker resolves every listed ID in the flow's fragments (the files the inputs digest covers) against the pack's topics and reports each one no topic defines as `<path>:<line>: unknown statement <id>`. Only these lists are citations: other backticked text in a fragment, the rendered skill and files under `steps/` are not checked. A passing build record does not excuse an unresolved citation.
+
 ## Recipes and resolution
 
 Store shared recipes in `specialists/<name>.toml`. Local recipes use the same path at the consuming project's Git top level. Both require a matching name, description, nonempty role and at least one pack or include.

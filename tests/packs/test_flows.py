@@ -1,4 +1,5 @@
 """Exercise pack flow freshness, build receipts and pinned delivery."""
+import hashlib
 import json
 from pathlib import Path
 import shlex
@@ -116,3 +117,48 @@ def test_cross_pack_flow_name_refused(pack):
     commit_all(store, "duplicate flow")
     result = lore(store, "specialist", "load", "widgets", "--at", "HEAD", "--store", store)
     assert result.returncode == 1 and b"flow inspect supplied by both" in result.stderr, result.stderr
+
+
+def restamp(store, pack, flow):
+    """Refresh the render stamp's inputs hash and the build's passed tree after editing fragments."""
+    skill = flow / "SKILL.md"
+    inputs = hashlib.sha256()
+    for path in sorted(p for p in flow.rglob("*") if p.is_file()):
+        relative = path.relative_to(flow).as_posix()
+        if relative == "SKILL.md" or relative.startswith("steps/"):
+            continue
+        inputs.update(f"{relative}\t{hashlib.sha256(path.read_bytes()).hexdigest()}\n".encode())
+    text = skill.read_text()
+    old = text.split("inputs sha256:")[1][:64]
+    skill.write_text(text.replace(old, inputs.hexdigest()))
+    git(store, "add", "--", str(flow))
+    tree = git(store, "rev-parse", git(store, "write-tree") + ":" + flow.relative_to(store).as_posix())
+    record = pack / "builds/quick/BUILD.toml"
+    record.write_text(record.read_text().split("passed_tree=")[0] + f'passed_tree="{tree}"\n')
+
+
+def test_evidence_citations_resolve_against_statements(pack):
+    store = pack.parents[1]
+    flow = pack / "flows/inspect"
+    append(flow / "flow.md", "Evidence is a list of statement IDs, such as `not-cited`.\n")
+    append(flow / "nodes/measure.md",
+           "Use `de-model` here. Evidence: `wid-meas-001`, `wid-meas-404`.\n"
+           "Evidence: `wid-meas-002`.\n")
+    put(flow, "steps/one.md", "Evidence: `wid-step-404`.\n")
+    restamp(store, pack, flow)
+    result = lore(pack, "pack", "check", ".")
+    assert result.returncode == 1, result.stderr
+    errors = result.stderr.decode().splitlines()
+    assert errors == ["lore pack: widgets/flows/inspect/nodes/measure.md:2: unknown statement wid-meas-404"]
+    commit_all(store, "dangling citation")
+    load = lore(store, "specialist", "load", "widgets", "--at", "HEAD", "--store", store)
+    assert load.returncode == 1
+    assert b"flows/inspect/nodes/measure.md:2: unknown statement wid-meas-404" in load.stderr, load.stderr
+
+
+def test_resolved_evidence_citations_pass(pack):
+    flow = pack / "flows/inspect"
+    append(flow / "nodes/measure.md", "Evidence: `wid-meas-001`, `wid-meas-002`.\n")
+    restamp(pack.parents[1], pack, flow)
+    result = lore(pack, "pack", "check", ".")
+    assert result.returncode == 0, result.stderr

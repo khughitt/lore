@@ -144,6 +144,7 @@ def load_pack(reader, base):
         if key not in flow_dirs:
             errors.append(f"{directory}: missing flow directory")
             continue
+        errors.extend(_flows.evidence_errors(reader, directory, files, seen))
         try:
             _flows.check_render(reader, directory, key, files)
             trees.add((key, reader.tree_id(directory)))

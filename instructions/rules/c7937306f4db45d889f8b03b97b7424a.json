@@ -1,0 +1,37 @@
+{
+  "assessments": [],
+  "events": [],
+  "id": "rule:c7937306f4db45d889f8b03b97b7424a",
+  "impact": {
+    "categories": [],
+    "reason": "Classification not yet reviewed.",
+    "tier": "unknown"
+  },
+  "incidents": [],
+  "purpose": {
+    "basis": "unknown",
+    "sources": [],
+    "text": "Purpose not yet recorded."
+  },
+  "relations": [
+    {
+      "kind": "split_from",
+      "targets": [
+        "rule:96745a06cd69497b8ffe0511c66bda2f"
+      ]
+    }
+  ],
+  "revisions": [
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "dc1f2839233a4cf22b452678b2ae2ccae583480020e2cbd3241e8eddf4cc7e8f",
+      "text": "  A Codex session that performed a review reads its own\n  identity (never on another session's behalf), in the turn that performed it with a\n  fresh command (never a terminal left from an earlier turn):\n  `timeout 2 relay model --harness codex --pretty` prints `codex/<model>` when\n  verified and `codex` otherwise. Copy the printed value; when the command exits\n  non-zero or times out, the value is `codex`. Whenever it is bare `codex`, name the\n  stderr reason or the exit status in the review, or for a self-review in a separate\n  task note, never in the `review:` note. A reviewer copies that value into the\n  `review:` note it writes and states it in its review.\n"
+    }
+  ],
+  "schema": 1,
+  "searches": [],
+  "sources": [],
+  "state": "active",
+  "title": "Read the Codex reviewer identity"
+}

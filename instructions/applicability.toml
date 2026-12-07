@@ -258,3 +258,21 @@ rule_sha256 = "338361491033fa50eebd496e47b5d675c812b64ae704f7348ae9d84f8e5e2c4b"
 accompanies = ["rule:96745a06cd69497b8ffe0511c66bda2f", "rule:86172e9df3bc47369bde0a298b8a292a"]
 note = "The lead-in sentence above the two note shapes; selected whenever either is."
 rule_sha256 = "c25bb56ecb88cf1b207a3e53352e0b29e84c63dfae7452ca167fdf5c8a3b8951"
+
+[rule.c7937306f4db45d889f8b03b97b7424a]
+when = [{ fact = "actor.harness", not_in = ["claude-code"] }]
+rule_sha256 = "dc1f2839233a4cf22b452678b2ae2ccae583480020e2cbd3241e8eddf4cc7e8f"
+
+[rule.052641cffa3e43758375236e05e88190]
+any = [
+  { when = [{ fact = "target.test_policy", in = ["broad"] }] },
+  { when = [{ fact = "actor.harness", not_in = ["claude-code"] }] },
+]
+rule_sha256 = "ef39fdc5e35bc4273bec9017caeded02a917ea25a8f050d9b024ef83aa5847d3"
+
+[rule.25fa8a1b31964bcc8bd40188a27c41f4]
+any = [
+  { when = [{ fact = "target.test_policy", in = ["off"] }] },
+  { when = [{ fact = "actor.harness", not_in = ["claude-code"] }] },
+]
+rule_sha256 = "4bbc3483d3aa5d081d739fcd31e91404da8bdf00f3da3f3769b7e70df15f6086"

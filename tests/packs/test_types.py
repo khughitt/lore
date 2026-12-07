@@ -67,6 +67,7 @@ def test_invalid_schema_without_a_case(tmp_path, properties, problem):
 @pytest.mark.parametrize("field_type,constraints,problem", [
     ("string", {"minimum": 0}, "minimum"),
     ("integer", {"maximum": 1.5}, "maximum"),
+    ("number", {"maximum": "NaN"}, "NaN is not an ordered bound"),
     ("integer", {"minimum": True}, "minimum"),
     ("number", {"enum": [1, {}]}, "enum"),
     ("string", {"unique": 1}, "unique"),

@@ -13,6 +13,7 @@ from ._corpus import APPLICABILITY, load
 from ._errors import ContextError
 from ._git import EXECUTING_ROOT
 from ._homes import write_homes
+from ._projection import project
 from ._record import build_record, selector_identity
 from ._serving import recovery_line, registered_root, resolve, serve, validate_lookup
 
@@ -37,6 +38,8 @@ def run(args, cwd, root=EXECUTING_ROOT, *, env=None):
             return _approve(root, args.rules)
         if args.command == 'checkout-rules':
             return _checkout_rules(args, cwd, env)
+        if args.command == 'project':
+            return _project(root, pathlib.Path(cwd) / args.cells, args)
         if args.command == 'shadow-band':
             return _shadow_band(root, args)
     except ContextError as error:
@@ -133,4 +136,16 @@ def _checkout_rules(args, cwd, env):
                           selector_identity(EXECUTING_ROOT))
     record.update(served_generation=candidate.generation, served_revision=candidate.revision, facts=facts)
     sys.stdout.write(json.dumps(record, indent=2) + '\n')
+    return 0
+
+
+def _project(root, cells_path, args):
+    result = project(root, args.home, _context(cells_path))
+    if args.json:
+        sys.stdout.write(json.dumps(result, indent=2) + '\n')
+    else:
+        columns = ('name', 'F', 'B', 'replaced', 'H', 'U')
+        rows = [tuple(str(row[key]) for key in columns) for row in result['cells']]
+        print(report_table(f"Launch bytes, generation {result['generation']}", columns, rows,
+                           width=shutil.get_terminal_size((100, 0)).columns, numeric=set(range(1, 6))))
     return 0

@@ -8,15 +8,16 @@ import subprocess
 EXECUTING_ROOT = pathlib.Path(__file__).resolve().parents[3]
 
 
-def run(root, *args):
+def run(root, *args, env=None):
     """`git -C <root> <args>` with bytes output; never raises on a non-zero exit.
 
     A commit hook exports GIT_DIR and GIT_INDEX_FILE, which win over `-C`. They are kept
     for the executing checkout, so a pre-commit check reads the index being committed,
     and dropped for every other repository, so a fixture or a foreign checkout reads its own.
     """
-    env = os.environ
-    if pathlib.Path(root).resolve() != EXECUTING_ROOT:
+    explicit = env is not None
+    env = env if explicit else os.environ
+    if explicit or pathlib.Path(root).resolve() != EXECUTING_ROOT:
         names = _local_env_names()
         env = {key: value for key, value in env.items() if key not in names}
     return subprocess.run(['git', '-C', str(root), *args], capture_output=True, env=env)

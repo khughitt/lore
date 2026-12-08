@@ -4,6 +4,7 @@ import pathlib
 import re
 import shlex
 import subprocess
+import tomllib
 from ._configuration import ProfileError, load, compose, expand, HARNESS, KEYS, PLACEHOLDER
 from ._tasks import query
 from ._projects import private_listing
@@ -72,11 +73,36 @@ def _known(names, config):
 def _config(env):
     row = query(["resolve", "lore", "--json"], env)["results"][0]
     if row["status"] == "unregistered":
-        raise LoreUnregistered("tasks resolve lore: lore is not registered")
-    entry = row.get("entry")
-    if not isinstance(entry, dict) or not isinstance(entry.get("records"), str):
-        raise ProfileError("tasks resolve lore: missing entry.records")
-    return load(CORPUS / "profiles/profiles.toml", pathlib.Path(entry["records"]) / "profiles.toml", env)
+        private = _client_profile_file(env)
+        if private is None:
+            raise LoreUnregistered("tasks resolve lore: lore is not registered")
+    else:
+        entry = row.get("entry")
+        if not isinstance(entry, dict) or not isinstance(entry.get("records"), str):
+            raise ProfileError("tasks resolve lore: missing entry.records")
+        private = pathlib.Path(entry["records"]) / "profiles.toml"
+    return load(CORPUS / "profiles/profiles.toml", private, env)
+
+
+def _client_profile_file(env):
+    config = pathlib.Path(env.get("XDG_CONFIG_HOME", ""))
+    if not config.is_absolute():
+        config = pathlib.Path(env.get("HOME", str(pathlib.Path.home()))) / ".config"
+    marker = config / "tasks/records-route.enrolled"
+    descriptor = marker.with_name("records-route.toml")
+    if not os.path.lexists(marker) and not os.path.lexists(descriptor):
+        return None
+    # The preceding Tasks resolver has validated the installed enrollment.
+    try:
+        route = tomllib.loads(descriptor.read_text())
+        host = pathlib.Path("/proc/sys/kernel/hostname").read_text().strip()
+        if marker.read_text().strip() != "1" or route["version"] != 1 or route["host"] != host:
+            raise ValueError("invalid client routing enrollment")
+        if route["authority_host"] == host:
+            return None
+    except (OSError, ValueError, KeyError) as error:
+        raise ProfileError(f"{descriptor}: {error}") from error
+    return config / "lore/profiles.toml"
 
 
 def _selection(canonical, row, config, env, override=True):

@@ -38,6 +38,13 @@ an error, not a reason to guess an installation path.
 
 ## Configuration and selection
 
+A records-enrolled client whose Lore registration has been removed reads the
+authoritative private definitions from `lore/profiles.toml` under its XDG
+configuration directory. Use the same private schema as the registered store
+and keep the file under operator control. Tasks validates enrollment before
+that selection. An enrolled authority with a registered Lore entry uses that
+entry's private definitions.
+
 `profiles/profiles.toml` is public. The private file is `profiles.toml` under the
 lore records directory returned as `entry.records` by `tasks resolve lore --json`.
 The production resolver never reads ops's profile config or identity mirror.

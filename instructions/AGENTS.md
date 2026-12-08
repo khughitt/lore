@@ -213,15 +213,16 @@ it this way:
   the other rules here already require; it adds no gate, checkpoint or stop.
 - Each constraint, non-goal or settled fact written into a brief, design, plan or scope
   block marked established ("do not re-derive") names its basis: the user's words with
-  their source (what they `intended` or `authorized`), a recorded ruling, or the author's
-  own call, labelled as an agent's (`inferred`). An agent's recommendation that the user
-  asked to have recorded stays the agent's call, with that request as its source, until
-  the user adopts it in their own words. A spec or plan review flags each binding
-  constraint that neither traces to the user's words or a ruling nor is marked as an
-  agent's call. Approval adopts the artifact without making its agent calls the user's
-  requirements: a later session may question one as an agent's call, taking any change
-  to the approved artifact back as the approval rules require. Existing documents gain
-  bases when next revised; this rule rewrites none.
+  their source (what they `intended` or `authorized`), a recorded ruling naming who made
+  it, or the author's own call, labelled as an agent's. An agent's ruling, and an agent's
+  recommendation that the user asked to have recorded, stay the agent's call, with that
+  ruling or request as the source, until the user adopts it in their own words. A spec or
+  plan review flags each binding constraint that neither traces to the user's words nor
+  is marked as an agent's call. Approval adopts the artifact without making its agent
+  calls the user's requirements: a later session may question one as an agent's call,
+  taking any change to the approved artifact back as the approval rules require. A
+  revision gives bases to the constraints it writes or changes; this rule rewrites no
+  existing document.
 
 ## Decisions
 

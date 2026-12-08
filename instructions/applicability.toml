@@ -111,10 +111,10 @@ rule_sha256 = "1496d212378747e8c0ab9ca9dc40ecd9856ea8022fca941b0d94d0620996d4b4"
 [rule.ef4624ba160b4114bb19269201b38724]  # Constraints in briefs and designs name their basis
 any = [
   { when = [{ fact = "actor.role", in = ["reviewer"] }] },
-  { governs = ["run-reviews", "task-records", "dispatch"] },
+  { governs = ["run-reviews", "task-records", "dispatch", "edit-code"] },
 ]
-note = "Binds spec and plan reviewers (role, run-reviews) and authors of constraints: scope bodies and their established blocks are task records, briefs go out through dispatch, and a design or plan session also writes task records (spec and plan links, gate notes). No duty names spec or plan authoring on its own, so a session doing only that is covered through task-records; check this before approving."
-rule_sha256 = "225a47ca72e6b1d419b045d62bebf31972524b775ceae0b6df7aef699668e30a"
+note = "Binds spec and plan reviewers (role, run-reviews) and authors and readers of constraints: scope bodies and their established blocks are task records, briefs go out through dispatch, a design or plan session writes task records (spec and plan links, gate notes), and a worker that implements a design or plan edits code. No duty names spec or plan authoring on its own; check that coverage before approving."
+rule_sha256 = "0736a63484cecc31e2dd8d352b205cd266f0a4bc42df408f0d32a38141d95f58"
 
 # --- Feedback
 

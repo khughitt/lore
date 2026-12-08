@@ -211,6 +211,17 @@ it this way:
 - When you report or combine figures, state the scope, units and basis wherever a reader
   could mistake them: what was counted, over what, and how you know. This names what
   the other rules here already require; it adds no gate, checkpoint or stop.
+- Each constraint, non-goal or settled fact written into a brief, design, plan or scope
+  block marked established ("do not re-derive") names its basis: the user's words with
+  their source (what they `intended` or `authorized`), a recorded ruling, or the author's
+  own call, labelled as an agent's (`inferred`). An agent's recommendation that the user
+  asked to have recorded stays the agent's call, with that request as its source, until
+  the user adopts it in their own words. A spec or plan review flags each binding
+  constraint that neither traces to the user's words or a ruling nor is marked as an
+  agent's call. Approval adopts the artifact without making its agent calls the user's
+  requirements: a later session may question one as an agent's call, taking any change
+  to the approved artifact back as the approval rules require. Existing documents gain
+  bases when next revised; this rule rewrites none.
 
 ## Decisions
 
@@ -661,7 +672,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 41bef8fe1468c278) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 41bef8fe1468c278. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 41bef8fe1468c278 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 9bd5002fe7d22c6b) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 9bd5002fe7d22c6b. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 9bd5002fe7d22c6b --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 

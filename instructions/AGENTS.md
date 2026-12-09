@@ -409,10 +409,15 @@ it this way:
   run or attend it; and whether it needs no other agent sessions open on the host.
 - A turn is the work since the user's last message, your subagents' work included; a
   session you launch from the shell (`claude -p`, `codex exec`, a dispatched worker or
-  reviewer) is a subagent here, so check before launching one and count it as spawned
-  and its work as your turn's. A background wake or loop tick does not start a new
-  turn. If the hook says a message the user typed matched a pending scheduled prompt,
-  ask them to rephrase it; that message has not reset the turn or ended a pause.
+  reviewer) is a subagent here, so check before launching one and count its work as
+  your turn's. The pause hook links such a launch to your root, and `hq pause status`
+  then counts it (one spawn, no root calls; run in the child, its status line ends
+  `linked:`), so add no manual spawn count on top. Count by hand only a launch the
+  hook does not link: hq `docs/turn-pause.md`, "Shell-launched sessions", lists those
+  cases (in a Codex sandbox, keep your session variable in the launch recipe to stay
+  linked). A background wake or loop tick does not start a new turn. If the hook says
+  a message the user typed matched a pending scheduled prompt, ask them to rephrase
+  it; that message has not reset the turn or ended a pause.
   A turn is past its range when it crosses an enforced limit `hq pause limits` prints
   (active time, root tool-call attempts, tree-wide subagents spawned), or the budget the user set for
   this turn as the first line of their own message, alone on the line and in the form
@@ -453,10 +458,12 @@ it this way:
   the pause report, park the task `--waiting-on user --reason decision` linked to or
   inline-opening a named decision (`--decision <uuid>` or `--decision-kind question
   --decision-origin workflow --decision-text "<decision>"`) with the decision as its
-  next step, and end the turn. As a subagent, or a session another
-  agent launched (even when the hook treats you as a root), park any claim
+  next step, and end the turn. As a subagent, or a session another agent launched
+  (even one the hook did not link, which it treats as a root), park any claim
   `--waiting-on agent` for whoever launched you and return a short status (done, left,
-  running); only the controller writes the pause report. The report gives what the
+  running); only the controller writes the pause report. A linked session learns of
+  this from the hook's child pause text, sent when its launcher's root pauses or ends
+  and when its own spend signal fires. The report gives what the
   turn spent (active time, tool calls, subagents, compactions, and tokens or rate
   limit where you can see them), what is done and verified, what is left with your
   estimate of its cost, anything that went wrong, and one decision with your

@@ -27,7 +27,12 @@
 <!-- rule:2c1ea3727a7447348cb807cfae1c735e begin -->
 - Write task ids in replies and reports bare in their canonical form
   (`<prefix>-<6 hex>`), outside backticks and links, so a harness can colour them;
-  an id inside a command shown as code stays in that command.
+  an id inside a command shown as code stays in that command. In each message to the
+  user, the first mention of a goal or lane (a task with children or declared pieces,
+  or a lane) puts its title or tldr before the id, as "Title (id)": "For Commons
+  Milestone 2 (sci-8363b5), sci-ded281 is still blocked on sci-347a36". A bare id
+  says nothing about the work, so concision is no reason to drop the label. Later
+  mentions in the same message, and every other task id, stay bare.
 <!-- rule:2c1ea3727a7447348cb807cfae1c735e end -->
 <!-- rule:41b38a6426b946db94eee97bc7f044db begin -->
 - Write a conversation or session UUID in replies and reports shortened to its first

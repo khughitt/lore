@@ -27,6 +27,12 @@
       "locator": null,
       "sha256": "dc1f2839233a4cf22b452678b2ae2ccae583480020e2cbd3241e8eddf4cc7e8f",
       "text": "  A Codex session that performed a review reads its own\n  identity (never on another session's behalf), in the turn that performed it with a\n  fresh command (never a terminal left from an earlier turn):\n  `timeout 2 relay model --harness codex --pretty` prints `codex/<model>` when\n  verified and `codex` otherwise. Copy the printed value; when the command exits\n  non-zero or times out, the value is `codex`. Whenever it is bare `codex`, name the\n  stderr reason or the exit status in the review, or for a self-review in a separate\n  task note, never in the `review:` note. A reviewer copies that value into the\n  `review:` note it writes and states it in its review.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "135175697be9db116b91fc37c193e04cd0cb83b981baf791f12400acbed7a33d",
+      "text": "  When the reviewer could not run the command, or its request named no task, it\n  returns its JSON (and why it did not record it), and the controller (or the\n  recipient when there is no controller) records it with\n  `~/.agents/bin/review record <task> <file> --fallback-for <harness>:<session>`,\n  naming the reviewer's session, before acting on findings, and notes why. A worker\n  handed review findings (resumed or freshly dispatched) records nothing; when a\n  round is missing, it says so in its report for the controller to record. A session\n  reviewing its own work records the round itself.\n"
     }
   ],
   "schema": 1,

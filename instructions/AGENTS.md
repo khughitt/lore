@@ -639,35 +639,38 @@ it this way:
   instructions, hooks, services) is external under every profile; use the recorded-grant
   exception above, otherwise ask.
 - Reviewers do not modify reviewed code, input evidence, task records or the ledger,
-  except that a reviewer whose request names a task appends that round's single
-  `review:` note and, where the regime-recording rule applies, exactly one matching
-  `review regime:` note to it in the same `tasks note --stdin` write. Follow Task notes
-  for outcome measures for the write and controller fallback.
-  When a plan workspace already exists, the dispatch names one unique
-  `<slug>-report.md` there, outside the reviewed code and inputs; the reviewer may
-  write only that report. It saves the full review, reviewed revision and verified
-  reviewer identity, checks the write succeeded and the file has nonzero size,
-  then returns a concise handoff: verdict, reviewed revision, verified reviewer
-  identity, every actionable finding with severity and location, report path, byte
-  size, write outcome, and the `review:` note it wrote or why it wrote none. The
-  saved report is the authoritative full review; never overwrite a previous round's
-  report. The controller checks the write result and file existence/size, checks
-  that the round's required notes exist and adds them only when the reviewer could
-  not, without duplicating a recorded round. When the workflow has a ledger, record
-  the round there before acting. The controller reads the finding
-  rationale and context needed for its decisions. It does not rewrite the report or hash it merely to prove persistence;
-  separate frozen-input, attachment and retained-evidence checks still apply.
-  Inconsistent findings block acceptance until reconciled. If the designated write
-  fails or is refused, the report cannot be verified as present and nonempty, or no
-  plan workspace exists yet (including early spec and plan reviews), the reviewer
-  returns its full review
-  in the final message and the controller persists it as `<slug>-report.md` in the
-  existing authorized document destination, recording the reviewer identity and
-  the actual write failure or refusal; claim no file-handoff savings in that case. This applies to
-  task reviews, scoped re-reviews and final whole-branch reviews and overrides a
-  skill that requires full final reports or forbids this designated report write.
-  Keep the existing ledger, ruling and retention rules; saving a report does not
-  replace those records. Needed report reads remain required.
+  except that a reviewer whose request names a task records its round with
+  `~/.agents/bin/review record` (Task notes for outcome measures), which attaches the
+  round's files and writes its notes. A round recorded that way is the persisted full
+  review: `review-<kind>-<n>.json` holds the typed review and `review-<kind>-<n>.md`
+  renders its verdict, reviewed revision, findings, prior rechecks, consequences,
+  limits and identity, so it needs no separate report file. The reviewer returns the
+  handoff the command prints (when the command could not run, its JSON and why), and
+  the controller reads the round with `~/.agents/bin/review show <task>`.
+  For a review the command does not take, when a plan workspace already exists, the
+  dispatch names one unique `<slug>-report.md` there, outside the reviewed code and
+  inputs; the reviewer may write only that report. It saves the full review, reviewed
+  revision and verified reviewer identity, checks the write succeeded and the file has
+  nonzero size, then returns a concise handoff: verdict, reviewed revision, verified
+  reviewer identity, every actionable finding with severity and location, report path,
+  byte size and write outcome. The saved report is the authoritative full review;
+  never overwrite a previous round's report. The controller checks the write result
+  and file existence/size. If the designated write fails or is refused, the report
+  cannot be verified as present and nonempty, or no plan workspace exists yet
+  (including early spec and plan reviews), the reviewer returns its full review in the
+  final message and the controller persists it as `<slug>-report.md` in the existing
+  authorized document destination, recording the reviewer identity and the actual
+  write failure or refusal; claim no file-handoff savings in that case.
+  For every review, the controller checks what landed without duplicating a recorded
+  round. When the workflow has a ledger, record the round there before acting. The
+  controller reads the finding rationale and context needed for its decisions. It does
+  not rewrite the report or hash it merely to prove persistence; separate
+  frozen-input, attachment and retained-evidence checks still apply. Inconsistent
+  findings block acceptance until reconciled. This applies to task reviews, scoped
+  re-reviews and final whole-branch reviews and overrides a skill that requires full
+  final reports or forbids this designated report write. Keep the existing ledger,
+  ruling and retention rules; saving a report does not replace those records. Needed
+  report reads remain required.
 - Before dispatching a final whole-branch review, and before any measurement compared
   against the branch's merge base (a cost or latency gate, a size budget), the
   controller (you, inline) checks whether the plan's base branch has moved, in
@@ -975,57 +978,43 @@ output itself.
 
 ## Task notes for outcome measures
 
-Two note shapes are read by obs's outcome measures; write them as plain
-`tasks note` lines, exactly in this form.
+Two note shapes are read by obs's outcome measures; each lands on its task exactly
+in this form.
 
-- Each review of a spec, plan, or implementation is noted on its task once, before
-  anyone acts on it: `review: <spec|plan|impl> round <n> — verdict: <revise|accept>; findings: <label> <count>, … | none; reviewer: <harness/model@effort | harness/model | harness | human>`
+- Each review of a spec, plan, or implementation is recorded on its task once, before
+  anyone acts on it, as a typed round: the reviewer writes its review as JSON in the
+  submitted shape of flows' `flow/schemas/review-record.schema.json` (flows
+  `docs/flow-machine.md`, Review records and decisions) and, as its last step, runs
+  `~/.agents/bin/review record <task> <file>`, then returns the handoff it prints.
+  The command reserves the round number from every writer's records, observes the
+  reviewer's identity, attaches the record and its rendered report, and writes the
+  round's `review:` note, with the `review regime:` companion when the document
+  carries a `regime`. A retry of the same document finds the published round instead
+  of adding one. No one writes a `review:` or `review regime:` note by hand for a
+  round the command takes. The note has this shape:
+  `review: <spec|plan|impl> round <n> — verdict: <revise|accept>; findings: <label> <count>, … | none; reviewer: <harness/model@effort | harness/model | harness | human>`
   (`review: plan round 2 — verdict: revise; findings: P1 1, P2 3; reviewer: codex/gpt-6.1-sol`).
-  Use the actual reviewer's exact model identity when supplied by the reviewer or
-  verified dispatch/runtime metadata. Request the reviewer's own observed effort
-  from a supported runtime source; retain `@effort` only when observed. Missing
-  effort stays unknown, with the reason in the review report; never copy assigned
-  or requested effort into observed identity. A Claude reviewer writing its own
-  note has no supported source for its own sent effort, so it omits `@effort`.
-  A controller writing a Claude child's note observes sent
-  effort from the child transcript's `api-request` `params.output_config.effort`,
-  corroborated by its metadata; a model's self-report is not evidence. This records
-  what the harness sent, not model-internal compliance. Do not substitute the controller's model,
-  a generic model family, or a configuration default. When the reviewer's model
-  cannot be verified, record the harness alone without guessing; keep human
-  reviews labelled `human`. Use the harness id (`codex`, `claude-code`), never
-  placeholders such as `unknown`, `unverified` or `unrecorded`, as a reviewer value.
-  A Codex session that performed a review reads its own
-  identity (never on another session's behalf), in the turn that performed it with a
-  fresh command (never a terminal left from an earlier turn):
-  `timeout 2 relay model --harness codex --pretty` prints `codex/<model>` when
-  verified and `codex` otherwise. Copy the printed value; when the command exits
-  non-zero or times out, the value is `codex`. Whenever it is bare `codex`, name the
-  stderr reason or the exit status in the review, or for a self-review in a separate
-  task note, never in the `review:` note. A reviewer copies that value into the
-  `review:` note it writes and states it in its review.
+  When the reviewer could not run the command, or its request named no task, it
+  returns its JSON (and why it did not record it), and the controller (or the
+  recipient when there is no controller) records it with
+  `~/.agents/bin/review record <task> <file> --fallback-for <harness>:<session>`,
+  naming the reviewer's session, before acting on findings, and notes why. A worker
+  handed review findings (resumed or freshly dispatched) records nothing; when a
+  round is missing, it says so in its report for the controller to record. A session
+  reviewing its own work records the round itself.
   `n` counts from 1 per task and artifact; a re-review after a revision is the next
   round; a short acceptance is still a round. The flow `verified` gate stays a
   disposition record, not a round.
-  Brainstorming's builder check counts as a `review: spec` round: use `revise`
-  when it raises questions to answer in the document or bring to the user, and
-  `accept` when it raises none. Record its reviewer identity by the same rule above.
-  The reviewer writes the round's note on the task named in the request as its
-  last step, computing `n` from that artifact's existing `review:` notes. Where the
-  regime-recording rule applies, append exactly one matching `review regime:` note
-  in the same `tasks note <id> --stdin` write, one note per line. Otherwise append
-  only the `review:` note. These are the only authorized task edits for the
-  reviewer. State which notes landed or why the write was omitted or refused.
-  The receiving controller, author or worker checks what landed. When the
-  reviewer could not write, the controller (or recipient if there is no
-  controller) uses the same write before acting on findings and records why.
-  If the review note already exists, preserve it. Resolve a missing companion
-  separately using the original brief. A worker handed review findings (resumed
-  or freshly dispatched) writes none; if the note is missing, it says so in its report
-  for the controller to add. A session noting its own self-review writes it directly.
-  This shape measures only spec, plan and implementation reviews; record a review
-  of any other artifact (a scope brief or research note) as a plain task note that
-  does not begin with `review:`.
+  Brainstorming's builder check counts as a `review: spec` round, recorded the same
+  way: its verdict is `revise` when it raises questions to answer in the document or
+  bring to the user, and `accept` when it raises none.
+  The receiving controller, author or worker checks what landed with
+  `~/.agents/bin/review show <task> --kind <kind>`.
+  A human's review keeps `reviewer: human`: flow's typed human gates record its
+  round; any other is written by hand in this shape, numbered after the artifact's
+  last round in `review show`. This shape measures only spec, plan and implementation
+  reviews; record a review of any other artifact (a scope brief or research note) as
+  a plain task note that does not begin with `review:`.
 - When you file a task because work closed as `done` fell short, changed, or grew,
   note it on the new task at filing: `concerns: <task-id> <defect|change|extension> — <one line>`.
   `defect`: the closed work did not do what its task asked or broke something that
@@ -1101,16 +1090,17 @@ number only when the corresponding grading criteria change.
 If these rubrics are active before the reviewer-effort trial begins on
 2026-11-30 UTC, apply them starting with the first eligible review. If activated
 after the trial begins, keep the same rubric in both arms, preserve assignments,
-and record one matching companion beside each applicable review note:
+and give each applicable review document a `regime` (stages, process, rubric), from
+which `review record` writes one matching companion beside the round's `review:` note:
 
 ```text
 review regime: <spec|plan|impl> round <n> — stages: <prefix>=<stage>[,<prefix>=<stage>...]; process: <direct|planned>; rubric: <early|supported>-<positive revision>
 ```
 
 Use the effective process and the marker copied into the brief. List distinct
-prefixes in sorted order. Match the task, artifact and round of the existing
-`review:` note. Apply the paired write and controller fallback under Task notes
-for outcome measures. Preserve original eligibility, assignments and review counts.
+prefixes in sorted order. A round recorded without its companion gets one by hand,
+matching the task, artifact and round of the existing `review:` note. Preserve
+original eligibility, assignments and review counts.
 
 ## Feedback
 

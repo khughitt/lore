@@ -445,35 +445,38 @@
 <!-- rule:5a5808d0572f49e49afe103d7569231e end -->
 <!-- rule:046dfb8c365f454a86390b6b4167e487 begin -->
 - Reviewers do not modify reviewed code, input evidence, task records or the ledger,
-  except that a reviewer whose request names a task appends that round's single
-  `review:` note and, where the regime-recording rule applies, exactly one matching
-  `review regime:` note to it in the same `tasks note --stdin` write. Follow Task notes
-  for outcome measures for the write and controller fallback.
-  When a plan workspace already exists, the dispatch names one unique
-  `<slug>-report.md` there, outside the reviewed code and inputs; the reviewer may
-  write only that report. It saves the full review, reviewed revision and verified
-  reviewer identity, checks the write succeeded and the file has nonzero size,
-  then returns a concise handoff: verdict, reviewed revision, verified reviewer
-  identity, every actionable finding with severity and location, report path, byte
-  size, write outcome, and the `review:` note it wrote or why it wrote none. The
-  saved report is the authoritative full review; never overwrite a previous round's
-  report. The controller checks the write result and file existence/size, checks
-  that the round's required notes exist and adds them only when the reviewer could
-  not, without duplicating a recorded round. When the workflow has a ledger, record
-  the round there before acting. The controller reads the finding
-  rationale and context needed for its decisions. It does not rewrite the report or hash it merely to prove persistence;
-  separate frozen-input, attachment and retained-evidence checks still apply.
-  Inconsistent findings block acceptance until reconciled. If the designated write
-  fails or is refused, the report cannot be verified as present and nonempty, or no
-  plan workspace exists yet (including early spec and plan reviews), the reviewer
-  returns its full review
-  in the final message and the controller persists it as `<slug>-report.md` in the
-  existing authorized document destination, recording the reviewer identity and
-  the actual write failure or refusal; claim no file-handoff savings in that case. This applies to
-  task reviews, scoped re-reviews and final whole-branch reviews and overrides a
-  skill that requires full final reports or forbids this designated report write.
-  Keep the existing ledger, ruling and retention rules; saving a report does not
-  replace those records. Needed report reads remain required.
+  except that a reviewer whose request names a task records its round with
+  `~/.agents/bin/review record` (Task notes for outcome measures), which attaches the
+  round's files and writes its notes. A round recorded that way is the persisted full
+  review: `review-<kind>-<n>.json` holds the typed review and `review-<kind>-<n>.md`
+  renders its verdict, reviewed revision, findings, prior rechecks, consequences,
+  limits and identity, so it needs no separate report file. The reviewer returns the
+  handoff the command prints (when the command could not run, its JSON and why), and
+  the controller reads the round with `~/.agents/bin/review show <task>`.
+  For a review the command does not take, when a plan workspace already exists, the
+  dispatch names one unique `<slug>-report.md` there, outside the reviewed code and
+  inputs; the reviewer may write only that report. It saves the full review, reviewed
+  revision and verified reviewer identity, checks the write succeeded and the file has
+  nonzero size, then returns a concise handoff: verdict, reviewed revision, verified
+  reviewer identity, every actionable finding with severity and location, report path,
+  byte size and write outcome. The saved report is the authoritative full review;
+  never overwrite a previous round's report. The controller checks the write result
+  and file existence/size. If the designated write fails or is refused, the report
+  cannot be verified as present and nonempty, or no plan workspace exists yet
+  (including early spec and plan reviews), the reviewer returns its full review in the
+  final message and the controller persists it as `<slug>-report.md` in the existing
+  authorized document destination, recording the reviewer identity and the actual
+  write failure or refusal; claim no file-handoff savings in that case.
+  For every review, the controller checks what landed without duplicating a recorded
+  round. When the workflow has a ledger, record the round there before acting. The
+  controller reads the finding rationale and context needed for its decisions. It does
+  not rewrite the report or hash it merely to prove persistence; separate
+  frozen-input, attachment and retained-evidence checks still apply. Inconsistent
+  findings block acceptance until reconciled. This applies to task reviews, scoped
+  re-reviews and final whole-branch reviews and overrides a skill that requires full
+  final reports or forbids this designated report write. Keep the existing ledger,
+  ruling and retention rules; saving a report does not replace those records. Needed
+  report reads remain required.
 <!-- rule:046dfb8c365f454a86390b6b4167e487 end -->
 <!-- rule:6a846b1f53ee406d9b48c7434364a2cf begin -->
 - Before dispatching a final whole-branch review, and before any measurement compared

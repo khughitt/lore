@@ -15,15 +15,18 @@ in this form.
   reviewer's identity, attaches the record and its rendered report, and writes the
   round's `review:` note, with the `review regime:` companion when the document
   carries a `regime`. A retry of the same document finds the published round instead
-  of adding one. No one writes a `review:` or `review regime:` note by hand for a
-  round the command takes. The note has this shape:
+  of adding one. Apart from a missing companion (Trials), no one writes a `review:`
+  or `review regime:` note by hand for a round the command takes. The note has this
+  shape:
   `review: <spec|plan|impl> round <n> — verdict: <revise|accept>; findings: <label> <count>, … | none; reviewer: <harness/model@effort | harness/model | harness | human>`
   (`review: plan round 2 — verdict: revise; findings: P1 1, P2 3; reviewer: codex/gpt-6.1-sol`).
 <!-- rule:96745a06cd69497b8ffe0511c66bda2f end -->
 <!-- rule:c7937306f4db45d889f8b03b97b7424a begin -->
   When the reviewer could not run the command, or its request named no task, it
-  returns its JSON (and why it did not record it), and the controller (or the
-  recipient when there is no controller) records it with
+  saves its JSON outside the reviewed checkout (where the dispatch names, when it
+  names a place) and returns the file's path, its own `<harness>:<session>` and why
+  it did not record it. The controller (or the recipient when there is no
+  controller) records that file with
   `~/.agents/bin/review record <task> <file> --fallback-for <harness>:<session>`,
   naming the reviewer's session, before acting on findings, and notes why. A worker
   handed review findings (resumed or freshly dispatched) records nothing; when a
@@ -40,8 +43,10 @@ in this form.
   The receiving controller, author or worker checks what landed with
   `~/.agents/bin/review show <task> --kind <kind>`.
   A human's review keeps `reviewer: human`: flow's typed human gates record its
-  round; any other is written by hand in this shape, numbered after the artifact's
-  last round in `review show`. This shape measures only spec, plan and implementation
+  spec and plan rounds, and on a flow task a person's rulings on findings go through
+  `~/.agents/bin/review decide`, never a hand-written round. On a task outside flow,
+  a human review is written by hand in this shape, numbered after the artifact's last
+  round in `review show`. This shape measures only spec, plan and implementation
   reviews; record a review of any other artifact (a scope brief or research note) as
   a plain task note that does not begin with `review:`.
 <!-- rule:f8ca50a059d941f2a8ee677a59d71f7c end -->

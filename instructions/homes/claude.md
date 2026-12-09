@@ -688,7 +688,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 44fc6ece88cb929c) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 44fc6ece88cb929c. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 44fc6ece88cb929c --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 391361e97f3c74d1) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 391361e97f3c74d1. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 391361e97f3c74d1 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -913,13 +913,16 @@ in this form.
   reviewer's identity, attaches the record and its rendered report, and writes the
   round's `review:` note, with the `review regime:` companion when the document
   carries a `regime`. A retry of the same document finds the published round instead
-  of adding one. No one writes a `review:` or `review regime:` note by hand for a
-  round the command takes. The note has this shape:
+  of adding one. Apart from a missing companion (Trials), no one writes a `review:`
+  or `review regime:` note by hand for a round the command takes. The note has this
+  shape:
   `review: <spec|plan|impl> round <n> — verdict: <revise|accept>; findings: <label> <count>, … | none; reviewer: <harness/model@effort | harness/model | harness | human>`
   (`review: plan round 2 — verdict: revise; findings: P1 1, P2 3; reviewer: codex/gpt-6.1-sol`).
   When the reviewer could not run the command, or its request named no task, it
-  returns its JSON (and why it did not record it), and the controller (or the
-  recipient when there is no controller) records it with
+  saves its JSON outside the reviewed checkout (where the dispatch names, when it
+  names a place) and returns the file's path, its own `<harness>:<session>` and why
+  it did not record it. The controller (or the recipient when there is no
+  controller) records that file with
   `~/.agents/bin/review record <task> <file> --fallback-for <harness>:<session>`,
   naming the reviewer's session, before acting on findings, and notes why. A worker
   handed review findings (resumed or freshly dispatched) records nothing; when a
@@ -934,8 +937,10 @@ in this form.
   The receiving controller, author or worker checks what landed with
   `~/.agents/bin/review show <task> --kind <kind>`.
   A human's review keeps `reviewer: human`: flow's typed human gates record its
-  round; any other is written by hand in this shape, numbered after the artifact's
-  last round in `review show`. This shape measures only spec, plan and implementation
+  spec and plan rounds, and on a flow task a person's rulings on findings go through
+  `~/.agents/bin/review decide`, never a hand-written round. On a task outside flow,
+  a human review is written by hand in this shape, numbered after the artifact's last
+  round in `review show`. This shape measures only spec, plan and implementation
   reviews; record a review of any other artifact (a scope brief or research note) as
   a plain task note that does not begin with `review:`.
 - When you file a task because work closed as `done` fell short, changed, or grew,
@@ -1014,15 +1019,17 @@ If these rubrics are active before the reviewer-effort trial begins on
 2026-11-30 UTC, apply them starting with the first eligible review. If activated
 after the trial begins, keep the same rubric in both arms, preserve assignments,
 and give each applicable review document a `regime` (stages, process, rubric), from
-which `review record` writes one matching companion beside the round's `review:` note:
+which `~/.agents/bin/review record` writes one matching companion beside the round's
+`review:` note:
 
 ```text
 review regime: <spec|plan|impl> round <n> — stages: <prefix>=<stage>[,<prefix>=<stage>...]; process: <direct|planned>; rubric: <early|supported>-<positive revision>
 ```
 
 Use the effective process and the marker copied into the brief. List distinct
-prefixes in sorted order. A round recorded without its companion gets one by hand,
-matching the task, artifact and round of the existing `review:` note. Preserve
+prefixes in sorted order. When a recorded round still lacks its companion, the
+controller adds that one note by hand, matching the task, artifact and round of the
+existing `review:` note. Preserve
 original eligibility, assignments and review counts.
 
 ## Feedback

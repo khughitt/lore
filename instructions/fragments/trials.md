@@ -71,14 +71,17 @@ number only when the corresponding grading criteria change.
 If these rubrics are active before the reviewer-effort trial begins on
 2026-11-30 UTC, apply them starting with the first eligible review. If activated
 after the trial begins, keep the same rubric in both arms, preserve assignments,
-and record one matching companion beside each applicable review note:
+and give each applicable review document a `regime` (stages, process, rubric), from
+which `~/.agents/bin/review record` writes one matching companion beside the round's
+`review:` note:
 
 ```text
 review regime: <spec|plan|impl> round <n> — stages: <prefix>=<stage>[,<prefix>=<stage>...]; process: <direct|planned>; rubric: <early|supported>-<positive revision>
 ```
 
 Use the effective process and the marker copied into the brief. List distinct
-prefixes in sorted order. Match the task, artifact and round of the existing
-`review:` note. Apply the paired write and controller fallback under Task notes
-for outcome measures. Preserve original eligibility, assignments and review counts.
+prefixes in sorted order. When a recorded round still lacks its companion, the
+controller adds that one note by hand, matching the task, artifact and round of the
+existing `review:` note. Preserve
+original eligibility, assignments and review counts.
 <!-- rule:6e47fe41e61e4fa4a39e084d05e7a8a1 end -->

@@ -136,6 +136,12 @@
       "locator": null,
       "sha256": "c25bb56ecb88cf1b207a3e53352e0b29e84c63dfae7452ca167fdf5c8a3b8951",
       "text": "Two note shapes are read by obs's outcome measures; write them as plain\n`tasks note` lines, exactly in this form.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "1373c5730ce20adb6089db72cfcb5f2881d295445d98aa5811cbfe99513222f5",
+      "text": "Two note shapes are read by obs's outcome measures; each lands on its task exactly\nin this form.\n"
     }
   ],
   "schema": 1,

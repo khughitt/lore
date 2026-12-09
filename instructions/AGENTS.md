@@ -113,7 +113,7 @@ this repository's own instructions, then the user in the session.
   or a lane) puts its title or tldr before the id, as "Title (id)": "For Commons
   Milestone 2 (sci-8363b5), sci-ded281 is still blocked on sci-347a36". A bare id
   says nothing about the work, so concision is no reason to drop the label. Later
-  mentions in the same message, and every other task id, stay bare.
+  mentions in the same message, and every other task id, stay bare, without a label.
 - Write a conversation or session UUID in replies and reports shortened to its first
   8 hex characters, as git shortens commit ids (`conversation://0653876d`, not the
   full UUID). Task notes, ledgers, reports to controllers and any command the user

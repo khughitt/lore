@@ -148,6 +148,12 @@
       "locator": null,
       "sha256": "f28ce479e9c98ea8dd1e498f508c60902ecbd1315656bfc03885621f045b7e05",
       "text": "- Write task ids in replies and reports bare in their canonical form\n  (`<prefix>-<6 hex>`), outside backticks and links, so a harness can colour them;\n  an id inside a command shown as code stays in that command. In each message to the\n  user, the first mention of a goal or lane (a task with children or declared pieces,\n  or a lane) puts its title or tldr before the id, as \"Title (id)\": \"For Commons\n  Milestone 2 (sci-8363b5), sci-ded281 is still blocked on sci-347a36\". A bare id\n  says nothing about the work, so concision is no reason to drop the label. Later\n  mentions in the same message, and every other task id, stay bare.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "092e102dd13345be4876c65b4540ac17220c33716b365038a69d67263efb6374",
+      "text": "- Write task ids in replies and reports bare in their canonical form\n  (`<prefix>-<6 hex>`), outside backticks and links, so a harness can colour them;\n  an id inside a command shown as code stays in that command. In each message to the\n  user, the first mention of a goal or lane (a task with children or declared pieces,\n  or a lane) puts its title or tldr before the id, as \"Title (id)\": \"For Commons\n  Milestone 2 (sci-8363b5), sci-ded281 is still blocked on sci-347a36\". A bare id\n  says nothing about the work, so concision is no reason to drop the label. Later\n  mentions in the same message, and every other task id, stay bare, without a label.\n"
     }
   ],
   "schema": 1,

@@ -32,7 +32,7 @@
   or a lane) puts its title or tldr before the id, as "Title (id)": "For Commons
   Milestone 2 (sci-8363b5), sci-ded281 is still blocked on sci-347a36". A bare id
   says nothing about the work, so concision is no reason to drop the label. Later
-  mentions in the same message, and every other task id, stay bare.
+  mentions in the same message, and every other task id, stay bare, without a label.
 <!-- rule:2c1ea3727a7447348cb807cfae1c735e end -->
 <!-- rule:41b38a6426b946db94eee97bc7f044db begin -->
 - Write a conversation or session UUID in replies and reports shortened to its first

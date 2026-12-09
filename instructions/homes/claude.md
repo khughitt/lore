@@ -645,7 +645,8 @@ it this way:
   review: `review-<kind>-<n>.json` holds the typed review and `review-<kind>-<n>.md`
   renders its verdict, reviewed revision, findings, prior rechecks, consequences,
   limits and identity, so it needs no separate report file. The reviewer returns the
-  handoff the command prints (when the command could not run, its JSON and why), and
+  handoff the command prints (when the command could not run, the saved JSON's path,
+  its own `<harness>:<session>` and why), and
   the controller reads the round with `~/.agents/bin/review show <task>`.
   For a review the command does not take, when a plan workspace already exists, the
   dispatch names one unique `<slug>-report.md` there, outside the reviewed code and
@@ -688,7 +689,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 391361e97f3c74d1) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 391361e97f3c74d1. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 391361e97f3c74d1 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation ede62daeb8333490) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation ede62daeb8333490. For any other checkout, or with no matching block, run `lore context checkout-rules --generation ede62daeb8333490 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -940,9 +941,9 @@ in this form.
   spec and plan rounds, and on a flow task a person's rulings on findings go through
   `~/.agents/bin/review decide`, never a hand-written round. On a task outside flow,
   a human review is written by hand in this shape, numbered after the artifact's last
-  round in `review show`. This shape measures only spec, plan and implementation
-  reviews; record a review of any other artifact (a scope brief or research note) as
-  a plain task note that does not begin with `review:`.
+  round in `~/.agents/bin/review show <task>`. This shape measures only spec, plan
+  and implementation reviews; record a review of any other artifact (a scope brief
+  or research note) as a plain task note that does not begin with `review:`.
 - When you file a task because work closed as `done` fell short, changed, or grew,
   note it on the new task at filing: `concerns: <task-id> <defect|change|extension> — <one line>`.
   `defect`: the closed work did not do what its task asked or broke something that

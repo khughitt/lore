@@ -451,7 +451,8 @@
   review: `review-<kind>-<n>.json` holds the typed review and `review-<kind>-<n>.md`
   renders its verdict, reviewed revision, findings, prior rechecks, consequences,
   limits and identity, so it needs no separate report file. The reviewer returns the
-  handoff the command prints (when the command could not run, its JSON and why), and
+  handoff the command prints (when the command could not run, the saved JSON's path,
+  its own `<harness>:<session>` and why), and
   the controller reads the round with `~/.agents/bin/review show <task>`.
   For a review the command does not take, when a plan workspace already exists, the
   dispatch names one unique `<slug>-report.md` there, outside the reviewed code and

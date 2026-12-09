@@ -39,6 +39,12 @@
       "locator": null,
       "sha256": "ae8b9ecc99af49f610bfbaf8e14c433cf73b7ef2aa68664949cb362aa2461073",
       "text": "  `n` counts from 1 per task and artifact; a re-review after a revision is the next\n  round; a short acceptance is still a round. The flow `verified` gate stays a\n  disposition record, not a round.\n  Brainstorming's builder check counts as a `review: spec` round, recorded the same\n  way: its verdict is `revise` when it raises questions to answer in the document or\n  bring to the user, and `accept` when it raises none.\n  The receiving controller, author or worker checks what landed with\n  `~/.agents/bin/review show <task> --kind <kind>`.\n  A human's review keeps `reviewer: human`: flow's typed human gates record its\n  spec and plan rounds, and on a flow task a person's rulings on findings go through\n  `~/.agents/bin/review decide`, never a hand-written round. On a task outside flow,\n  a human review is written by hand in this shape, numbered after the artifact's last\n  round in `review show`. This shape measures only spec, plan and implementation\n  reviews; record a review of any other artifact (a scope brief or research note) as\n  a plain task note that does not begin with `review:`.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "7ba88ac88b0aa0fa63a6a80da7b9a5cef4a90e7d6dedd575baf62d4703c4f957",
+      "text": "  `n` counts from 1 per task and artifact; a re-review after a revision is the next\n  round; a short acceptance is still a round. The flow `verified` gate stays a\n  disposition record, not a round.\n  Brainstorming's builder check counts as a `review: spec` round, recorded the same\n  way: its verdict is `revise` when it raises questions to answer in the document or\n  bring to the user, and `accept` when it raises none.\n  The receiving controller, author or worker checks what landed with\n  `~/.agents/bin/review show <task> --kind <kind>`.\n  A human's review keeps `reviewer: human`: flow's typed human gates record its\n  spec and plan rounds, and on a flow task a person's rulings on findings go through\n  `~/.agents/bin/review decide`, never a hand-written round. On a task outside flow,\n  a human review is written by hand in this shape, numbered after the artifact's last\n  round in `~/.agents/bin/review show <task>`. This shape measures only spec, plan\n  and implementation reviews; record a review of any other artifact (a scope brief\n  or research note) as a plain task note that does not begin with `review:`.\n"
     }
   ],
   "schema": 1,

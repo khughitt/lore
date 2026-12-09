@@ -7,17 +7,16 @@ from lore.context._facts import load_context
 from lore.context._selection import decide
 
 from .conftest import ROOT
-from .test_splits import BROAD, IDENTITY, OFF, starting
+from .test_splits import BROAD, OFF, starting
 
 OTHER_HARNESSES = Alternative((FactTest('actor.harness', 'not_in', ('claude-code',)),), ())
 
 
 def test_split_entries_scope_omission_to_claude():
     corpus = load(ROOT, 'working')
-    rules = [starting(corpus, prefix) for prefix in (IDENTITY, OFF, BROAD)]
+    rules = [starting(corpus, prefix) for prefix in (OFF, BROAD)]
     entries = parse(corpus.applicability)
-    assert entries[rules[0].id].alternatives == (OTHER_HARNESSES,)
-    for rule, policy in zip(rules[1:], ('off', 'broad'), strict=True):
+    for rule, policy in zip(rules, ('off', 'broad'), strict=True):
         assert entries[rule.id].alternatives == (
             Alternative((FactTest('target.test_policy', 'in', (policy,)),), ()), OTHER_HARNESSES,
         )
@@ -31,10 +30,8 @@ def test_split_entries_scope_omission_to_claude():
         context = load_context({'schema': 1, 'name': 'fixture', 'facts': facts})
         omitted = {d.rule for d in decide(rules, reviewed, context, shadow=False) if not d.include}
         expected = set()
-        if harness == 'claude-code':
-            expected.add(rules[0].id)
-            if policy is not None:
-                expected.add(rules[1 if policy == 'broad' else 2].id)
+        if harness == 'claude-code' and policy is not None:
+            expected.add(rules[0 if policy == 'broad' else 1].id)
         assert omitted == expected, (harness, policy)
 
 

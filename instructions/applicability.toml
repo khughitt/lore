@@ -95,9 +95,12 @@ note = "Drawing effort, launching reviewers and keeping assignments: running rev
 rule_sha256 = "71ef391cee22f02915ffdeeacadb4743e5cea36219e7b36168686ccc11f0230d"
 
 [rule.6e47fe41e61e4fa4a39e084d05e7a8a1]  # Brief reviewers and record rubric regimes
-governs = ["run-reviews", "dispatch"]
-note = "\"Every brief\" may be read as every dispatch brief, not only a reviewer's, so dispatch is governed too; review regime notes belong to whoever runs the review."
-rule_sha256 = "eede5669b6d03e8b73dcf2154297cf1ff29d8e45da67c9fcdb7411d74e1be9cf"
+any = [
+  { when = [{ fact = "actor.role", in = ["reviewer"] }] },
+  { governs = ["run-reviews", "dispatch"] },
+]
+note = "\"Every brief\" may be read as every dispatch brief, not only a reviewer's, so dispatch is governed too; the reviewer writes the regime into its review document, and the controller adds a missing companion note."
+rule_sha256 = "90e4597dea5a124c896f12220e33ac1795824a4f6a6fc0e044fe157085c37267"
 
 [rule.046dfb8c365f454a86390b6b4167e487]  # Read-only reviewers and saved reports
 reviewed = "d3c4523d2e046405c578e5ef3160c7f3580cf818dbaa7fd6b2df9fb174e912bd"
@@ -106,7 +109,7 @@ any = [
   { governs = ["run-reviews"] },
 ]
 note = "Binds the reviewer (its role) and the controller that dispatches it and checks its report (run-reviews)."
-rule_sha256 = "1496d212378747e8c0ab9ca9dc40ecd9856ea8022fca941b0d94d0620996d4b4"
+rule_sha256 = "70a4001147873bd353c9419945414a22e82de2c21a58bdaae619c333cf39e10b"
 
 # --- Feedback
 
@@ -276,12 +279,7 @@ rule_sha256 = "338361491033fa50eebd496e47b5d675c812b64ae704f7348ae9d84f8e5e2c4b"
 [rule.986dd690d14b42a1a7ca315e475ff7c2]  # Record machine-readable outcomes
 accompanies = ["rule:96745a06cd69497b8ffe0511c66bda2f", "rule:86172e9df3bc47369bde0a298b8a292a"]
 note = "The lead-in sentence above the two note shapes; selected whenever either is."
-rule_sha256 = "c25bb56ecb88cf1b207a3e53352e0b29e84c63dfae7452ca167fdf5c8a3b8951"
-
-[rule.c7937306f4db45d889f8b03b97b7424a]
-reviewed = "5284201e3d663467e812905e32ef2f820bc951e0ba030826ca177e00c6c12448"
-when = [{ fact = "actor.harness", not_in = ["claude-code"] }]
-rule_sha256 = "dc1f2839233a4cf22b452678b2ae2ccae583480020e2cbd3241e8eddf4cc7e8f"
+rule_sha256 = "1373c5730ce20adb6089db72cfcb5f2881d295445d98aa5811cbfe99513222f5"
 
 [rule.052641cffa3e43758375236e05e88190]
 reviewed = "cbfa4ab6e076a0a1b26e6a4f6846aef3bfe33056a03dde96c615532da9e2ee76"

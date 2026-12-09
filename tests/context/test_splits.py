@@ -4,7 +4,7 @@ from lore.context._corpus import load
 
 from .conftest import ROOT
 
-IDENTITY = b'  A Codex session that performed a review'
+REVIEW_FALLBACK = b'  When the reviewer could not run the command'
 OFF = b'- When the effective policy disables routine broad runs'
 BROAD = b'- Under effective broad policy, while changing code'
 REVIEW_TAIL = b'  `n` counts from 1'
@@ -20,10 +20,11 @@ def starting(corpus, prefix):
 def test_split_ranges_are_adjacent_and_only_the_branches_have_entries():
     corpus = load(ROOT, 'working')
     entries = parse(corpus.applicability)
-    review = [starting(corpus, prefix) for prefix in (b'- Each review of a spec', IDENTITY, REVIEW_TAIL)]
+    review = [starting(corpus, prefix) for prefix in (b'- Each review of a spec', REVIEW_FALLBACK, REVIEW_TAIL)]
     tests = [starting(corpus, prefix) for prefix in (b'- Test execution policy', OFF, TESTS_COMMON, BROAD)]
     for group in (review, tests):
         assert all(a.offset + a.length == b.offset for a, b in zip(group, group[1:]))
+    assert review[1].id not in entries
     assert review[-1].id not in entries
     assert tests[2].id not in entries
 

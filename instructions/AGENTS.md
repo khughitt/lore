@@ -645,7 +645,8 @@ it this way:
   review: `review-<kind>-<n>.json` holds the typed review and `review-<kind>-<n>.md`
   renders its verdict, reviewed revision, findings, prior rechecks, consequences,
   limits and identity, so it needs no separate report file. The reviewer returns the
-  handoff the command prints (when the command could not run, its JSON and why), and
+  handoff the command prints (when the command could not run, the saved JSON's path,
+  its own `<harness>:<session>` and why), and
   the controller reads the round with `~/.agents/bin/review show <task>`.
   For a review the command does not take, when a plan workspace already exists, the
   dispatch names one unique `<slug>-report.md` there, outside the reviewed code and
@@ -1017,9 +1018,9 @@ in this form.
   spec and plan rounds, and on a flow task a person's rulings on findings go through
   `~/.agents/bin/review decide`, never a hand-written round. On a task outside flow,
   a human review is written by hand in this shape, numbered after the artifact's last
-  round in `review show`. This shape measures only spec, plan and implementation
-  reviews; record a review of any other artifact (a scope brief or research note) as
-  a plain task note that does not begin with `review:`.
+  round in `~/.agents/bin/review show <task>`. This shape measures only spec, plan
+  and implementation reviews; record a review of any other artifact (a scope brief
+  or research note) as a plain task note that does not begin with `review:`.
 - When you file a task because work closed as `done` fell short, changed, or grew,
   note it on the new task at filing: `concerns: <task-id> <defect|change|extension> — <one line>`.
   `defect`: the closed work did not do what its task asked or broke something that

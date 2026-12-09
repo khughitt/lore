@@ -411,13 +411,13 @@ it this way:
   session you launch from the shell (`claude -p`, `codex exec`, a dispatched worker or
   reviewer) is a subagent here, so check before launching one and count its work as
   your turn's. The pause hook links such a launch to your root, and `hq pause status`
-  then counts it (one spawn, no root calls; its line ends `linked:`), so add no manual
-  spawn count on top; a launch recipe keeps your session variable to stay linked.
-  Count by hand only a launch the hook does not link: hq `docs/turn-pause.md`,
-  "Shell-launched sessions", lists those cases. A background wake or loop tick does
-  not start a new turn. If the hook says a message the user typed matched a pending
-  scheduled prompt, ask them to rephrase it; that message has not reset the turn or
-  ended a pause.
+  then counts it (one spawn, no root calls; run in the child, its status line ends
+  `linked:`), so add no manual spawn count on top. Count by hand only a launch the
+  hook does not link: hq `docs/turn-pause.md`, "Shell-launched sessions", lists those
+  cases (in a Codex sandbox, keep your session variable in the launch recipe to stay
+  linked). A background wake or loop tick does not start a new turn. If the hook says
+  a message the user typed matched a pending scheduled prompt, ask them to rephrase
+  it; that message has not reset the turn or ended a pause.
   A turn is past its range when it crosses an enforced limit `hq pause limits` prints
   (active time, root tool-call attempts, tree-wide subagents spawned), or the budget the user set for
   this turn as the first line of their own message, alone on the line and in the form

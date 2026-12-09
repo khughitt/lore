@@ -411,13 +411,13 @@ it this way:
   session you launch from the shell (`claude -p`, `codex exec`, a dispatched worker or
   reviewer) is a subagent here, so check before launching one and count its work as
   your turn's. The pause hook links such a launch to your root, and `hq pause status`
-  then counts it (one spawn, no root calls; its line ends `linked:`), so add no manual
-  spawn count on top; a launch recipe keeps your session variable to stay linked.
-  Count by hand only a launch the hook does not link: hq `docs/turn-pause.md`,
-  "Shell-launched sessions", lists those cases. A background wake or loop tick does
-  not start a new turn. If the hook says a message the user typed matched a pending
-  scheduled prompt, ask them to rephrase it; that message has not reset the turn or
-  ended a pause.
+  then counts it (one spawn, no root calls; run in the child, its status line ends
+  `linked:`), so add no manual spawn count on top. Count by hand only a launch the
+  hook does not link: hq `docs/turn-pause.md`, "Shell-launched sessions", lists those
+  cases (in a Codex sandbox, keep your session variable in the launch recipe to stay
+  linked). A background wake or loop tick does not start a new turn. If the hook says
+  a message the user typed matched a pending scheduled prompt, ask them to rephrase
+  it; that message has not reset the turn or ended a pause.
   A turn is past its range when it crosses an enforced limit `hq pause limits` prints
   (active time, root tool-call attempts, tree-wide subagents spawned), or the budget the user set for
   this turn as the first line of their own message, alone on the line and in the form
@@ -685,7 +685,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 8686788fcef92cbe) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 8686788fcef92cbe. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 8686788fcef92cbe --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 7c38a76f3856f07a) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 7c38a76f3856f07a. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 7c38a76f3856f07a --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 

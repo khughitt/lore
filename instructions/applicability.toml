@@ -95,6 +95,7 @@ note = "Drawing effort, launching reviewers and keeping assignments: running rev
 rule_sha256 = "71ef391cee22f02915ffdeeacadb4743e5cea36219e7b36168686ccc11f0230d"
 
 [rule.6e47fe41e61e4fa4a39e084d05e7a8a1]  # Brief reviewers and record rubric regimes
+reviewed = "a8f8d67096cee0081d9e5d1208dc72168f8a3e8a3ed8fd26e3b10f354de00c0c"
 any = [
   { when = [{ fact = "actor.role", in = ["reviewer"] }] },
   { governs = ["run-reviews", "dispatch"] },
@@ -103,7 +104,7 @@ note = "\"Every brief\" may be read as every dispatch brief, not only a reviewer
 rule_sha256 = "90e4597dea5a124c896f12220e33ac1795824a4f6a6fc0e044fe157085c37267"
 
 [rule.046dfb8c365f454a86390b6b4167e487]  # Read-only reviewers and saved reports
-reviewed = "d3c4523d2e046405c578e5ef3160c7f3580cf818dbaa7fd6b2df9fb174e912bd"
+reviewed = "e3590c3483713cf634ce777b8f87b4e3392d6384302e6b4c7d317e8e694c008e"
 any = [
   { when = [{ fact = "actor.role", in = ["reviewer"] }] },
   { governs = ["run-reviews"] },
@@ -277,6 +278,7 @@ rule_sha256 = "338361491033fa50eebd496e47b5d675c812b64ae704f7348ae9d84f8e5e2c4b"
 # --- Lead-ins
 
 [rule.986dd690d14b42a1a7ca315e475ff7c2]  # Record machine-readable outcomes
+reviewed = "eb408c37003ced89f074995bf8b23e47f8e3ebe36e96b1bed62a331076d3a844"
 accompanies = ["rule:96745a06cd69497b8ffe0511c66bda2f", "rule:86172e9df3bc47369bde0a298b8a292a"]
 note = "The lead-in sentence above the two note shapes; selected whenever either is."
 rule_sha256 = "1373c5730ce20adb6089db72cfcb5f2881d295445d98aa5811cbfe99513222f5"

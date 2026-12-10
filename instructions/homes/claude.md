@@ -336,8 +336,8 @@ it this way:
   An explicit task grant, recorded in a task note quoting the user's words and
   session, carries through stages, fixes and handoffs within its action scope,
   repository, destination/ref and limits; recover that note and accepted revisions.
-  Checkpoints, new commit IDs and a turn pause with its recovery (one a limits change
-  caused included) do not expire it. Closure, revocation or retargeting
+  Checkpoints, new commit IDs and a turn pause with its recovery, including one caused
+  by a limits change, do not expire it. Closure, revocation or retargeting
   does; reopening does not revive it. General “proceed” or plan approval alone grants no
   external authority. Check all outgoing commits for unrelated or unreviewed changes;
   separate those changes or seek new authority.
@@ -475,8 +475,9 @@ it this way:
   the user to send (a reply without it continues under the default limits), continue
   in a user-chosen fresh controller when compaction or context growth is the binding
   cause, narrow the work, or stop. The user's reply ends the pause; it is not an
-  approval of routine steps, a recorded task grant that applied before the pause
-  applies after it with its original scope and limits, and the next turn asks nothing about continuing until it
+  approval of routine steps. A recorded task grant that applied before the pause still
+  applies after it, with its original scope and limits, unless the reply revokes,
+  narrows or retargets it. The next turn asks nothing about continuing until it
   too crosses a limit; the other stops above still apply. Never edit the hook's state
   or limits, split work across turns or controllers, or start a fresh session to stay
   under a limit.
@@ -694,7 +695,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation da2f0530230870b5) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation da2f0530230870b5. For any other checkout, or with no matching block, run `lore context checkout-rules --generation da2f0530230870b5 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation faf6fba7b4d70f16) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation faf6fba7b4d70f16. For any other checkout, or with no matching block, run `lore context checkout-rules --generation faf6fba7b4d70f16 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 

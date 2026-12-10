@@ -1,466 +1,326 @@
 # Retained item records
 
-Type: guide, data model; document types 1. The current writer version is retention 1.
-Every new retained object includes integer `version: 1`; historical unversioned
-notes and examples remain historical. Tasks ships `tasks retained state`,
-`checkpoint`, `transfer` and `reconcile` under this same writer version.
-Obs explicitly recognizes v1 and historical input; recorded assertions remain
-separate from current filesystem inspection. A `retention checkpoint:` is opaque dated evidence unless
-a consumer validates its exact basis. Read this when creating, refreshing or
-releasing records. Existing process/service, Git removal, privacy and publication
-rules still apply. No history rewrite, bulk backfill or migration is authorized.
+Type: guide, data model; document types 1.
 
-Tasks owns the command, request and receipt contracts: read `docs/retention.md`
-(Query state; Requests and checkpoints; Transfers and reconciliation; Phase and
-checkpoint envelopes; Failure, retry and result interpretation), linked from its
-README, and the installed tasks skill's Retained-state queries section. Resolve
-the owning checkout through `tasks projects`. This reference owns retention
-semantics and the manual/recovery obligations below; it is not a second CLI spec.
+Start with the [retained-item card](retained-item-card.md) for routine accounting
+and read-only inspection. Use the sections below for the cases it routes here.
+Retention 1 is the current writer version. Preserve historical notes as written.
+
+Tasks owns the CLI, request, receipt and retry contracts. Resolve its registered
+checkout with `tasks resolve tasks --json` and read `docs/retention.md` or
+`docs/attachments.md` there as indicated below. The installed tasks skill's
+Retained-state queries section describes those queries. This guide covers custody,
+manual recording and recovery. Git removal, process, privacy and publication rules
+continue to apply.
+
+- [Record and verify items](#record-an-item), including [unknown observations](#unknown-observations)
+  and [containers and manifests](#containers-and-manifests)
+- [Place artifacts](#artifact-placement) and [handle attachment refusals](#attachment-layout-refusal)
+- [Publish or recover a multipart manifest](#multipart-manifests)
+- [Write or recover an exact checkpoint](#exact-checkpoint-and-recovery)
+- [Assign ownership and release or transfer items](#who-acts-after-done)
+- [Check the Retention 1 contract](#retention-1-contract-active-writer-version)
+- [Set up or resume an execution workspace](#execution-workspaces-active-placement)
 
 ## Record an item
 
-Use `tasks retained checkpoint` for supported automated host accounting; it
-publishes new or changed item records after inspection. For manual recording, use
-`tasks note <id>` with `retained: ` followed by one complete JSON object for
-a new item or changed fields. At park and before done, inspect and account for all
-known kept worktrees, task scratch directories and off-tree evidence on this host.
-Compare parsed fields with the immediate effective predecessor; do not repeat an
-unchanged object. Use the host checkpoint below to date fresh inspection.
+Use `tasks retained checkpoint` for supported automated accounting. For a manual
+record, append one complete `retained: <json>` note per new or changed identity.
 
 | Field | Meaning |
 | --- | --- |
-| `host` | Host name observed when recording the item. |
+| `version` | Integer `1` on every new object. |
+| `host` | Host named by the observation. |
 | `kind` | `worktree`, `scratch` or `evidence`. |
-| `path` | Same-project worktree: main-checkout-relative, including `.worktrees/`. Foreign-project worktree: absolute on the named host. Scratch/evidence under storage: prefer literal `$WORK_ROOT/…`; otherwise absolute on that host. |
+| `path` | Same-project worktrees use main-checkout-relative `.worktrees/…`. Foreign worktrees use an absolute path on the named host. For scratch and evidence prefer literal `$WORK_ROOT/…` on declared storage, otherwise use an absolute path on that host. |
 | `state` | `kept` or `released`. |
-| `verification` | `verified` describes the last recorded observation; otherwise `unknown`. Never timeless or current proof. |
-| `purpose` | Concrete remaining use, or the verified disposition for a released item. |
-| `next_owner` | `task:<full-id>` of an open task; `session:<stamped-identity>` only within the integration window below; or `user` with `handoff`. Released items use `none`. |
-| `cleanup_trigger` | Observable event after which the owner rechecks disposition, never “later” or “when safe”. Released items use `none`. |
+| `verification` | `verified` or `unknown`, dated to the last recorded observation. |
+| `purpose` | Concrete remaining use or verified disposition. |
+| `next_owner` | `task:<full-id>` of an open task, `user` with `handoff`, or `session:<stamped-identity>` in the [integration window](#who-acts-after-done). Released items use `none`. |
+| `cleanup_trigger` | Observable event that prompts a disposition check. Released items use `none`. |
 
-For `next_owner: "user"`, add `handoff`: identify the existing agreement by
-task-note timestamp or another durable reference and state the next user action.
-Keep purpose separate; never invent the user's agreement.
+User handoffs name the existing agreement by note timestamp or another durable
+reference and specify the user's next action. Verified kept evidence files name
+their exact `sha256`. Verified kept scratch and evidence directories name the
+`manifest` file path and that file's `sha256`. Worktrees carry Git and ignored-file
+observations under the Git rules, with no content digest.
 
-For a verified kept evidence file, add `sha256` for its exact bytes. For a
-verified kept scratch or evidence directory, add `manifest` (the manifest-file
-path) and `sha256` (that file's hash). The manifest lists relative file paths
-and their SHA-256 hashes, includes hidden files and records symlink targets
-without following them. Keep checkpoint metadata outside the inventoried container. Unreadable contents prevent a complete
-checkpoint. A live worktree has no content hash; Git state and ignored-file
-inspection remain separate removal requirements.
+Resolve literal `$WORK_ROOT/` only against the named host's declared storage,
+including in `manifest`. Keep the path spelling stable. Within a task,
+`(host, kind, path)` identifies an item. To change an alias, verify both paths
+locate the same item, write the new kept identity, then release the old alias.
+Later notes supersede earlier notes without rewriting them.
 
-`$WORK_ROOT` is a literal token, resolved only against the named host's declared
-storage root, never arbitrary shell text to evaluate. The same path form applies
-to `manifest`. Do not guess another host's root. Keep the recorded path spelling
-stable: `(host, kind, path)` is the identity within the task record. Later notes
-for that identity supersede earlier notes without editing history. For an old
-absolute path converted to a token spelling, first verify both locate the same
-item, write the new kept identity, then release the old as an alias replacement.
+### Changed observations
 
-An absent, malformed or conflicting state means unknown and blocks reliance or
-disposal. Never select a convenient valid predecessor to conceal a later conflict.
-An old verified record remains a dated observation; freshness is unknown until
-inspection. No bulk backfill or host audit is required. Keep observations separate
-from retention intent; merge ancestry alone cannot prove an item disposable.
+At park, done or disposal inspect the complete known local retained set. If a
+delegated check supplies evidence, name its observer. Record a full successor
+when purpose, owner, trigger, verification/action, digest, manifest, identity or
+disposition changes. Compare parsed fields with the immediate predecessor, even
+when an item changes back to an older state. Date unchanged fields through the
+fresh host checkpoint and keep other hosts' observations intact.
+
+Before an intended replacement, preserve the prior exact bytes and locators.
+Verify and preserve the replacement, then record its new digest. Verify bytes
+for checkpoints, transfers, canonical reuse, frozen input and disposal. Metadata
+can guide inspection but cannot establish integrity. A recorded observation,
+including a release, is dated evidence. Fresh inspection establishes current state.
+
+### Unknown observations
+
+An absent, malformed or conflicting state blocks reliance or disposal. A later
+malformed note blocks any predecessor it could supersede. If identity is
+unavailable, mark the affected host scope incomplete, or the whole task when
+the host is unknown. Correct against the exact bad source and keep diagnostics.
+
+Observed inaccessibility, missing bytes or mismatches, including newly learned
+remote failures, get `kept`/`unknown` with a concrete `verification_action`
+naming the problem and what the next owner must check. Set current `sha256` to
+JSON `null` for files and directories, and a directory's `manifest` to its last
+located path or `null` when unavailable. Unknown worktrees carry no digest.
+Preserve last-known hashes and mismatch diagnostics in history. An unverifiable
+replacement or unavailable predecessor stays unknown. Unchanged uncertainty
+needs no duplicate record. Omit the action when a verified successor resolves it.
+
+For shell quoting, use one argument or one complete line on stdin. A quoted
+heredoc preserves literal tokens and apostrophes.
+
+```sh
+tasks note "$TASK_ID" --stdin --stamp <<'EOF'
+retained: {"version":1,"host":"host-a","kind":"worktree","path":".worktrees/example","state":"kept","verification":"verified","purpose":"Preserve the approval candidate","next_owner":"task:lore-b1044d","cleanup_trigger":"After integration, check the worktree for removal"}
+EOF
+```
 
 ## Artifact placement
 
-The task body holds intent, acceptance, scope and named references. Notes hold
-decisions, changed facts, required audit entries, review outcomes and concise
-checkpoint/next-action summaries. A short fact can stay inline; inventories,
-transcripts, repeated tables and long reports belong outside note text. Do not
-replace required review or attachment audit notes with an undocumented link.
+Put intent, scope, acceptance and named references in the task body. Keep
+decisions, changed facts, required review and attachment entries, checkpoint
+summaries and next actions in notes. Place detailed inventories, logs and reports
+outside note text.
 
-| Artifact / descriptive reference kind | Destination and use |
+| Artifact | Destination |
 | --- | --- |
-| Small immutable evidence: `log`, `trace`, `image`, `dataset`, `manifest`, `review` | `tasks attach`; link useful artifacts with `files:<name>`. Use a new name for a changed version and verify the ledger, bytes and applicable checks. |
-| Evolving human document: `brief`, `spec`, `plan`, `report`, `ledger`, `receipt`, `handoff` | Specs/plans follow the profile's established destination. Operational ledgers/receipts/reports use the task's declared records or overlay document home, under `docs/notes/`, only when that repository is an authorized destination for that content; otherwise retain them in persistent task storage. Pin review/checkpoint versions. A ledger/receipt has a short purpose, owner, status and evidence links, with detailed rows in the file. |
-| Large, mutable or layout-refused raw evidence | Persistent task storage under the named host's declared `WORK_ROOT`, governed by ordinary retained-item records. Add an accessible summary or derivative, with exact raw location and hash discoverable on the task. |
-| Current reusable instruction or contract | The owning project's reference documentation, rewritten as current behavior and typed under its adopted standard. A historical ledger does not become a reference merely by moving it. |
+| Small immutable evidence | `tasks attach` with a new name per version. Reference it as `files:<name>` and verify the ledger, bytes and applicable checks. |
+| Evolving operational report, ledger, receipt or handoff | The task's authorized records or overlay document home under `docs/notes/`, or persistent task storage with a durable, permitted pointer. Give the document a purpose, owner, status and evidence links. Specs and plans follow the profile. |
+| Large, mutable or layout-refused raw evidence | Persistent task storage with location, hash and owner discoverable from the task. Add an accessible summary or labelled derivative where permitted. |
+| Current reusable contract | The owning project's reference documentation, written as current behavior and typed under its adopted standard. |
 
-Reference `kind` is descriptive, so `manifest` and `receipt` need no CLI change
-and confer no new validation or privacy exemption. The task references the current
-working document for navigation; a checkpoint or review pins an exact historical
-revision separately. The same artifact is not copied inline just because it has a
-named reference. Cross-project task ids identify owners; use their own document
-inventory, without inventing cross-project reference syntax.
+A named reference navigates to the current document. Pin exact historical review
+and checkpoint versions separately. Reference kinds are descriptive and confer
+no permission, cap or layout exemption. For cross-project evidence, cite the
+owner's task and use its document inventory. File separate tasks for independent
+outcomes, owners, dependencies, approvals or retention lifetimes.
 
-Permission to commit design documents in a code repository is not permission to
-commit operational ledgers there. In personal in-tree repositories, task-owned
-operational documents may use the existing records convention. In work/external
-repositories, use an authorized private records/overlay destination, or persistent
-task storage with a concise permitted pointer; put operational content into the
-code repository only when its instructions or the user explicitly authorize that
-content. Neither a reference nor an attachment bypasses this destination check.
-If no permitted durable pointer exists, resolve placement with the user before
-publishing it. An ignored worktree copy alone is not a durable destination.
+Personal in-tree projects can follow their existing records convention. For
+work/external projects, use authorized private records or persistent task storage.
+Operational content in a code repository needs its own authorization, including
+when design-document commits are allowed. If no durable pointer is permitted,
+resolve placement before publishing. Ignored worktree copies alone are temporary.
 
-Choose a separate task when there is an independently actionable outcome, owner,
-dependency, approval or retention lifetime. A long log or many rows alone is a
-reason for an artifact, not task decomposition. A closed task cannot own retained
-items: transfer to an open follow-up or an agreed user handoff as today.
+## Containers and manifests
 
-For an over-cap UTF-8 manifest within the project's multipart limits, use the
-shipped `tasks attach --multipart` route below. Only that route may split one
-document: manual splitting, compression, raised caps and relabelling raw bytes as
-records documents to evade checks remain forbidden. If admission or publication
-fails, keep the exact source bytes and resolve the stated cause; an eligible
-off-tree copy remains governed by the placement rules below. A layout refusal keeps the existing
-raw-plus-portable fallback, with the mapping in a task note; only acceptance by the
-executing shipped checker retires that fallback. Other refusals retain their own
-diagnosis. Normal publication permission still applies in every destination.
+Record scratch creation immediately with host, path, purpose and open task
+owner. Mark the contents mutable and pending checkpoint. Keep canonical
+multi-session inputs under declared `$WORK_ROOT`. Ask for a location if absent.
+Use tmpfs for per-run copies. On resume, verify the specific canonical inputs
+before relying on them.
 
-## Changed observations
+A directory record covers new fully inventoried members that share its purpose,
+owner and cleanup trigger. Keep independent records for existing identities and
+for members with different terms, uncertainty or disposition, including raw
+evidence kept after a layout refusal. Their bytes still appear in the enclosing
+manifest. Independent custody takes precedence over inherited terms.
 
-`verification` describes the result of the last recorded
-observation of those item fields, not timeless or current verification. A kept
-`verified` object may be old. The latest completed checkpoint for that host dates
-re-verification of its unchanged fields; a later changed object invalidates that
-checkpoint's coverage for that identity until another checkpoint. A record alone
-still carries its own dated observation, but cannot assert a completed current
-inventory. Release records remain dated verified dispositions, not fresh proof of
-absence. Fresh inspection before reuse or disposal remains mandatory.
+For mutable directories, inventory and checkpoint at real park, done or
+disposal boundaries. Between checkpoints, changed contents make the earlier
+checkpoint historical. Record creation and changes of owner, purpose, disposition
+or observed uncertainty when they occur. Keep frozen-input, replacement and
+attachment checks at their own boundaries. A child accounts for its own items.
+A container with a recorded open parent owner remains that parent's responsibility.
 
-Read the latest complete valid object for each identity. Missing, malformed or
-conflicting state remains unknown and blocks reliance or disposal; never pick a
-convenient valid predecessor to conceal a later conflict.
+[Manifest 1](retention-v1-manifest.schema.json) is
+`{"version":1,"entries":[...]}`. Entries have a unique normalized relative
+`path` and a `type` of `file` with `sha256`, `directory`, or `symlink` with
+a literal `target`. Include hidden files and empty directories. Record symlink
+targets without traversal. Paths exclude absolute or drive prefixes, backslashes
+and empty, dot or dot-dot components. Reject duplicate paths, special files,
+unreadable or unstable entries and incomplete enumeration. Sort by path and hash
+the exact saved UTF-8 bytes. Complete coverage and unique paths require semantic
+checks beyond schema validation. Incomplete containers stay unknown. Independently
+verified items can retain their own observations.
 
-At park/done, inspect all known kept items on the current host. Write a full new
-object only for a new item or a change in its retention fields: purpose, owner,
-trigger, verification state/action, digest, manifest, path/alias disposition or
-release. Compare parsed fields, not JSON whitespace or field order. An unchanged
-hash is a result of fresh inspection, not permission to skip reading bytes.
-At park, done or disposal, the acting owner inspects the complete known local
-retained set; delegated observations do not waive that obligation. An explicitly
-delegated check may supply evidence, but the recording actor names the observer
-and never describes another actor's observation as its own recheck.
+Keep each exact manifest version and its payloads recoverable for as long as the
+checkpoint needs them. Preserve old members before changing or removing them.
+Use distinct immutable paths for review reports and bind them to a round,
+reviewer and input revision in the ledger. A manifest alone cannot recover a lost
+member. Reuse an unchanged manifest. Keep checkpoint metadata outside its
+inventoried container, preferably as an immutable attachment. When attachment is
+unavailable, keep an immutable off-tree file outside the container with its
+own evidence record. If the whole task directory is already inventoried, use an
+attachment or an authorized off-container location. A refusal leaves accounting
+incomplete when no such location is available.
 
-For an inaccessible item within the host being inspected, or an actually observed
-missing file/hash mismatch, transition a formerly verified object to kept/unknown,
-with null current digest and a verification action. If it was already unknown and
-its action and retention terms are unchanged, do not repeat the full object.
-Merely working on a different host causes no item rewrite. Other hosts' items keep
-their last observations and their own dated checkpoints; this host makes no claim
-to have reverified them. A newly learned problem on another host still gets an
-explicit unknown object with its evidence and action, rather than hiding behind
-host scoping. Preserve last-known hashes in history, never as current proof.
+A separate stable evidence subdirectory can reduce churn for its own manifest.
+Its inventoried parent still includes every member and requires complete hashing
+at each changed checkpoint. Existing identities and workspace placements require
+an explicit reviewed migration before changing coverage.
 
-For an intended file replacement, preserve the prior version before editing and
-keep both exact versions recoverable through immutable attachments or retained
-copies. Inspect the intended replacement bytes, preserve that version, then record
-its new verified digest. An unexpected mismatch, unavailable prior evidence or
-unverifiable replacement instead stays unknown with a verification action. Merely
-knowing that a write occurred does not verify its bytes or preserve its predecessor.
+### Inspect retained evidence without changing it
 
-Timestamp and provenance of a legitimate new observation move to the checkpoint
-summary below, even when the item's fields did not change. An item that changes
-away and later back still gets both transitions; equality to an old historical
-record is not grounds to suppress a change from the immediate predecessor.
+Keep the database, sidecars and directory contents unchanged during inspection.
+For a stable SQLite database without a non-empty WAL, open a URI such as
+`sqlite3 'file:<path>?immutable=1'` (use `uri=True` with Python's `sqlite3.connect`).
+`-readonly` and `mode=ro` can still create `-wal` and `-shm`. If a non-empty WAL
+exists, an immutable read can omit its committed transactions. Copy the stable
+database and its WAL together to scratch outside the
+retained container and open the copy so committed WAL transactions are visible.
+Use the copy route whenever ordinary SQLite access is needed, carrying any
+existing WAL with the database.
+[SQLite WAL guidance](https://sqlite.org/wal.html#read_only_databases)
 
-Existing independently recorded evidence remains independent. This guidance does
-not silently fold old identities into a container or mark an existing copy released
-because a manifest mentions it. A later explicit migration needs a reviewed
-coverage/ownership transfer that preserves old state history; that operation is
-outside this guidance delivery and belongs with the supported migration route.
+## Multipart manifests
 
-## Unknown observations
+Use the Tasks `docs/retention.md` Checkpoint contract for native
+`tasks retained checkpoint` and `transfer`. They can publish and reconstruct
+multipart Manifest 1 under the canonical logical
+`<records>/tasks/files/<id>/retained-manifest-<sha256>.json` locator.
+Admission depends on declared validators and the whole, part-count and catalog
+limits of the project receiving the attachment.
 
-For an actually inaccessible item on the inspected host, a newly learned remote
-failure, missing hashes or mismatches, use `state: "kept", verification: "unknown"`. Include
-`verification_action`: why the observation is uncertain and what its next owner
-must check. Set the current `sha256` to JSON `null` for a file/directory and
-`manifest` to `null` if none can be located. Preserve the last known path,
-expected hash and mismatch diagnostics in earlier notes, or a separate diagnostic
-note when newly discovered; never promote an old hash into a current claim.
+Declaring `[attachments] multipart_validators` in the project's `tasks/.config.toml`
+is a reviewed project-configuration decision. A task's execution authority alone
+does not grant it. An absent key refuses admission. `[]` explicitly declares no
+additional whole-document validators. See Tasks `docs/attachments.md`,
+“Multipart validators”, and the approved
+`docs/specs/2026-11-03-multipart-attachments-design.md` §4.5 in Tasks records.
 
-Missing contents do not release an item. A missing or mismatched checkpoint
-blocks use or disposal of that copy, not recording the problem. After verification,
-supersede with a verified record and fresh hashes, omitting `verification_action`
-once resolved. This exception represents uncertainty; it does not waive checks.
+If admission refuses with `multipart_validators_undeclared` or an exceeded limit,
+and no lifecycle operation is pending, use the off-container fallback when
+config changes are outside the task's authority. Keep the immutable Manifest 1
+file outside the inventoried container with its explicit evidence record. Check
+the schema and complete filesystem coverage, record the refusal, and claim no
+published checkpoint from the copy alone. Keep any needed raw payloads.
+Resolve pending, validation or publication failures under the owning Tasks
+contract before attempting a different route.
 
-## Creation, scratch and evidence
+### Manual multipart attachment and export
 
-When creating `$WORK_ROOT/<project>/<task-id>/`, immediately make a plain task
-note with host, path, purpose and current task owner, saying contents are mutable
-and not yet checkpointed. Do not fabricate a hash. If `WORK_ROOT` is absent,
-ask the user where persistent storage belongs rather than inventing a root.
-Keep canonical multi-session inputs on that persistent storage; tmpfs holds only
-per-run copies. For a changing plan workspace or task scratch/evidence directory,
-content additions or edits (new reports, ledger appends, ordinary handoffs) do not
-themselves trigger a complete manifest or checkpoint; generate the complete manifest
-and checkpoint at real park, done or disposal boundaries. Reuse after interruption
-or compaction checks the specific canonical input bytes needed before relying on
-them, especially before claiming an idle-host window or the user's machine, without
-an unsolicited whole-container manifest.
+Use one whole UTF-8 source with `tasks attach <id> <path> --multipart` or
+`tasks attach <id> - --name <name>.json --multipart`. Use a distinct logical name
+per version. Preserve the normal content, layout and publication gates, and
+validate Manifest 1 and full coverage in addition to built-in checks. Use only
+the shipped splitting route. Keep the existing prohibitions on manual splitting,
+compression, cap increases and relabelling to evade checks.
 
-A scratch/evidence-directory record covers newly retained contained files by
-default when they have the same purpose, next owner and cleanup trigger, and the
-manifest completely covers them. Hidden files are included; symlink targets are
-recorded without traversal. A symlink does not retain or verify its target's bytes.
-No mandatory directory migration is introduced.
+Read `publication.state` even on exit 0. For `published`, record task, logical
+`files:<name>`, byte count, whole SHA-256, full publication commit and returned
+validation. Confirm the declaration and digest with `tasks show`. For `local`,
+follow `cause` and `next`, then verify the named publication with
+`tasks export <id> <name> --at <commit> --verify`. Check integrity and
+`validation.passed` and keep that result. A working-tree export cannot prove
+publication.
 
-Give a file/subdirectory an independent evidence record when its purpose, owner,
-trigger, lifetime, uncertainty or disposition differs; an independently required
-raw copy in the layout fallback is also explicit. Its bytes still appear in the
-container manifest, but the specific item's retention intent overrides inherited
-container terms. A parent owner cannot release a child owner's evidence.
-
-At a park, done or disposal checkpoint, changed container contents require a fresh
-complete manifest and its SHA-256, then a changed container record. During active
-work between checkpoints, an in-progress mutable container has changed since its
-last checkpoint; that earlier checkpoint is historical and must not be claimed as
-current proof. Immediate creation notes and changes of owner, purpose, disposition
-or observed uncertainty still get recorded when they occur, and frozen review
-inputs, preserved replacement versions, attachment verification and domain-specific
-integrity checks still happen at their own required boundaries. A child task's
-`done` is a done boundary for the child's own retained set; it does not
-automatically checkpoint a container that remains owned by an open parent.
-Ownership must be real and recorded, never transferred merely to avoid a required
-checkpoint. Incomplete enumeration or a missing/unreadable file makes the
-container checkpoint unknown; independently verified files may keep their own
-verified records. A container never claims complete verification over an unreadable
-exception. Before removal, every manifest member and independently retained item
-must have a verified disposition; existing Git/attachment checks still apply.
-One container release can record a common verified disposition for all members it
-covers, naming the exact manifest version and any exceptions. It does not require
-one release note per inherited file. Independently recorded items still need their
-own releases; unresolved exceptions block removing the enclosing container.
-
-For new work, prefer a stable evidence subdirectory apart from changing working
-files when that matches their retention purpose; do not force an existing directory
-migration. This helps only the stable subdirectory's manifest: the parent scratch
-record still inventories the complete scratch container, including working files,
-and every changed parent checkpoint still incurs a full manifest. This design
-accepts that cost instead of introducing incremental manifests or silent exclusions.
-
-Preserve each manifest version used by a checkpoint. Prefer a small immutable
-attachment, with its digest in the container record and its actual storage path
-as `manifest`. For an over-cap text manifest use the multipart procedure below;
-when attachment is unavailable, retain an immutable
-off-tree file outside the inventoried container with an explicit evidence record.
-This avoids recursively inventorying checkpoint metadata. Reuse the exact version
-when contents are unchanged; do not create another manifest attachment at each park.
-Keep manifests for as long as their checkpoint evidence is needed. A mutable
-`manifest.json` alone cannot substantiate an old checkpoint after it is overwritten.
-
-### Multipart manifests
-
-Tasks owns the command and admission contract: read `docs/attachments.md`
-(Multipart text and catalog version 1; Publication, reservations and removal;
-Export and current validation; Multipart validators), linked from its README.
-Attach one whole UTF-8 source with
-`tasks attach <id> <path> --multipart`, or stream it into
-`tasks attach <id> - --name <name>.json --multipart`. Use a new logical name for a
-changed version. The installed route preserves exact bytes as bounded parts plus a
-catalog, each under the ordinary per-file cap; defaults limit one artifact to
-16 MiB and 16 parts, not cumulative history. The project must declare
-`multipart_validators`: absent refuses admission; `[]` explicitly declares no extra
-whole-document gates. Built-in JSON validation is not Manifest 1 schema or complete
-filesystem-coverage validation; perform those checks too, and preserve all normal
-content/layout and publication-permission requirements.
-
-Inspect the attach result's `publication.state`, not just its exit status:
-
-- `published` binds reconstruction and current validation to `publication.commit`.
-  Preserve the task, logical `files:<name>` reference, whole-file byte count and
-  SHA-256, full publication commit and returned `validation` object in checkpoint
-  evidence. Confirm `tasks show` declares the logical artifact and its digest.
-- `local` is an incomplete publication even on exit 0. Resolve its `cause` and
-  follow `next`; commit where needed and verify the resulting named commit with
-  `tasks export <id> <name> --at <commit> --verify`. Inspect both integrity and
-  `validation.passed`, preserving that current-runtime validation result. A local
-  save or a working-tree-only export cannot complete the publication requirement.
-
-There is no whole-file storage path: neither a part nor the catalog is the
-manifest. Recover exact bytes with
-`tasks export <id> <name> --at <commit> -o <destination>`, and compare their hash
-with the pinned whole-file SHA-256 before use. Export checks integrity; it does not
-run current validators unless `--verify` is requested. Rebuilds and validator input
-are in memory; file export writes atomically beside the destination. Keep any
-materialized copy outside the inventoried container. A per-run copy may be removed
-after its exact bytes and durable publication are verified; preserve the logical
-locator and commit so it can be reconstructed before the next inspection.
-
-V1 item records still use an actual inspected file path in `manifest`, with the
-whole-file digest. Record the immutable multipart locator and export instruction
-separately on the task; do not put `files:<name>` or a catalog path into that field.
-Reconstruct the pinned manifest before reusing such a record. Native retained
-checkpoint/transfer commands still use ordinary attachment caps and do not
-automatically transport oversized manifests. Use the existing manual procedure
-only where supported; never bypass a pending operation or publication failure.
-Published manifest bytes satisfy preservation, not the remaining item verification,
-exact-basis, ownership and complete-checkpoint obligations.
+Recover with `tasks export <id> <name> --at <commit> -o <destination>`. Compare
+with the pinned whole-file SHA-256. Export runs current validators only with
+`--verify`. For a manual item record use the actual inspected manifest file in
+`manifest`, outside the container. Separately record the pinned logical
+locator and export command. Identify the whole manifest by its verified digest.
+A disposable materialization may be removed once exact durable reconstruction
+is verified. Reconstruct it before reusing the record. Once the bytes are
+preserved, complete checkpoint verification and confirm ownership.
 
 ## Exact checkpoint and recovery
 
-When there are no kept items on any host after verified dispositions, retain the
-existing plain closeout note; do not add an empty checkpoint. If only another host
-has kept items, name that host's last checkpoint and the needed verification in
-the park summary; do not create an empty local checkpoint or reset its inventory.
+When verified dispositions leave no kept items on any host, use a plain closeout
+note. When only a different host has kept items, name its last checkpoint and
+needed verification without writing an empty local checkpoint.
 
-Otherwise `tasks retained checkpoint` publishes a JSON `retention checkpoint:`
-envelope for supported automated accounting. The prose procedure below remains
-the manual/recovery route: use one concise `retention checkpoint:` note for the
-inspected host per completed park/done checkpoint. Historical prose is opaque dated
-evidence unless its exact basis is validated. The manual note contains:
+Use `tasks retained checkpoint` for supported automated accounting. Tasks owns
+input requests, operation envelopes, publication and retries in `docs/retention.md`.
+Only the lifecycle command writes machine operation and checkpoint notes.
+`accounted_unknown` records completed accounting with unresolved item observations.
+The command never parks or closes a task. A completed retry returns historical
+publication evidence. A fresh observation needs fresh bases and inspection.
 
-- Observation time in UTC and the inspected host.
-- A **basis**: task-record repository identity, full commit and repository-relative
-  task path, after all changed item records and referenced artifact versions have
-  been committed. That exact record prefix defines membership, including unchanged
-  items; a count or timestamp alone does not.
-- Counts of this host's kept verified, kept unknown and released identities in that basis,
-  plus how many objects changed in this pass. Counts refer to explicit identities,
-  not each inherited member of a container.
-- The statement that all kept/verified identities on the inspected host were
-  rechecked, while kept/unknown identities remain unverified with the actions in
-  their basis records. Other hosts are outside this observation; retain their own
-  dated checkpoint evidence without rewriting their records. State failures/next
-  actions briefly; detailed diagnostics are linked.
+### Manual checkpoint
 
-Example (values are placeholders):
+Use this route where automation is unsupported or gave a clean admission refusal
+before durable intent. Resolve pending reservations and publication failures
+through the original operation or reconciliation.
+
+1. Inspect the local retained set and preserve changed payloads and manifests.
+   Write changed objects in input order with `tasks note <id> --stdin --stamp`,
+   one complete note per line. Whole-second timestamps can repeat; use ordinal
+   position in the pinned record. Batch the changed objects separately from the
+   checkpoint that cites their resulting commit.
+2. Verify the exact published basis after changes. With `[git] commit = true`
+   use the last successful auto-commit, or the existing committed state if nothing
+   changed. Check landed bytes on a commit warning. Without auto-commit, use
+   the task's ordinary record-commit route. Check `git log <basis>..HEAD -- <task path>`
+   and any uncommitted task/evidence changes. If item state or referenced evidence
+   changed, inspect again and use the new basis. Unrelated notes do not invalidate
+   it. Keep the claim and coordinate writers. Unstable files stay unknown.
+3. Append one stamped `retention checkpoint:` note for the inspected host, then
+   park or close. Check the saved note and warnings. Use observed session attribution
+   from the stamp, or record it as unknown. Include UTC observation time, host,
+   exact basis, kept verified/unknown and released identity counts, changed count,
+   recheck result and next actions. Counts refer to explicit identities. Keep
+   diagnostic detail in linked evidence.
 
 ```text
-retention checkpoint: observed <UTC> on <host>; basis <task-record repository identity> <full commit>:<task path>; retained by <branch ref>; this host: kept verified 2, kept unknown 1, released 0; changed 1. Rechecked all kept/verified items on this host; unknown items remain unverified with actions in basis. Other hosts retain their own dated observations. Next: verify the inaccessible copy before reuse.
+retention checkpoint: observed <UTC> on <host>; basis <record repository> <full commit>:<task path>; retained by <branch ref>; this host: kept verified 2, kept unknown 1, released 0; changed 1. Rechecked all kept/verified items on this host. Kept/unknown items retain the actions in their basis records. Next: verify the inaccessible copy before reuse.
 ```
 
-The **task-record repository** is the Git repository holding the task file, not
-necessarily the code repository or the shared records repository. Its portable
-identity consists of the task project prefix, the observed `tasks where` layout
-(`in-tree`, `detached` or `linked`), and that project's records-directory path
-relative to the containing Git root (`.` for an in-tree project). Resolve through
-that project's registry pairing; the full commit and task path must exist in the
-resolved repository. In-tree work uses the task's recorded worktree for current
-state and `tasks/<id>.md`; detached lore uses `lore/tasks/<id>.md` in the shared
-records Git root; a linked project uses its overlay's containing Git repository,
-never the foreign code checkout. If a pairing or layout moves, explicitly record
-the verified new locator for the same history; do not silently try another repo.
-
-Write the checkpoint with `tasks note <id> "<checkpoint>" --stamp`, then inspect
-the resulting note and warnings. Copy resolved session attribution as reported;
-if resolution fails or no stamp is present, explicitly record observer attribution
-as unknown, never infer it from the branch-valued `by` field or promise a guaranteed
-session stamp. The observation and exact basis remain evidence with that stated
-attribution limit. A basis commit pins the
-inventory without copying it or inventing a canonical JSON hash. Keep it reachable
-from a named, retained branch, recorded with the checkpoint. Shared records use
-their one branch. For in-tree/overlay feature branches, preserve the branch until
-integration keeps the basis in ancestry (a fast-forward or merge commit); verify
-ancestry before branch deletion. After verified integration and deletion of the
-named feature branch, resolve and check reachability from the repository's default
-branch. If integration used a different branch, record that surviving ref explicitly
-and retain it until default-branch ancestry is verified; never guess a replacement
-ref from a missing name. This changes no integration authorization.
-
-Before rebase, amend, squash or abandonment would remove that reachability, retain
-the old basis on a named preservation branch with an open task owner and cleanup
-trigger, or preserve an equivalent immutable snapshot and its artifact versions.
-Record a preservation branch in a plain task note: task-record repository identity,
-full ref, protected basis commit, open task owner and observable cleanup trigger.
-Do not invent a `branch` retained-item kind; the existing supported kinds remain
-`worktree`, `scratch` and `evidence` unless a separately reviewed consumer change
-adds another. The note is discoverable from the checkpoint's owning task.
-After rewriting, create a fresh checkpoint at the new basis before relying on it.
-A fresh checkpoint alone does not preserve the historical one. Keep the old ref or
-snapshot while that history is needed; never rely on a reflog or unreachable Git
-object. If unexpectedly lost, report recovery unknown rather than reconstructing
-an asserted observation from today's files. No rewriting is authorized here.
-
-If records are not Git-backed, use an immutable attached snapshot of the
-inventory with source note order/stamps, snapshot name and SHA-256 instead; obey
-caps and normal checks. If neither exact basis can be preserved, record an
-incomplete checkpoint and park with a concrete recovery action. Complete and
-incomplete checkpoints both begin with the exact lowercase prefix `retention checkpoint:`.
-Use this incomplete form (replace each angle-bracketed placeholder with the observed
-UTC time, inspected host, reason the basis is unavailable, and concrete recovery action):
+A Git basis names the task project prefix, its `tasks where` layout and the
+records path relative to its Git root (`.` for in-tree), full commit and
+repository-relative task file. Resolve through the project's registry pairing.
+Use the overlay's Git repository for linked projects, the records repository for
+detached records, and the recorded worktree for in-tree tasks.
+Explicitly verify and record a changed locator when pairing or layout moves.
+For non-Git records, use a permitted immutable attached inventory snapshot with
+source note order/stamps, snapshot name and SHA-256. Without either basis:
 
 ```text
 retention checkpoint: incomplete; observed <UTC> on <host>; basis unavailable: <reason>; Next: <concrete recovery action>.
 ```
 
-Obs keeps the entire checkpoint opaque, including any blocker text. Record a cleanup
-blocker needing classification in a separate ordinary note. Never claim success
-from an unbound count. Records Git history must not be rewritten/discarded while
-checkpoints depend on it without preserving an equivalent verifiable snapshot.
+Park with that action. Keep cleanup blocker classification in a separate ordinary
+note. Consumers treat manual prose as opaque dated evidence until its exact basis
+is validated.
 
-Recovery starts at the task: locate the latest checkpoint **for the item's host**,
-retrieve its exact basis,
-replay retained objects in their original order, and resolve the latest state per
-identity. Retrieve pinned manifest/document/attachment versions and verify hashes
-before using them. Inherit terms only for eligible container members; preserve
-independent exceptions. Apply later changed-item notes in order to obtain current
-intent; only a later completed checkpoint for that host establishes another full
-observation of that host's set. For hosts without a checkpoint, keep dated item
-observations visible and report full-checkpoint freshness unknown.
-The prior checkpoint stays a historical observation, never current proof after
-intervening changes or an interrupted pass.
+### Recovery and reachability
 
-For a versioned records document, give repository, commit, path and byte hash;
-for an attachment, task, exact name and byte hash. A named reference alone is a
-mutable navigation pointer. A missing commit, detached attachment, absent raw copy,
-digest mismatch or conflicting evidence is an explicit recovery failure, not
-permission to fall back to today's working file or delete anything.
+Recover the latest checkpoint for the item's host. Retrieve the exact basis,
+replay retained notes in order and resolve identities, inherited terms and
+exceptions. A later item note changes recorded intent without proving a complete
+observation. Without a host checkpoint, keep dated item observations and report
+full-set freshness unknown. Uncommitted or interrupted writes and historical
+checkpoints cannot prove a fresh inventory.
 
-## Writes, interruption and migration boundary
+Retrieve every pinned manifest and required member version and confirm hashes.
+For documents use repository, commit, path and byte hash. For attachments use task,
+exact name and byte hash. Missing history, detached evidence, missing raw bytes
+or mismatches are explicit recovery failures. Verify exact bytes and live ledger
+before reusing an interrupted attach. Retry an unnoted attach through its
+supported route. Changed records without a checkpoint still record observations.
+On resume inspect afresh before checkpointing, including when a previous attempt
+stopped between checkpoint and park.
 
-The following manual checkpoint and transfer procedures remain available where
-automation is unsupported, including an unsupported-mode refusal before durable
-intent. Do not use them to bypass a pending lifecycle reservation or a validation/
-publication failure: resolve that failure through the owning contract, recovering
-or reconciling a published operation first.
+Keep the basis reachable from a recorded named branch, including the single
+branch for shared records. Before deleting a feature branch, verify ancestry
+from the default branch or record and retain a verified surviving ref. Before
+any history rewrite or abandonment would remove reachability, preserve the
+basis and its artifacts on a named preservation branch or equivalent immutable
+snapshot. Record repository, ref, protected commit, open task owner and observable
+trigger in an ordinary task note. A branch is not an item kind.
+After a rewrite, fresh reliance needs a new checkpoint as well as preservation
+of the old one. Reflogs and unreachable objects do not provide durable
+reachability. Lost bases stay unknown; today's bytes cannot replace them.
 
-For multiple new or changed objects on the same task, use
-`tasks note <id> --stdin --stamp`, one complete `retained: {…}` note per line.
-The transfer procedure below defines input-order validation and one-save/commit
-behavior; each identity and its history remain independent. `--stamp` stamps every
-note. Notes share a whole-second timestamp, which is not a unique note identifier:
-use their ordinal in the exact committed basis. Do not re-append unchanged objects.
-Publish the changed-object batch and verify its committed basis before appending
-the checkpoint that cites it; never batch that checkpoint with the object writes
-whose resulting commit it must name.
-
-Manual checkpoint order: inspect; preserve changed evidence/manifest versions; write
-changed item objects; commit and check the basis; append the checkpoint; then
-park/done. With `[git] commit = true`, use the successful auto-commit of the last
-item/artifact write, or the existing committed state if nothing changed; do not
-manually recommit task notes. Confirm bytes landed when the CLI reports a commit
-warning. Without auto-commit, commit the task record through its normal workflow.
-Before appending, run `git log <basis>..HEAD -- <task path>` in the task-record
-repository, inspect any listed task changes and uncommitted changes to the task
-and referenced evidence, and confirm no item-state or evidence-reference change
-has occurred since the basis; unrelated task notes do not invalidate it. Respect
-the claim and existing Git write coordination. If state changed, inspect that
-change and choose a new basis. This guidance provides no atomic filesystem snapshot:
-unstable files are unknown and must be settled before a verified checkpoint.
-
-After interruption, reuse a published artifact only after checking its exact bytes
-and live ledger; repair an unnoted attach with the supported retry route. Changed
-item notes without the final checkpoint remain valid observations but do not imply
-the whole set was verified. Resume from them, inspect afresh and finish a new
-checkpoint without blindly re-appending unchanged objects. A checkpoint written
-before an interrupted park remains historical evidence; retrying park after new
-changes requires a new checkpoint.
-
-Move/transfer order is unchanged: preserve and hash destinations, then write all
-receiving kept objects with `tasks note <receiver> --stdin < receiving.txt`.
-Each input line is one complete `retained: {…}` note for an independent identity.
-The CLI validates every line before saving once in input order, with one commit
-when record commits are enabled; empty input or any invalid line (including a
-blank or whitespace-only line) writes nothing and an invalid-line error names
-its line number. Verify all receiving kept records landed, including committed
-bytes when required, before writing the sending released objects with
-`tasks note <sender> --stdin < released.txt` in the same format. Release only
-sending identities whose verified dispositions actually occurred; preserve each
-identity and its history. These are two separate writes, not a cross-task
-transaction. A partial transfer leaves both copies retained.
-Attachment of a derivative never releases raw bytes. A trigger is a recheck event,
-not deletion permission. Closed tasks, merged branches and missing files grant none.
-
-History externalization requires a separately supported and authorized route that
-preserves exact notes/provenance, protected attachment/lifecycle entries and
-checkpoint bases through retries/concurrent writes. This guidance authorizes no
-history mutation.
+A migration or history externalization needs separate review and authorization.
+Preserve exact notes, provenance, protected attachments, lifecycle entries and
+checkpoint bases, including across retries and concurrent writes. Do not bulk
+backfill historical state.
 
 ## Who acts after done
 
@@ -525,6 +385,25 @@ receiving task contains the kept record. Attaching a derivative does not release
 the raw source, and attaching raw bytes does not mean an off-tree copy was removed.
 Release the identity of the copy that actually went away; otherwise it stays kept.
 
+### Transfer and interruption
+
+Ownership transfer and physical relocation are separate. Use Tasks' native
+transfer and reconciliation where supported. Coordinate a single writer host
+for all participants through completion and records synchronization. Host-local
+claims and locks provide no cross-host coordination. Retry the original immutable
+request when interrupted. Resolve durable intent before competing writes or
+closure. Reconciliation keeps custody and records uncertainty; follow the
+original transfer to completion if the sender release already landed.
+
+For a supported manual move or transfer, preserve and hash the destination.
+Write receiving kept objects first using
+`tasks note <receiver> --stdin < receiving.txt`. Supply one complete
+`retained: {…}` note per line. Invalid or empty input writes nothing. A valid
+batch is validated and saved once in order. Verify all receiving records,
+including committed bytes when required, before writing the sender's verified
+released objects the same way. These are two separate writes. Receiver-only
+progress preserves both copies.
+
 ## Attachment layout refusal
 
 Until the project's executing ops-check admits a verified ledger-backed attachment
@@ -533,195 +412,55 @@ carrying host values, handle a layout refusal without bypassing any check:
 1. Preserve exact raw bytes in the task's persistent directory; verify the copy
    before removing another. Record it as evidence with path, hash, purpose, owner
    and trigger.
-2. Make a separate portable derivative, replacing every offending host value
-   with a named placeholder. Its caption says it is a derivative and points to
-   the raw item record. Write the placeholder-to-original mapping in a task note
-   identifying that raw item, never in the portable attachment; task notes are
-   exempt from the layout check. Existing privacy/publication permission still applies.
-3. Attach normally, verify `tasks show` lists it and run the existing checks.
-   Do not disable checks, broaden exemptions, overwrite the only raw copy or
-   call the derivative verbatim evidence. Other refusals need their own resolution.
+2. Make a separate derivative with byte-preserving substitution. Use a
+   one-to-one placeholder-to-original mapping. Reject ambiguous substitutions
+   and tokens that collide with raw bytes or with each other. Write the exact
+   mapping in a task note identifying the raw item and derivative. Keep the
+   mapping out of the attachment.
+3. Restore to a separate scratch file using the recorded mapping. Compare the
+   restored bytes and SHA-256 with the preserved raw item before calling the
+   derivative reconstructable. A failed round trip blocks that claim. Preserve
+   the raw copy and its custody record through the round trip.
+4. Attach normally with a caption labelling it a derivative and pointing to the
+   raw record. Verify `tasks show` lists it and run the existing checks. Preserve
+   the existing layout, privacy, publication and release boundaries. Handle other
+   refusals using their own diagnostics.
 
 This fallback ends for a project only when an implemented exemption ships and its
 executing checker accepts the original ledger-backed attachment through normal
-checks. Completing ops-941e4f's design does not ship the exemption. If rejected,
-the fallback remains. Shipping an exemption never deletes old raw copies: their
-owner may attach verified raw bytes and then record the ordinary disposition.
+checks. Keep using the fallback until that check succeeds. The owner may then attach
+verified raw bytes and record any separately verified disposition of the old copy.
 Layout acceptance grants no publication permission or privacy exemption.
-
-## Quoting-safe example
-
-Replace the example values with the actual task and item. The prefix is note
-text; only the object following it is JSON. The quoted heredoc preserves both
-apostrophes and literal `$WORK_ROOT` tokens in zsh/bash, and the outer quotes pass
-one complete note argument:
-
-```sh
-tasks note lore-b1044d "$(cat <<'EOF'
-retained: {"host":"host-a","kind":"worktree","path":".worktrees/example","state":"kept","verification":"verified","purpose":"Await the user's frozen spec review","next_owner":"task:lore-b1044d","cleanup_trigger":"After approved work is integrated, inspect evidence and run the removal checks"}
-EOF
-)"
-```
-
 
 ## Retention 1 contract (active writer version)
 
-This section specifies the active reader and writer contract. Following the
-authorized cutover after obs-50bfe3 landed and passed the frozen shared fixtures,
-all newly written retained objects use integer `version: 1`, including notes
-written by agents by hand. There is one current writer version.
-The shipped tasks CLI uses the same version; its delivery causes no second cutover.
-Stale sessions must refresh the reference before writing after activation.
-Historical notes and the examples above are never rewritten or silently stamped v1.
+Use the [record schema](retention-v1-record.schema.json), the
+[Manifest 1 schema](retention-v1-manifest.schema.json), and positive and negative
+[cases](../../tools/fixtures/retention-contract/cases.json). The cases distinguish
+structural verdicts from semantic expectations. Readers parse strict JSON and
+reject duplicate keys, non-JSON constants, unknown fields and incompatible
+versions or types. Historical unversioned records keep their original
+interpretation under an explicitly supported historical reader.
 
-The structural contracts are [record schema](retention-v1-record.schema.json) and
-[manifest schema](retention-v1-manifest.schema.json). Portable positive/negative
-examples live in [cases.json](../../tools/fixtures/retention-contract/cases.json).
-Each case names its kind, exact raw JSON, structural verdict and separate semantic
-expectation. Consumers parse strict JSON, rejecting repeated keys and non-JSON
-constants before schema validation. Unknown fields, versions and wrong types
-(including boolean/string versions) fail; no unknown version passes as an older
-subset. Structural acceptance alone grants no filesystem or cleanup verdict.
+Schemas check shapes. Consumers must check file versus directory requirements,
+complete enumeration, digest basis, access, verified disposition, open task
+owners and actual handoff agreement. Malformed history requires explicit
+source-bound repair. See Tasks `docs/retention.md`. A verified release omits
+current digest, manifest, action and handoff.
 
-### Records and semantic checks
+State queries derive from complete logical history at a pinned published basis,
+including verified archive segments. Report the contract version,
+repository/layout, commit and task path or supported snapshot, host filter,
+completeness and diagnostics. Separate recorded intent and dated observations
+from filesystem checks. Caches are disposable and revision-keyed. Incomplete
+history may expose unaffected rows with diagnostics but cannot establish a
+successful verification or disposal.
 
-V1 adds only `version` to the eight required item fields above, preserving their
-meanings and identity `(host, kind, path)` within a task. Cross-task operations
-also identify the task. Conditional fields remain `handoff`, `sha256`, `manifest`
-and `verification_action`. Verified worktrees have no content digest; verified
-evidence files have their exact digest; scratch/evidence directories require a
-complete manifest and its digest. Because `kind: evidence` does not distinguish
-files from directories, the consumer must require `manifest` when the observed
-item is a directory, and verify the digest against the appropriate bytes.
-Unknown data has a null current digest and a concrete verification action; unknown
-directories name their last located manifest or explicitly use null if none is
-located. An unknown worktree has the action and no content digest. A verified
-successor omits the resolved action. User ownership requires a durable agreement
-and next action in `handoff`; syntactically nonempty text does not prove agreement.
-Task owners must be open; session ownership must meet the integration window.
-Released v1 records use verified disposition, owner/trigger `none`, and omit
-current digest/manifest, action and handoff; earlier evidence stays in history.
-
-The schemas check field shapes, not agreement, open-task status, host accessibility,
-full directory enumeration or verified disposition. Those are consumer obligations.
-Recorded path spelling remains stable; tokens are never evaluated as shell text.
-Relative worktree paths begin `.worktrees/`; foreign worktrees are absolute;
-data and manifest locations are absolute or begin literal `$WORK_ROOT/`.
-Converting an alias requires the explicit verified transition described above.
-
-A malformed later note blocks reliance on the predecessor it could supersede.
-When identity is unavailable, mark the affected host scope incomplete, or the
-whole task if the host is unavailable. A correction cites the bad source note;
-diagnostics remain visible. Historical unversioned records retain their provenance
-and original interpretation under an explicitly supported historical reader.
-Unsupported historical forms fail visibly, never acquire v1 authority by inference.
-
-### Manifest 1 and exact retrieval
-
-A v1 manifest is `{ "version": 1, "entries": [...] }`. Each entry has a unique,
-normalized relative `path` and a `type`: `file` with `sha256`, `directory`, or
-`symlink` with literal `target`. Include hidden entries and empty directories.
-Paths have no absolute/drive prefix, backslashes, empty components or `.`/`..`
-components. Symlink targets may contain traversal text because they are recorded,
-never followed. A symlink does not retain target bytes. Reject duplicate member
-paths, unsupported special files, unreadable or unstable entries, and incomplete
-enumeration. Duplicate paths and complete filesystem coverage are semantic checks,
-not enforced by these structural schemas. Serialize entries in path order; hash
-the exact saved UTF-8 bytes, without treating formatting as a digest substitute.
-
-Keep every checkpoint's manifest version outside its inventoried container, with
-locators for every exact payload version. Each reviewed report version uses a
-distinct immutable member path; the ledger binds it to review round, reviewer and
-reviewed input revision. Before replacing/deleting members, preserve needed old
-bytes in immutable attachments or retained copies. A manifest cannot recover lost
-payloads. Retrieve pinned history, manifest and member bytes; any missing version
-or mismatched digest is a recovery failure, never permission to use the latest file.
-Existing independent identities remain exceptions with their own disposition,
-even while their bytes occur in the complete enclosing manifest.
-
-If the entire task directory already has a scratch identity, no descendant path
-can hold its off-container manifest. Use a verified attachment outside that
-container; for an over-cap manifest within admission limits, use the explicit
-multipart route above. Generate it as a stream or a per-run copy outside the
-container, require publication at a named commit and pin its whole-file digest
-and validation evidence before completing the manual checkpoint. Recover the
-pinned bytes outside the container before inspection; no new persistent storage
-root or metadata exclusion is needed. An admission, layout or unresolved
-publication refusal keeps evidence retained and the checkpoint incomplete; it
-does not authorize another storage root or excluding metadata from the manifest.
-Full hashing of all parent members remains
-required at each changed checkpoint, including reports; fewer records save no bytes
-hashed by themselves.
-
-### Derived history and shipped operations
-
-A current-state query is derived from complete logical note history, including
-verified archive segments, at an immutable published basis. Name contract version,
-repository/layout, full commit and task path (or the supported immutable non-Git
-snapshot), host filter, completeness and diagnostics. Locate source notes by ordinal
-within that pinned history, not timestamp alone. Dirty/unstable history cannot
-claim a committed basis. Expose recorded intent and dated observations separately
-from fresh filesystem inspection. A history query makes no implicit current or
-remote verification claim. Caches are disposable and revision-keyed, never a second
-editable ledger. Unaffected rows may be exposed with diagnostics; incomplete scope
-never supports successful verification or cleanup.
-
-The shipped state query requires a Git basis. Lifecycle mutations require
-Git-backed auto-commit records (`[git] commit = true`), a named retained branch,
-normal owned claims and exact current input bases. They support in-tree, detached
-and linked records, including transfers between records repositories, and inspect
-only the executing host. Use one coordinated writer host for every participating
-task; prevent other-host writes until completion or reconciliation has committed
-and records have synchronized. Claims and locks are host-local, not cross-host
-coordination. Non-Git queries and non-Git/manual-commit mutations refuse explicitly;
-the manual snapshot and publication procedures above remain their recovery route.
-
-Tasks owns the shipped operation envelopes and implementation.
-The CLI validates claims and committed bases and publishes durable intent before
-mutation. An operation ID binds its parsed request, input revisions, selected
-identities and requested terms; reuse with different inputs refuses. Retry the
-original immutable request after interruption. Durable receipts live in history
-or referenced immutable evidence; losing a local journal cannot erase transitions.
-Keep receipts and exact referenced payload/manifest versions while needed.
-
-Checkpoint order remains inspection, payload/manifest preservation, changed objects,
-published exact basis, complete checkpoint, then park/done. The shipped machine
-checkpoint preserves time, host, observer
-(or explicit unknown attribution), exact basis, scope, counts, changed count,
-unresolved actions and operation ID, discoverable by `retention checkpoint:`.
-Only the lifecycle command publishes machine operation/checkpoint notes; do not
-forge them through `tasks note`. Historical prose checkpoints stay opaque unless
-their exact basis is validated. Complete accounting with unknown observations is
-`accounted_unknown`, not verification of those items. The command never parks or
-closes the task.
-A retry inspects published history and bytes, completes missing phases and never
-repeats a committed transition merely because its reply was lost. Reinspect for
-a new observation; interrupted inspection is not a complete checkpoint. A completed
-retry returns historical publication references without inspecting current bytes;
-later accounting needs a fresh operation and input bases.
-
-Ownership transfer and physical relocation are distinct. Verify and durably
-publish the receiver's kept identities plus exact payload/manifest references
-before releasing the sender; ownership-only transfer never implies moving or
-deleting bytes. Receiver-only progress remains visible and resumable. Conflicting
-receiver state refuses release. Select independent exceptions explicitly.
-Serialize competing operations, check intervening changes before publication,
-and refuse stale bases, competing intents, uncertain durability or synced-write
-conflicts. A claim is neither a filesystem snapshot nor a cross-host lock.
-Pending operations reserve task/evidence mutation while allowing reads, unrelated
-appended notes, normal claim refresh/start and park. Finish the original operation
-or explicitly reconcile it before closure or competing changes. Reconciliation
-keeps custody, records unknown observations and verifies all participant ready
-commits before ending the reservation through the coordinator terminal. It never
-completes the requested checkpoint/transfer or releases bytes. A committed sender
-release requires finishing the original transfer's receipts; reconciliation refuses.
-Malformed history stays blocked for explicit repair. Unsupported cases and uncertain
-publication fail visibly; normal permission, attachment and hygiene gates remain.
-
-Full byte verification remains required at checkpoint, transfer, canonical reuse,
-frozen-input validation and disposal. Metadata change detection is not integrity
-verification. No incremental hashing or relaxed scrub policy is introduced.
-
+Tasks documents the shipped query and lifecycle behavior, including mode
+requirements (Git bases, auto-commit for mutations), requests, cross-repository
+operations, reconciliation and the exact phase receipts. Preserve original
+requests and durable receipts. Lost local journals cannot erase committed
+transitions. Use the manual procedures above only at their stated boundary.
 
 ## Execution workspaces (active placement)
 

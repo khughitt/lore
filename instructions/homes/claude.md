@@ -36,9 +36,14 @@
   needed (a review screenshot, a report, a log) to the task it serves, one
   `tasks attach <id> <file> --caption "<what it shows>"` per file. Move the rare needed
   item too large to commit with a task record to that task's
-  `$WORK_ROOT/<project>/<task-id>/` and record it under Processes' retained-item
-  rule. If the layout gate refuses a small attachment, use that rule's raw/portable
-  fallback. Inspect worktree-local plan workspaces (`ls <path>/.superpowers/sdd/`)
+  `$WORK_ROOT/<project>/<task-id>/` and record it using
+  `~/.agents/skills/references/retained-item-card.md`. For a layout refusal, follow
+  “Attachment layout refusal” in that directory's `retained-item-records.md`.
+  Complete retained-set accounting follows “Retained items and plan workspaces” in
+  `~/.agents/skills/references/supported-workflow.md` for supported work and
+  flow-trial units that keep those rules. Early-stage work follows Decisions'
+  preservation duty.
+  Inspect worktree-local plan workspaces (`ls <path>/.superpowers/sdd/`)
   and follow every recorded external workspace mapping. Removing the code worktree
   leaves external workspaces with their recorded open owner; verify their ledgers
   remain discoverable from that task. Each plan workspace goes only after its ledger's `Ruling:` and
@@ -644,7 +649,9 @@ it this way:
   ownership. A push, a PR, or a merge that changes a live global surface (these global
   instructions, hooks, services) is external under every profile; use the recorded-grant
   exception above, otherwise ask.
-- Reviewers do not modify reviewed code, input evidence, task records or the ledger,
+- Reviewers inspecting retained evidence read “Inspect retained evidence” in
+  `~/.agents/skills/references/retained-item-card.md`.
+  Reviewers do not modify reviewed code, input evidence, task records or the ledger,
   except that a reviewer whose request names a task records its round with
   `~/.agents/bin/review record` (Task notes for outcome measures), which attaches the
   round's files and writes its notes. A round recorded that way is the persisted full
@@ -695,7 +702,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 601c0db1eb0db077) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 601c0db1eb0db077. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 601c0db1eb0db077 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 20f81acb77450b65) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 20f81acb77450b65. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 20f81acb77450b65 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -792,8 +799,12 @@ Checkout rules (lore generation 601c0db1eb0db077) arrive from a Claude Code star
   where rather than inventing a path). tmpfs (`/dev/shm`, `/tmp`, `/run`) holds only
   per-run copies made from that persistent canonical copy. Note directory creation
   immediately (host, path, purpose and current task owner; contents still mutable),
-  then checkpoint under the retained-item rule above at park, done or disposal rather
-  than after every content edit. A resume or post-compaction recovery checks that the
+  then use `~/.agents/skills/references/retained-item-card.md` to record and
+  checkpoint it at park, done or disposal. Supported work and flow-trial units
+  that keep its rules follow “Retained items and plan workspaces” in
+  `~/.agents/skills/references/supported-workflow.md` for complete retained-set
+  accounting. Early-stage work follows Decisions' preservation duty.
+  A resume or post-compaction recovery checks that the
   specific canonical inputs it needs exist and match their recorded hashes before
   relying on them or claiming an idle-host window or the user's machine, without an
   unsolicited whole-container manifest.

@@ -382,6 +382,68 @@
       "locator": null,
       "sha256": "90a7828c094520fb77e5921f04d88521d06964ceea78cade31b6c6b5aa7f4dfd",
       "text": "- A task that spans sessions keeps its inputs where a reboot cannot take them. Its\n  scratch lives in a per-task directory on persistent host-local storage off the synced\n  tree, `$WORK_ROOT/<project>/<task-id>/` (on a host without `WORK_ROOT`, ask the user\n  where rather than inventing a path). tmpfs (`/dev/shm`, `/tmp`, `/run`) holds only\n  per-run copies made from that persistent canonical copy. Note directory creation\n  immediately (host, path, purpose and current task owner; contents still mutable),\n  then checkpoint under the retained-item rule above at park, done or disposal rather\n  than after every content edit. A resume or post-compaction recovery checks that the\n  specific canonical inputs it needs exist and match their recorded hashes before\n  relying on them or claiming an idle-host window or the user's machine, without an\n  unsolicited whole-container manifest.\n"
+    },
+    {
+      "clauses": [
+        {
+          "id": "clause:b42903ada76a46d09ee57916c2dd4772",
+          "offset": 0,
+          "overlaps": [],
+          "parent_sha256": "3420f01be42695a300ecd6eeed7afbac3d6de3585517a374540186bcb3e603ce",
+          "sha256": "f7acd7af7849edaaa69e2f9cc6f05bbc30cc4a9efa5a46d106a8212ee91b4116",
+          "text": "- A task that spans sessions keeps its inputs where a reboot cannot take them. Its\n  scratch lives in a per-task directory on persistent host-local storage off the synced\n  tree, `$WORK_ROOT/<project>/<task-id>/` (on a host without `WORK_ROOT`, ask the user\n  where rather than inventing a path). tmpfs (`/dev/shm`, `/tmp`, `/run`) holds only\n  per-run copies made from that persistent canonical copy. "
+        },
+        {
+          "id": "clause:23b986ea4b5c426fa18bb225ac1b1e31",
+          "offset": 402,
+          "overlaps": [],
+          "parent_sha256": "3420f01be42695a300ecd6eeed7afbac3d6de3585517a374540186bcb3e603ce",
+          "sha256": "67082e1fc6d5372e621122888eb7f8fa9e78dcc607447a77ad890bacf2d4d7e3",
+          "text": "Note directory creation\n  immediately (host, path, purpose and current task owner; contents still mutable),\n  then use `~/.agents/skills/references/retained-item-card.md` to record and\n  checkpoint it at park, done or disposal, rather than after each content edit.\n  Supported work and flow-trial units that\n  keep its rules follow \u201cRetained items and plan workspaces\u201d in\n  `~/.agents/skills/references/supported-workflow.md` for complete retained-set\n  accounting. Early-stage work follows Decisions' preservation duty.\n"
+        },
+        {
+          "id": "clause:8e6d0438a4864e1ea6cb2a39fecefdf8",
+          "offset": 929,
+          "overlaps": [],
+          "parent_sha256": "3420f01be42695a300ecd6eeed7afbac3d6de3585517a374540186bcb3e603ce",
+          "sha256": "828d0334f78ae1c6cabe27473c0554f4a9117384cdbddd4a1955adde9ccc476a",
+          "text": "A resume or post-compaction recovery checks that the\n  specific canonical inputs it needs exist and match their recorded hashes before\n  relying on them or claiming an idle-host window or the user's machine, without an\n  unsolicited whole-container manifest.\n"
+        }
+      ],
+      "locator": null,
+      "sha256": "3420f01be42695a300ecd6eeed7afbac3d6de3585517a374540186bcb3e603ce",
+      "text": "- A task that spans sessions keeps its inputs where a reboot cannot take them. Its\n  scratch lives in a per-task directory on persistent host-local storage off the synced\n  tree, `$WORK_ROOT/<project>/<task-id>/` (on a host without `WORK_ROOT`, ask the user\n  where rather than inventing a path). tmpfs (`/dev/shm`, `/tmp`, `/run`) holds only\n  per-run copies made from that persistent canonical copy. Note directory creation\n  immediately (host, path, purpose and current task owner; contents still mutable),\n  then use `~/.agents/skills/references/retained-item-card.md` to record and\n  checkpoint it at park, done or disposal, rather than after each content edit.\n  Supported work and flow-trial units that\n  keep its rules follow \u201cRetained items and plan workspaces\u201d in\n  `~/.agents/skills/references/supported-workflow.md` for complete retained-set\n  accounting. Early-stage work follows Decisions' preservation duty.\n  A resume or post-compaction recovery checks that the\n  specific canonical inputs it needs exist and match their recorded hashes before\n  relying on them or claiming an idle-host window or the user's machine, without an\n  unsolicited whole-container manifest.\n"
+    },
+    {
+      "clauses": [
+        {
+          "id": "clause:b42903ada76a46d09ee57916c2dd4772",
+          "offset": 0,
+          "overlaps": [],
+          "parent_sha256": "341012a67afe87c04514f5407f2bb539a8572c5bc1ffc6b9221a811a609bd7c8",
+          "sha256": "f7acd7af7849edaaa69e2f9cc6f05bbc30cc4a9efa5a46d106a8212ee91b4116",
+          "text": "- A task that spans sessions keeps its inputs where a reboot cannot take them. Its\n  scratch lives in a per-task directory on persistent host-local storage off the synced\n  tree, `$WORK_ROOT/<project>/<task-id>/` (on a host without `WORK_ROOT`, ask the user\n  where rather than inventing a path). tmpfs (`/dev/shm`, `/tmp`, `/run`) holds only\n  per-run copies made from that persistent canonical copy. "
+        },
+        {
+          "id": "clause:23b986ea4b5c426fa18bb225ac1b1e31",
+          "offset": 402,
+          "overlaps": [],
+          "parent_sha256": "341012a67afe87c04514f5407f2bb539a8572c5bc1ffc6b9221a811a609bd7c8",
+          "sha256": "ed8f9c595eefcf2b3698660955292123958d991e957462c8f31f7964e9f27139",
+          "text": "Note directory creation\n  immediately (host, path, purpose and current task owner; contents still mutable),\n  then use `~/.agents/skills/references/retained-item-card.md` to record and\n  checkpoint it at park, done or disposal. Supported work and flow-trial units\n  that keep its rules follow \u201cRetained items and plan workspaces\u201d in\n  `~/.agents/skills/references/supported-workflow.md` for complete retained-set\n  accounting. Early-stage work follows Decisions' preservation duty.\n"
+        },
+        {
+          "id": "clause:8e6d0438a4864e1ea6cb2a39fecefdf8",
+          "offset": 890,
+          "overlaps": [],
+          "parent_sha256": "341012a67afe87c04514f5407f2bb539a8572c5bc1ffc6b9221a811a609bd7c8",
+          "sha256": "828d0334f78ae1c6cabe27473c0554f4a9117384cdbddd4a1955adde9ccc476a",
+          "text": "A resume or post-compaction recovery checks that the\n  specific canonical inputs it needs exist and match their recorded hashes before\n  relying on them or claiming an idle-host window or the user's machine, without an\n  unsolicited whole-container manifest.\n"
+        }
+      ],
+      "locator": null,
+      "sha256": "341012a67afe87c04514f5407f2bb539a8572c5bc1ffc6b9221a811a609bd7c8",
+      "text": "- A task that spans sessions keeps its inputs where a reboot cannot take them. Its\n  scratch lives in a per-task directory on persistent host-local storage off the synced\n  tree, `$WORK_ROOT/<project>/<task-id>/` (on a host without `WORK_ROOT`, ask the user\n  where rather than inventing a path). tmpfs (`/dev/shm`, `/tmp`, `/run`) holds only\n  per-run copies made from that persistent canonical copy. Note directory creation\n  immediately (host, path, purpose and current task owner; contents still mutable),\n  then use `~/.agents/skills/references/retained-item-card.md` to record and\n  checkpoint it at park, done or disposal. Supported work and flow-trial units\n  that keep its rules follow \u201cRetained items and plan workspaces\u201d in\n  `~/.agents/skills/references/supported-workflow.md` for complete retained-set\n  accounting. Early-stage work follows Decisions' preservation duty.\n  A resume or post-compaction recovery checks that the\n  specific canonical inputs it needs exist and match their recorded hashes before\n  relying on them or claiming an idle-host window or the user's machine, without an\n  unsolicited whole-container manifest.\n"
     }
   ],
   "schema": 1,

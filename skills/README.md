@@ -37,10 +37,10 @@ dropped or added. Keep new skills at this depth.
 - `flow`, `pair` and `session-logs` — served from the flows and hq checkouts, declared the same way.
 - `quarry` and `quarry-biology` — served from the quarry checkout's `skills/`, declared
   the same way.
-- `references/retained-item-records.md` — lore-authored closeout record guidance,
-  read on demand from the global Processes rule. The existing hq directory link
-  serves it at `~/.agents/skills/references/retained-item-records.md`, beside the
-  retention-v1 schemas; it is not a skill.
+- [Retained-item card](references/retained-item-card.md) for routine accounting
+  and inspection. It links to [the full guide](references/retained-item-records.md)
+  for manual procedures and exceptions. The hq directory link serves both
+  under `~/.agents/skills/references/` beside the retention-v1 schemas.
 - Nine addyosmani/agent-skills skills (`api-and-interface-design`,
   `code-simplification`, `context-engineering`, `documentation-and-adrs`,
   `frontend-ui-engineering`, `observability-and-instrumentation`,

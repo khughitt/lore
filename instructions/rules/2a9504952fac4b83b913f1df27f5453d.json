@@ -26,6 +26,12 @@
       "locator": null,
       "sha256": "cb51787f7a5e9a62c0c600c649e684a53bbab1e54b4c845a726d857c05d16ff5",
       "text": "- A step queued for a later window (a quiet-host landing, an overnight run) pins what\n  was reviewed, not the base it was reviewed on: the reviewed change (a branch tip,\n  merged onto the base as it stands at run time) and the conditions that invalidate\n  it (a merge conflict, a failing focused check, base commits since review that touch\n  the paths the change touches or its validation depends on, which the request\n  names). Any of these stops the run under the rule above until the change is\n  reviewed again or the user decides; base commits that meet none of them are not a\n  parameter that differs, and the run proceeds. Only when the run needs a fixed base\n  does its request say so, and its park names the work that must not land meanwhile.\n  The park's next step says who runs it: an agent unattended, or a person who must\n  run or attend it; and whether it needs no other agent sessions open on the host.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "c5f576923d66b4cffda58c33624fa2dd5ee896ed783d31283a8d6ed2cc8b37ef",
+      "text": "- A prepared sequence or a step queued for a later window (a quiet-host landing, an\n  overnight run) pins what was reviewed, not the base it was reviewed on: the reviewed\n  change (a branch tip, merged onto the base as it stands at run time) and the\n  conditions that invalidate it (a merge conflict, a failing focused check, base\n  commits since review that touch the paths the change touches or its validation\n  depends on, which the request names). Any of these stops the run under the rule above\n  until the change is reviewed again or the user decides; a checked clean-descendant\n  merge whose base commits meet none of them is not a parameter that differs, and the\n  run records its refreshed pin on the task and proceeds. Only when the run needs a fixed base\n  does its request say so, and its park names the work that must not land meanwhile.\n  The park's next step says who runs it: an agent unattended, or a person who must\n  run or attend it; and whether it needs no other agent sessions open on the host.\n"
     }
   ],
   "schema": 1,

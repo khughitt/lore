@@ -38,6 +38,12 @@
       "locator": null,
       "sha256": "b6c8d21d55d49018f33ea7ba28ab5301d20779e3ae8958ff2bed176ba47dff93",
       "text": "- Ask once for a prepared sequence of external or host steps (an install, a first\n  run, verification of what it made, enabling a timer or service) whose parameters a\n  read-only preflight has settled: just before the first step, name every step, its\n  scope, the shared rollback and, where the rule above calls for one, the retry\n  allowance. That approval is Processes' at-that-moment approval\n  for each service it names; use of the live desktop still asks at its moment. Any\n  failed step or check, or a parameter that differs from what was asked, stops the\n  sequence unless a retry allowance covers it; a retry the twice-failed rule above\n  allows that then succeeds continues it under the same approval. A plan or task does not\n  split such a sequence into separate approvals as each step is reached.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "8ecba8162403c21f439fefca4fea10858f2f2381095a88ea6c18bddccda63dc3",
+      "text": "- Ask once for a prepared sequence of external or host steps (an install, a first\n  run, verification of what it made, enabling a timer or service) whose parameters a\n  read-only preflight has settled: just before the first step, name every step, its\n  scope, any predictable, deterministic companion file a target repo's own commit hook\n  regenerates (naming consumer, path and hook), the shared rollback and, where the\n  rule above calls for one, the retry allowance. Disclosing that companion file in\n  the initial request brings it within scope; any undisclosed, non-deterministic or\n  unrelated outgoing change still stops. That approval is Processes' at-that-moment\n  approval for each service it names; use of the live desktop still asks at its moment. Any\n  failed step or check, or a parameter that differs from what was asked, stops the\n  sequence unless a retry allowance covers it; a retry the twice-failed rule above\n  allows that then succeeds continues it under the same approval. A plan or task does not\n  split such a sequence into separate approvals as each step is reached.\n"
     }
   ],
   "schema": 1,

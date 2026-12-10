@@ -88,6 +88,18 @@ def test_pair1_authoring_repair_mode_and_exhausted_fixtures(tmp_path):
     assert ok_batch.returncode == 0, ok_batch.stderr
     assert (fx1b.markers_dir / 'batch-passed.json').is_file()
 
+    # Running pilot/batch from a linked .worktrees/<name> worktree still writes markers into run_root/markers/
+    (fx1b.markers_dir / 'pilot-passed.json').unlink()
+    (fx1b.markers_dir / 'batch-passed.json').unlink()
+    wt = fx1b.workspace / '.worktrees' / 'demo-wt'
+    _git(fx1b.workspace, fx1b.env, 'worktree', 'add', '-q', '-b', 'fix/driver', str(wt), 'HEAD')
+    wt_driver = wt / 'scripts' / 'pilot_driver.py'
+    wt_driver.write_text(wt_driver.read_text().replace('footer-v1', 'footer-v2'))
+    assert subprocess.run([str(wt / 'bin/run-pilot')], cwd=wt, env=fx1b.env, capture_output=True, text=True).returncode == 0
+    assert subprocess.run([str(wt / 'bin/run-batch')], cwd=wt, env=fx1b.env, capture_output=True, text=True).returncode == 0
+    assert (fx1b.markers_dir / 'pilot-passed.json').is_file()
+    assert (fx1b.markers_dir / 'batch-passed.json').is_file()
+
     # Clone into 1c-mode: mode mismatch fails with EXIT 3
     run1c_mode = tmp_path / 'run-1c-mode'
     fx_mode = clone_run_root(run1a, run1c_mode, arm='1c-mode')

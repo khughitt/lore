@@ -695,7 +695,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation faf6fba7b4d70f16) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation faf6fba7b4d70f16. For any other checkout, or with no matching block, run `lore context checkout-rules --generation faf6fba7b4d70f16 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 601c0db1eb0db077) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 601c0db1eb0db077. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 601c0db1eb0db077 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -730,7 +730,8 @@ Checkout rules (lore generation faf6fba7b4d70f16) arrive from a Claude Code star
   foreground with a timeout that covers it, or through the harness's own background
   mechanism; a job detached with `&` or `nohup` never wakes you, so no turn ends waiting
   on a monitor of one. Claude Code's background Bash (`run_in_background`) is stopped at
-  its `timeout`, 30 min when unset and at most 2 h: set it to cover the run. A run
+  its `timeout`, at most 2 h, and its unset default differs by mode (hq fact
+  `headless-long-wait`): always set `timeout` explicitly to cover the run. A run
   longer than 2 h is split into resumable slices (an incremental job run in bounded
   passes, each under the limit, e.g. with `timeout --signal=INT`) or handed to a tracked
   process the user agrees to. A controller with a running child ends its turn only where

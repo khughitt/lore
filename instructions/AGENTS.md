@@ -761,7 +761,8 @@ it this way:
   foreground with a timeout that covers it, or through the harness's own background
   mechanism; a job detached with `&` or `nohup` never wakes you, so no turn ends waiting
   on a monitor of one. Claude Code's background Bash (`run_in_background`) is stopped at
-  its `timeout`, 30 min when unset and at most 2 h: set it to cover the run. A run
+  its `timeout`, at most 2 h, and its unset default differs by mode (hq fact
+  `headless-long-wait`): always set `timeout` explicitly to cover the run. A run
   longer than 2 h is split into resumable slices (an incremental job run in bounded
   passes, each under the limit, e.g. with `timeout --signal=INT`) or handed to a tracked
   process the user agrees to. A controller with a running child ends its turn only where

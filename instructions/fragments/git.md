@@ -36,9 +36,14 @@
   needed (a review screenshot, a report, a log) to the task it serves, one
   `tasks attach <id> <file> --caption "<what it shows>"` per file. Move the rare needed
   item too large to commit with a task record to that task's
-  `$WORK_ROOT/<project>/<task-id>/` and record it under Processes' retained-item
-  rule. If the layout gate refuses a small attachment, use that rule's raw/portable
-  fallback. Inspect worktree-local plan workspaces (`ls <path>/.superpowers/sdd/`)
+  `$WORK_ROOT/<project>/<task-id>/` and record it using
+  `~/.agents/skills/references/retained-item-card.md`. For a layout refusal, follow
+  “Attachment layout refusal” in that directory's `retained-item-records.md`.
+  Complete retained-set accounting follows “Retained items and plan workspaces” in
+  `~/.agents/skills/references/supported-workflow.md` for supported work and
+  flow-trial units that keep those rules. Early-stage work follows Decisions'
+  preservation duty.
+  Inspect worktree-local plan workspaces (`ls <path>/.superpowers/sdd/`)
   and follow every recorded external workspace mapping. Removing the code worktree
   leaves external workspaces with their recorded open owner; verify their ledgers
   remain discoverable from that task. Each plan workspace goes only after its ledger's `Ruling:` and

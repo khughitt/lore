@@ -233,10 +233,10 @@ and remote checks. Apply the publication safeguard when publishing externally.
 
 - At park and before `tasks done`, inspect and account on the task for the complete
   retained set on the current host: worktrees, task scratch and off-tree evidence.
-  Read `~/.agents/skills/references/retained-item-records.md` when creating,
-  refreshing or releasing records; follow its changed-item and exact host-checkpoint
-  procedure. For a changing plan workspace or task scratch/evidence directory, content
-  additions or edits (reports, ledger appends, ordinary handoffs) do not trigger a
+  Start with [the retained-item card](retained-item-card.md) when creating,
+  refreshing or releasing records. Follow its routing to the full procedure for
+  exceptional cases. In changing plan workspaces and task scratch/evidence
+  directories, edits (reports, ledger appends, ordinary handoffs) do not trigger a
   complete manifest or checkpoint per edit: generate complete manifests and checkpoints
   at real `park`, `done` or disposal boundaries, while recording immediate creation
   notes and changes of owner, purpose, disposition or uncertainty when they occur and
@@ -255,12 +255,13 @@ and remote checks. Apply the publication safeguard when publishing externally.
   kept longer needs an open follow-up or agreed user handoff. A trigger, merge or done
   grants no deletion permission; preserve unfinished work and the only needed raw copy.
   For layout refusal, keep hashed raw bytes and attach a labelled portable derivative
-  under the reference's fallback until the executing checker accepts shipped support;
+  under the [layout fallback](retained-item-records.md#attachment-layout-refusal)
+  until the executing checker accepts shipped support;
   design completion alone never retires that fallback or authorizes raw deletion.
 
 - New plan executions keep their workspace at
   `$WORK_ROOT/<project>/<owning-task-id>/plans/<plan-key>/`, owned by the open
-  controller task. Follow the retained-item reference's execution-workspace section
+  controller task. Follow [Execution workspaces](retained-item-records.md#execution-workspaces-active-placement)
   for creation, explicit-path helpers, resume, review packages and cleanup; it
   overrides the execution skills' worktree-local workspace instructions. Children
   cite the parent's workspace without duplicating its identity. Keep existing

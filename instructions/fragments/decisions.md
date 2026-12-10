@@ -450,7 +450,9 @@
   exception above, otherwise ask.
 <!-- rule:5a5808d0572f49e49afe103d7569231e end -->
 <!-- rule:046dfb8c365f454a86390b6b4167e487 begin -->
-- Reviewers do not modify reviewed code, input evidence, task records or the ledger,
+- Reviewers inspecting retained evidence read “Inspect retained evidence” in
+  `~/.agents/skills/references/retained-item-card.md`.
+  Reviewers do not modify reviewed code, input evidence, task records or the ledger,
   except that a reviewer whose request names a task records its round with
   `~/.agents/bin/review record` (Task notes for outcome measures), which attaches the
   round's files and writes its notes. A round recorded that way is the persisted full

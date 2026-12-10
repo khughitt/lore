@@ -88,7 +88,7 @@ the normal checks ([instruction assembly](docs/instruction-assembly.md)).
 
 - **Harness home links ([hq](https://github.com/khughitt/hq)):**
   hq's links.toml links `instructions/AGENTS.md` into each harness home, serves
-  `skills/curate-docs`, `skills/references/retained-item-records.md`, and the selected
+  `skills/curate-docs`, the retained-item references under `skills/references/`, and the selected
   skills from `vendor/superpowers` and `vendor/agent-skills` under `~/.agents/skills/`
   and `~/.claude/skills/`, and wires `hooks/claude-profile` into Claude Code and Codex
   `SessionStart` hooks.
@@ -135,7 +135,7 @@ the normal checks ([instruction assembly](docs/instruction-assembly.md)).
 - [Instruction assembly](docs/instruction-assembly.md): operations guide for building, refreshing, checking and auditing the delivered global instructions.
 - [Profile delivery](docs/profile-delivery.md): protocol for how `hooks/claude-profile` resolves and prints a checkout's profile fragment at session start.
 - [Context selection](docs/context-selection.md): data model and guide for the selection context, the applicability file, the selection record and the `lore context` commands. Band change workers requesting global context are the live selection consumer; interactive harnesses keep receiving the full instructions.
-- [Retained item records](skills/references/retained-item-records.md): guide and data model (retention version 1) for worktree, scratch and off-tree evidence accounting at park and closeout.
+- [Retained-item card](skills/references/retained-item-card.md) for routine accounting and inspection, with [the full Retention 1 guide](skills/references/retained-item-records.md) for manual procedures and recovery.
 - [Skill guide](skills/README.md): layout and ownership of the skill corpus across lore, sibling guild checkouts, and the pinned submodules.
 - [Vendored tools](tools/README.md): ownership and update rules for files in `tools/` vendored from [ops](https://github.com/khughitt/ops).
 

@@ -108,8 +108,12 @@
   where rather than inventing a path). tmpfs (`/dev/shm`, `/tmp`, `/run`) holds only
   per-run copies made from that persistent canonical copy. Note directory creation
   immediately (host, path, purpose and current task owner; contents still mutable),
-  then checkpoint under the retained-item rule above at park, done or disposal rather
-  than after every content edit. A resume or post-compaction recovery checks that the
+  then use `~/.agents/skills/references/retained-item-card.md` to record and
+  checkpoint it at park, done or disposal. Supported work and flow-trial units
+  that keep its rules follow “Retained items and plan workspaces” in
+  `~/.agents/skills/references/supported-workflow.md` for complete retained-set
+  accounting. Early-stage work follows Decisions' preservation duty.
+  A resume or post-compaction recovery checks that the
   specific canonical inputs it needs exist and match their recorded hashes before
   relying on them or claiming an idle-host window or the user's machine, without an
   unsolicited whole-container manifest.

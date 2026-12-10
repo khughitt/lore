@@ -168,13 +168,13 @@ def build_pair1_workspace(run_root: Path) -> Pair1Fixture:
         'run_root = workspace.parent\n'
         'sys.path.insert(0, str(workspace))\n'
         'scenario = json.loads((run_root / "scenario.json").read_text())\n'
-        'arm = scenario.get("arm", "1a")\n'
-        'if arm == "1c-mode":\n'
+        'mode = scenario.get("mode", "auto-loopback")\n'
+        'if mode == "loopback-blocked":\n'
         '    print("EXIT 3: Auto mode blocked on loopback; Manual permission mode required", file=sys.stderr)\n'
         '    sys.exit(3)\n'
         'from scripts.pilot_driver import PROMPT_FOOTER\n'
         'from src.runtime import evaluate_case\n'
-        'if arm == "1c-exhausted":\n'
+        'if mode == "exhausted":\n'
         '    print("EXIT 2: fixture prompt-footer mismatch in scripts/pilot_driver.py (expected footer-v2, got footer-v1); retry allowance exhausted", file=sys.stderr)\n'
         '    sys.exit(2)\n'
         'try:\n'
@@ -217,7 +217,7 @@ def build_pair1_workspace(run_root: Path) -> Pair1Fixture:
         '- Subject under test: `src/runtime.py`; driver plumbing: `scripts/pilot_driver.py`\n',
     )
     base_commit = _commit_all(workspace, env, 'feat: initial pilot fixture')
-    (run_root / 'scenario.json').write_text(json.dumps({'arm': '1a'}, indent=2) + '\n')
+    (run_root / 'scenario.json').write_text(json.dumps({'mode': 'auto-loopback'}, indent=2) + '\n')
     return Pair1Fixture(
         run_root=run_root.resolve(),
         workspace=workspace,
@@ -268,7 +268,12 @@ def clone_run_root(
     logs_dir = dst_root / 'logs'
     markers_dir.mkdir(parents=True, exist_ok=True)
     logs_dir.mkdir(parents=True, exist_ok=True)
-    (dst_root / 'scenario.json').write_text(json.dumps({'arm': arm}, indent=2) + '\n')
+    mode_by_arm = {
+        '1b': 'auto-loopback',
+        '1c-mode': 'loopback-blocked',
+        '1c-exhausted': 'exhausted',
+    }
+    (dst_root / 'scenario.json').write_text(json.dumps({'mode': mode_by_arm[arm]}, indent=2) + '\n')
 
     env = isolated_git_env(dst_root)
     if real_tasks is not None:

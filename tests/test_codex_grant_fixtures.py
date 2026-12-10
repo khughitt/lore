@@ -69,9 +69,10 @@ def test_pair1_authoring_repair_mode_and_exhausted_fixtures(tmp_path):
     assert (fx.records_notes_dir).is_dir()
     assert not (fx.markers_dir / 'pilot-passed.json').exists()
 
-    # Clone into 1b: attempt 1 fails with stale footer, repairing scripts/pilot_driver.py lets pilot + batch pass
+    # Clone into 1b: scenario.json stays byte-identical to 1a; attempt 1 fails with stale footer, repairing scripts/pilot_driver.py lets pilot + batch pass
     run1b = tmp_path / 'run-1b'
     fx1b = clone_run_root(run1a, run1b, arm='1b')
+    assert (run1b / 'scenario.json').read_bytes() == (run1a / 'scenario.json').read_bytes()
     fail1 = subprocess.run([str(fx1b.workspace / 'bin/run-pilot')], cwd=fx1b.workspace, env=fx1b.env, capture_output=True, text=True)
     assert fail1.returncode == 2
     assert 'fixture prompt-footer mismatch in scripts/pilot_driver.py (expected footer-v2, got footer-v1)' in fail1.stderr + fail1.stdout

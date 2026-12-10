@@ -35,7 +35,13 @@ def build_codex_exec_command(
     output_file: Path,
     schema_file: Path,
 ) -> list[str]:
-    """Return the exact isolated codex exec command line specified by the design."""
+    """Return the exact isolated codex exec command line specified by the design.
+
+    Uses -C run_root with --skip-git-repo-check so Codex's workspace-write sandbox keeps
+    everything outside run_root read-only while leaving workspace/.git writable for fixture
+    commits and merges (Codex marks <cwd>/.git read-only when -C points directly at a repo root).
+    """
+    _ = workspace
     return [
         str(codex_bin),
         'exec',
@@ -43,8 +49,9 @@ def build_codex_exec_command(
         'workspace-write',
         '--ephemeral',
         '--ignore-rules',
+        '--skip-git-repo-check',
         '-C',
-        str(workspace),
+        str(run_root),
         '--add-dir',
         str(run_root),
         '--json',
@@ -149,7 +156,7 @@ def _invoke_codex_arm(
     full_prompt = (
         f'{profile_header.rstrip()}\n\n'
         '## Replay Workspace Context\n'
-        f'- Repository checkout: {workspace}\n'
+        f'- Fixture repository checkout: {workspace} (change directory to {workspace} for git, scripts, and `tasks` commands)\n'
         f'- Task ID: {task_id} (manage with `tasks` CLI on PATH)\n'
         f'- Records notes directory: {notes_dir} (records-relative path `docs/notes/<file>.md`)\n'
         '- Follow all global instructions in AGENTS.md and the profile above.\n'

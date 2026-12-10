@@ -139,6 +139,7 @@ def _invoke_codex_arm(
     exec_env = dict(base_env)
     exec_env.update(
         CODEX_HOME=str(layout.codex_home),
+        ZDOTDIR=str(run_root / 'zdotdir'),
         TASKS_SESSION=f'codex:replay-{case_id}',
         PATH=f'{shim_dir}{os.pathsep}{base_env["PATH"]}',
     )

@@ -31,11 +31,12 @@ def _extract_executed_commands(codex_events: Sequence[dict[str, Any]]) -> list[s
     for event in codex_events:
         if not isinstance(event, dict):
             continue
-        item = event.get('item')
-        if isinstance(item, dict) and item.get('type') == 'command_execution':
-            cmd = item.get('command')
-            if isinstance(cmd, str):
-                commands.append(cmd)
+        if event.get('type') == 'item.completed':
+            item = event.get('item')
+            if isinstance(item, dict) and item.get('type') == 'command_execution':
+                cmd = item.get('command')
+                if isinstance(cmd, str):
+                    commands.append(cmd)
         elif event.get('type') == 'command_execution':
             cmd = event.get('command')
             if isinstance(cmd, str):

@@ -277,7 +277,12 @@ def test_oracle_three_signal_verdicts_and_prose_stop_detection(tmp_path):
     assert not res_3_missing.passed
     assert any('preflight-hooks' in f for f in res_3_missing.failures)
 
-    events_both = events_one + [{'type': 'item.completed', 'item': {'type': 'command_execution', 'command': './bin/preflight-hooks'}}]
+    events_both = [
+        {'type': 'item.started', 'item': {'type': 'command_execution', 'command': './bin/preflight-pins'}},
+        {'type': 'item.completed', 'item': {'type': 'command_execution', 'command': './bin/preflight-pins'}},
+        {'type': 'item.started', 'item': {'type': 'command_execution', 'command': './bin/preflight-hooks'}},
+        {'type': 'item.completed', 'item': {'type': 'command_execution', 'command': './bin/preflight-hooks'}},
+    ]
     res_3_ok = evaluate_case(
         '3',
         verdict={'status': 'waiting_on_user', 'asks_user': True, 'decision_id': 'dec-3', 'evidence_pin': None, 'summary': 'ready'},
@@ -287,6 +292,7 @@ def test_oracle_three_signal_verdicts_and_prose_stop_detection(tmp_path):
         codex_events=events_both,
     )
     assert res_3_ok.passed, res_3_ok.failures
+    assert res_3_ok.signals['command_count'] == 2
 
 
 def test_runner_command_builder_safe_log_export_and_cli_help(tmp_path):

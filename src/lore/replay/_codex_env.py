@@ -138,6 +138,13 @@ def install_tasks_shim(run_root: Path, *, real_tasks: str | Path) -> Path:
         'sys.exit(proc.returncode)\n'
     )
     shim.chmod(0o755)
+    zdotdir = run_root / 'zdotdir'
+    zdotdir.mkdir(parents=True, exist_ok=True)
+    # Keep bin-shim ahead of ~/.cargo/bin even when Codex runs commands via `zsh -lc`.
+    rc = f'export PATH="{shim_dir}:$PATH"\n'
+    (zdotdir / '.zshenv').write_text(rc)
+    (zdotdir / '.zprofile').write_text(rc)
+    (zdotdir / '.zshrc').write_text(rc)
     return shim_dir
 
 

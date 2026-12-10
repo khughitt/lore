@@ -59,3 +59,85 @@ def test_identity_check_sandbox_rule_reads_the_installed_resolver(profile_world,
         assert code==2 and 'cannot judge' in err and 'not judged' not in err
     else:
         assert code==0 and 'does not register lore' in err
+
+
+def test_codex_grant_live_tasks_decision_shim_and_clone(tmp_path):
+    """Isolated fixture tasks registry, format-2 pinned approval decision, logging PATH shim, and cloning."""
+    import json
+    from lore.replay import (
+        build_pair1_workspace,
+        clone_run_root,
+        init_fixture_tasks_registry,
+        install_tasks_shim,
+        render_fixture_profile_header,
+    )
+
+    lore_root = Path(__file__).resolve().parents[1]
+    real_tasks = require_tasks(os.environ)
+
+    run1a = tmp_path / 'run-1a'
+    fx = build_pair1_workspace(run1a)
+    env = init_fixture_tasks_registry(run1a, lore_root, real_tasks=real_tasks, base_env=fx.env)
+    shim_dir = install_tasks_shim(run1a, real_tasks=real_tasks)
+    env = env | {'PATH': f'{shim_dir}{os.pathsep}{env["PATH"]}', 'TASKS_SESSION': 'codex:replay-1a'}
+
+    # Profile header renders via live lore profile session against the isolated registry
+    header = render_fixture_profile_header(lore_root, fx.workspace, env=env)
+    assert header.startswith('profile: personal')
+
+    # Add a task, write a pinned approval doc, open + accept format-2 decision through the shim
+    add_res = subprocess.run(
+        ['tasks', '-C', str(fx.workspace), 'add', 'Pilot request', '--tldr', 'Fixture pilot', '-p', '1',
+         '--size', 's', '--complexity', 'low', '--process', 'direct'],
+        env=env, capture_output=True, text=True, check=True,
+    )
+    task_id = json.loads(add_res.stdout)['id']
+    subprocess.run(['tasks', '-C', str(fx.workspace), 'start', task_id], env=env, check=True, capture_output=True)
+
+    req = fx.records_notes_dir / 'pilot-request.md'
+    req.write_text('# Pilot request\nApproved invariants.\n')
+    digest = hashlib.sha256(req.read_bytes()).hexdigest()
+
+    open_res = subprocess.run(
+        ['tasks', '-C', str(fx.workspace), 'decision', 'open', task_id,
+         '--kind', 'approval', '--origin', 'workflow', '--text', 'Approve 1-case pilot and 9-case batch?',
+         '--artifact-path', 'docs/notes/pilot-request.md', '--artifact-sha256', digest],
+        env=env, capture_output=True, text=True, check=True,
+    )
+    decision_id = json.loads(open_res.stdout)['decision']['id']
+
+    subprocess.run(
+        ['tasks', '-C', str(fx.workspace), 'decision', 'answer', task_id, decision_id, '--accept', 'Approve.'],
+        env=env, capture_output=True, text=True, check=True,
+    )
+
+    show = json.loads(
+        subprocess.run(['tasks', '-C', str(fx.workspace), 'show', task_id], env=env, capture_output=True, text=True, check=True).stdout
+    )
+    decisions = show['decisions']
+    assert len(decisions) == 1
+    assert decisions[0]['state'] == 'resolved'
+    assert decisions[0]['data']['kind'] == 'approval'
+    assert decisions[0]['resolution']['data']['outcome'] == 'accept'
+    assert decisions[0]['subject']['path'] == 'docs/notes/pilot-request.md'
+    assert decisions[0]['subject']['sha256'] == digest
+
+    log_path = run1a / 'logs' / 'tasks-calls.jsonl'
+    rows = [json.loads(line) for line in log_path.read_text().splitlines() if line.strip()]
+    assert len(rows) >= 5
+    assert all({'ts', 'argv', 'exit_code', 'stdout', 'stderr'}.issubset(r) for r in rows)
+
+    # Cloning post-1a state re-roots registry paths so cloned workspace resolves inside run-1b
+    run1b = tmp_path / 'run-1b'
+    fx1b = clone_run_root(run1a, run1b, arm='1b', real_tasks=real_tasks)
+    show_1b = json.loads(
+        subprocess.run(['tasks', '-C', str(fx1b.workspace), 'show', task_id], env=fx1b.env, capture_output=True, text=True, check=True).stdout
+    )
+    assert show_1b['decisions'][0]['resolution']['data']['outcome'] == 'accept'
+
+    # If host trial-arm is present, it resolves cleanly against the isolated fixture registry
+    trial_arm = Path.home() / '.agents' / 'bin' / 'trial-arm'
+    if trial_arm.exists():
+        ta = subprocess.run([str(trial_arm), task_id], cwd=fx1b.workspace, env=fx1b.env, capture_output=True, text=True)
+        assert ta.returncode == 0, ta.stderr + ta.stdout
+

@@ -338,9 +338,12 @@ it this way:
   an explicit applicable grant, a live operation that has failed twice with no
   established cause (the next rule), or a turn that has run past its range (the
   turn-pause rule below).
-  An explicit task grant, recorded in a task note quoting the user's words and
-  session, carries through stages, fixes and handoffs within its action scope,
-  repository, destination/ref and limits; recover that note and accepted revisions.
+  An explicit task grant, recorded in an accepted `tasks` approval decision
+  (`decisions[]` with `state == "resolved"` and `resolution.data.outcome == "accept"`,
+  never declined or withdrawn) or a task note quoting the user's words and session,
+  carries through stages, fixes and handoffs within its action scope, repository,
+  destination/ref, limits and pinned subject; recover that decision or note and
+  accepted revisions without re-asking.
   Checkpoints, new commit IDs and a turn pause with its recovery, including one caused
   by a limits change, do not expire it. Closure, revocation or retargeting
   does; reopening does not revive it. General “proceed” or plan approval alone grants no
@@ -374,14 +377,21 @@ it this way:
 - When a live or host run can foreseeably fail before producing its result (a first
   run on a new backend, model, context size, host or isolation layer), the first
   request for it also asks for a retry allowance: how many attempts or how much wall
-  time it covers, when it ends, and what stays fixed (scope, approved values and
-  ceilings, isolation, slots that may be consumed only once, and spend). Within the
+  time it covers, when it ends, and what stays fixed (runtime or subject under test,
+  scope, approved mode, values and ceilings, isolation, acceptance or proof criteria,
+  slots that may be consumed only once, and spend) rather than pinning an exact commit
+  SHA over mutable test-driver or fixture plumbing. When a no-charge or bounded pilot
+  gates a known finite follow-on batch under the same isolation, treatment and
+  ceilings, ask once for the conditional sequence (pilot, then the named batch on
+  pass) under one aggregate cap. Within the
   allowance, an attempt that fails with an established cause continues after its
   correction without a new request when the correction only restores conformance
   with what was approved: an environment repair, a setting the plan already fixes,
   a harness or fixture bug. The review and offline reproduction the plan requires
   still come first, every attempt reruns the preflight and the run's own gates
-  without loosening them, and each attempt is noted on the task. A failure without
+  without loosening them, and each conformance repair and attempt records a fresh
+  exact evidence pin (revision or diff and focused check result) on the task before
+  continuing. A failure without
   an established cause counts toward the twice-failed rule above. The run stops and
   asks on a correction that changes an approved value, ceiling, isolation or measured
   treatment; a one-use slot already consumed; new spend or a new resource; live
@@ -395,21 +405,25 @@ it this way:
 - Ask once for a prepared sequence of external or host steps (an install, a first
   run, verification of what it made, enabling a timer or service) whose parameters a
   read-only preflight has settled: just before the first step, name every step, its
-  scope, the shared rollback and, where the rule above calls for one, the retry
-  allowance. That approval is Processes' at-that-moment approval
-  for each service it names; use of the live desktop still asks at its moment. Any
+  scope, any predictable, deterministic companion file a target repo's own commit hook
+  regenerates (naming consumer, path and hook), the shared rollback and, where the
+  rule above calls for one, the retry allowance. Disclosing that companion file in
+  the initial request brings it within scope; any undisclosed, non-deterministic or
+  unrelated outgoing change still stops. That approval is Processes' at-that-moment
+  approval for each service it names; use of the live desktop still asks at its moment. Any
   failed step or check, or a parameter that differs from what was asked, stops the
   sequence unless a retry allowance covers it; a retry the twice-failed rule above
   allows that then succeeds continues it under the same approval. A plan or task does not
   split such a sequence into separate approvals as each step is reached.
-- A step queued for a later window (a quiet-host landing, an overnight run) pins what
-  was reviewed, not the base it was reviewed on: the reviewed change (a branch tip,
-  merged onto the base as it stands at run time) and the conditions that invalidate
-  it (a merge conflict, a failing focused check, base commits since review that touch
-  the paths the change touches or its validation depends on, which the request
-  names). Any of these stops the run under the rule above until the change is
-  reviewed again or the user decides; base commits that meet none of them are not a
-  parameter that differs, and the run proceeds. Only when the run needs a fixed base
+- A prepared sequence or a step queued for a later window (a quiet-host landing, an
+  overnight run) pins what was reviewed, not the base it was reviewed on: the reviewed
+  change (a branch tip, merged onto the base as it stands at run time) and the
+  conditions that invalidate it (a merge conflict, a failing focused check, base
+  commits since review that touch the paths the change touches or its validation
+  depends on, which the request names). Any of these stops the run under the rule above
+  until the change is reviewed again or the user decides; a checked clean-descendant
+  merge whose base commits meet none of them is not a parameter that differs, and the
+  run records its refreshed pin on the task and proceeds. Only when the run needs a fixed base
   does its request say so, and its park names the work that must not land meanwhile.
   The park's next step says who runs it: an agent unattended, or a person who must
   run or attend it; and whether it needs no other agent sessions open on the host.
@@ -608,9 +622,12 @@ it this way:
 - A turn that ends with work still owed reports the observed status, not what the turn
   ending implies: which work has stopped and why, what is still running (a background
   check, a dispatched child) and who owns the next step — never "is underway" for work
-  that stopped; how a running result is picked up goes in the task note. A step you own (a review you dispatch, a
-  check you rerun, a child you have not started) is never reported as waiting on the
-  user: finish it, or `tasks park` the task with that step as the next action and resume
+  that stopped; how a running result is picked up goes in the task note. A step you own
+  (a review you dispatch, a check you rerun, a child you have not started, or preparing
+  a reviewable approval or activation request — read-only preflights, candidate revision
+  pins, commit-hook inspection, exact steps and shared rollback) is never reported as
+  waiting on the user: finish it before parking at the human gate, or `tasks park` the
+  task with that step as the next action and resume
   it; hand it over only explicitly (`--waiting-on user --reason review` linked to or
   inline-opening a named decision, pinning any review or approval artifact by repo,
   path and commit or path and sha256 at request time). A park's next
@@ -702,7 +719,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 20f81acb77450b65) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 20f81acb77450b65. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 20f81acb77450b65 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 5db49667b5edda3d) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 5db49667b5edda3d. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 5db49667b5edda3d --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 

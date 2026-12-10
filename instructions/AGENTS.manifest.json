@@ -1,7 +1,7 @@
 {
   "artifact": {
     "path": "instructions/AGENTS.md",
-    "sha256": "a029010085948c3ed3c472f5cb1c85c34815d8142f2ea860473f1786a2d1f85b"
+    "sha256": "82c1b8f65e8749a2b5b52c6cbf527c4b4bfb8e027f4ebaf8a4b25f4fdb0066ef"
   },
   "assembler": {
     "path": "bin/assemble-instructions",
@@ -1116,13 +1116,13 @@
         }
       ],
       "id": "processes",
-      "length": 9132,
+      "length": 9207,
       "offset": 62336,
       "owner": "lore",
       "provenance_date": "2026-10-05",
       "rationale": "Keep cleanup, tracked waiting and host-use policy.",
-      "rendered_sha256": "15ef6b024872f2dc818ef450339aa7058e28c15f80c210325de63a06a08edc37",
-      "revision": "9555b8e45133d5351afbf4e43d0c1f0b1f92f353",
+      "rendered_sha256": "4e75effbe4bef7009adf3f1acfe9eb7a15ca1371e963d4310ede0f47fbee9444",
+      "revision": "fa87a010d81d718b7694b97322b6583f000f9db1",
       "rules": [
         {
           "clauses": [],
@@ -1189,41 +1189,41 @@
           "clauses": [
             {
               "id": "clause:bee6d1421827427dabebc1bdaedb3481",
-              "length": 352,
+              "length": 427,
               "offset": 64931,
-              "sha256": "301118aa3d660427f5c3be3c867522514223cc1cf9f35988fe20851c9a69ecaf"
+              "sha256": "283d5548fc7b7cb136faf2d4aa2330cd4f84e9ecb9b169302e8a8de3dbb03938"
             },
             {
               "id": "clause:ace1732dae4d490ba2c7e56dc7f408a3",
               "length": 601,
-              "offset": 65578,
+              "offset": 65653,
               "sha256": "cb26971a2bac2e3a3b4d3a752bfedf228280fd54b73799a6abf8508837a200e3"
             },
             {
               "id": "clause:efddd63353604374933b867f261c4475",
               "length": 371,
-              "offset": 66179,
+              "offset": 66254,
               "sha256": "e1126847dfc9b78fe696b7a75126cb535e575a1262b7697895f420063cc9a1d3"
             }
           ],
           "id": "rule:369c00284c7e47028337d6e8c06e41e7",
-          "length": 2284,
+          "length": 2359,
           "offset": 64648,
           "record": "instructions/rules/369c00284c7e47028337d6e8c06e41e7.json",
-          "sha256": "6191033db0292e977b386d3ac2e5b7a444e2a1736cda6a393c2995634ea1d58a"
+          "sha256": "ea1bcda4026b0f5a205605879ab6c6d88561d4314f6911892e01b5acf6d72853"
         },
         {
           "clauses": [
             {
               "id": "clause:42955d8f19624c6fb3e3899c83c70bfb",
               "length": 289,
-              "offset": 66932,
+              "offset": 67007,
               "sha256": "690caf278319e399488dd295fde73238afaaca0d748e4aa71c23af236f40f918"
             }
           ],
           "id": "rule:558c97f11b5d4a9ea13f1637c10bf95f",
           "length": 1268,
-          "offset": 66932,
+          "offset": 67007,
           "record": "instructions/rules/558c97f11b5d4a9ea13f1637c10bf95f.json",
           "sha256": "51e9af649211b7ead6d864bde6ae0b216e00a4ca3e1c47e6ab12051337279162"
         },
@@ -1232,13 +1232,13 @@
             {
               "id": "clause:ebf1a6300dc046a78a27e30651a1c0b1",
               "length": 315,
-              "offset": 68200,
+              "offset": 68275,
               "sha256": "fb170d6b37ed3850350ef398112954f2a3196f2f33499d06e7e836d782cbe182"
             }
           ],
           "id": "rule:fd94c4f5761740cfaef4497c38d1a6ae",
           "length": 558,
-          "offset": 68200,
+          "offset": 68275,
           "record": "instructions/rules/fd94c4f5761740cfaef4497c38d1a6ae.json",
           "sha256": "cb683cf533b2d92d7fd55140eaa7e00e8b803c5608d4ba3c065d0e8b0961ed4d"
         },
@@ -1246,7 +1246,7 @@
           "clauses": [],
           "id": "rule:019b1ebc42524f6689c223c58ca6cadf",
           "length": 833,
-          "offset": 68758,
+          "offset": 68833,
           "record": "instructions/rules/019b1ebc42524f6689c223c58ca6cadf.json",
           "sha256": "64c8b6416fa84c9c230c66ea35473055ee488dc6d5f4fb8dd112b9c8a415d6e8"
         },
@@ -1255,25 +1255,25 @@
             {
               "id": "clause:b42903ada76a46d09ee57916c2dd4772",
               "length": 402,
-              "offset": 69591,
+              "offset": 69666,
               "sha256": "f7acd7af7849edaaa69e2f9cc6f05bbc30cc4a9efa5a46d106a8212ee91b4116"
             },
             {
               "id": "clause:23b986ea4b5c426fa18bb225ac1b1e31",
               "length": 227,
-              "offset": 69993,
+              "offset": 70068,
               "sha256": "3a92f231357d0d26cefb1b2c973bcc4a1000b760c69f5cb5d4d86c0ae2311541"
             },
             {
               "id": "clause:8e6d0438a4864e1ea6cb2a39fecefdf8",
               "length": 259,
-              "offset": 70220,
+              "offset": 70295,
               "sha256": "828d0334f78ae1c6cabe27473c0554f4a9117384cdbddd4a1955adde9ccc476a"
             }
           ],
           "id": "rule:45c689924ee64a9c93e94a71f332a1d3",
           "length": 888,
-          "offset": 69591,
+          "offset": 69666,
           "record": "instructions/rules/45c689924ee64a9c93e94a71f332a1d3.json",
           "sha256": "90a7828c094520fb77e5921f04d88521d06964ceea78cade31b6c6b5aa7f4dfd"
         },
@@ -1281,7 +1281,7 @@
           "clauses": [],
           "id": "rule:0c5fc9cf30154db6b11fb7f73662249a",
           "length": 437,
-          "offset": 70479,
+          "offset": 70554,
           "record": "instructions/rules/0c5fc9cf30154db6b11fb7f73662249a.json",
           "sha256": "f09e481c0dd86607437fb063cb720b15091998e874258f741178b8eef8805388"
         },
@@ -1290,36 +1290,36 @@
             {
               "id": "clause:7dfef4a41bc44c71a7e4a0b0f6c37601",
               "length": 142,
-              "offset": 70916,
+              "offset": 70991,
               "sha256": "1db69b3bb98ca05fbd90589c1246db9444e3ff86125664d28de093a7bd0e688e"
             },
             {
               "id": "clause:6fd12fa56d284a2496ff2368002169ca",
               "length": 141,
-              "offset": 71058,
+              "offset": 71133,
               "sha256": "25fa8c883df044ad318cd2d60f77d89a60a66a095b88573fcbf57fea4cc56401"
             },
             {
               "id": "clause:acda73ec0b1645698cd15b9c7cfd44e0",
               "length": 189,
-              "offset": 71199,
+              "offset": 71274,
               "sha256": "0d29bf2f0094814ef806968406eaf8a957ea1b5e8e87076f5ab42250264629a8"
             },
             {
               "id": "clause:1489fd27df4b44ed89bb624d313718fc",
               "length": 80,
-              "offset": 71388,
+              "offset": 71463,
               "sha256": "f8ff82ab1bb1f1f7997f551cf995d7f4257f1e17d3e3331e16f19f6f9bb12d1f"
             }
           ],
           "id": "rule:a941cf1e2d044f1b9eb509074ad01504",
           "length": 552,
-          "offset": 70916,
+          "offset": 70991,
           "record": "instructions/rules/a941cf1e2d044f1b9eb509074ad01504.json",
           "sha256": "0d5173d0f79ac6b0d265e3369542a70ae7a4b80e0dd00456d8184bb407a4a114"
         }
       ],
-      "sha256": "ae0b01e969fdb61b0cb094d600b18e922510f5c6b4521fc3bfdaf21c75f4dae4",
+      "sha256": "8cef46af5c18bba9637732cc01cbb0dc3473487ea79445f10a651cfe528fc432",
       "source": "instructions/fragments/processes.md"
     },
     {
@@ -1349,7 +1349,7 @@
       ],
       "id": "tests",
       "length": 8565,
-      "offset": 71469,
+      "offset": 71544,
       "owner": "lore",
       "provenance_date": "2026-10-05",
       "rationale": "Preserve project test entry points and incident closeout.",
@@ -1361,13 +1361,13 @@
             {
               "id": "clause:dc5ca47ea95745bb9e1073a2951c9e74",
               "length": 760,
-              "offset": 71479,
+              "offset": 71554,
               "sha256": "2906f844cb8ef2fba46ce064fc670bf5aa6252300358a9e7cc761c532ca8aa9c"
             }
           ],
           "id": "rule:c6567204f9e443b68cb95a08c8264b3f",
           "length": 760,
-          "offset": 71479,
+          "offset": 71554,
           "record": "instructions/rules/c6567204f9e443b68cb95a08c8264b3f.json",
           "sha256": "2906f844cb8ef2fba46ce064fc670bf5aa6252300358a9e7cc761c532ca8aa9c"
         },
@@ -1375,7 +1375,7 @@
           "clauses": [],
           "id": "rule:25fa8a1b31964bcc8bd40188a27c41f4",
           "length": 908,
-          "offset": 72239,
+          "offset": 72314,
           "record": "instructions/rules/25fa8a1b31964bcc8bd40188a27c41f4.json",
           "sha256": "4bbc3483d3aa5d081d739fcd31e91404da8bdf00f3da3f3769b7e70df15f6086"
         },
@@ -1383,7 +1383,7 @@
           "clauses": [],
           "id": "rule:ae73c1950ba9426b90a07ada731e6ac6",
           "length": 936,
-          "offset": 73147,
+          "offset": 73222,
           "record": "instructions/rules/ae73c1950ba9426b90a07ada731e6ac6.json",
           "sha256": "5203eb2dde97a7c770f3453af95d96c22f57fc841d24563fc9c1f2cfea210567"
         },
@@ -1391,7 +1391,7 @@
           "clauses": [],
           "id": "rule:052641cffa3e43758375236e05e88190",
           "length": 857,
-          "offset": 74083,
+          "offset": 74158,
           "record": "instructions/rules/052641cffa3e43758375236e05e88190.json",
           "sha256": "ef39fdc5e35bc4273bec9017caeded02a917ea25a8f050d9b024ef83aa5847d3"
         },
@@ -1400,31 +1400,31 @@
             {
               "id": "clause:6774fc9e27b640bf89798d54017e988f",
               "length": 32,
-              "offset": 74940,
+              "offset": 75015,
               "sha256": "dd4299bf60db85b7a209c5a4a625cafd38871243501d423b581a721651e93b31"
             },
             {
               "id": "clause:9b7eaca57722450884003a37f28ae30f",
               "length": 97,
-              "offset": 74972,
+              "offset": 75047,
               "sha256": "959f50a2a9bdf36b9d3f14fbaaf2a1495fd4b25360c3e148827b1c4ead4b9f13"
             },
             {
               "id": "clause:77fec2c13fd14a33a98e272dd967a1ca",
               "length": 228,
-              "offset": 75069,
+              "offset": 75144,
               "sha256": "73afca2714bdf7d7e065ebe55bbf9051cb31421ecf030e30912e6bcb87b95f1c"
             },
             {
               "id": "clause:1a041d81828d45eabffaf775bbf5eb55",
               "length": 162,
-              "offset": 75297,
+              "offset": 75372,
               "sha256": "af2c2a90c21b85d2c0c7046b9388012c5fa1fc5a52e77bacc6b26b7edb96271f"
             }
           ],
           "id": "rule:48ef50fb32d24e7fa13b92a69affc29b",
           "length": 519,
-          "offset": 74940,
+          "offset": 75015,
           "record": "instructions/rules/48ef50fb32d24e7fa13b92a69affc29b.json",
           "sha256": "497ad91fafc7f08460f41bea3fe901461eaeb57c43260259e0bdd2bc63d7ed25"
         },
@@ -1432,7 +1432,7 @@
           "clauses": [],
           "id": "rule:da431a1b3ac14c21800cb5488031d7e8",
           "length": 147,
-          "offset": 75459,
+          "offset": 75534,
           "record": "instructions/rules/da431a1b3ac14c21800cb5488031d7e8.json",
           "sha256": "84c400f1f675a17cd529a87a5c5c80b051ef6b8e6f63f9eb61319ea26da289b6"
         },
@@ -1440,7 +1440,7 @@
           "clauses": [],
           "id": "rule:6d4b70ba6bee49de980520cbdeab198e",
           "length": 795,
-          "offset": 75606,
+          "offset": 75681,
           "record": "instructions/rules/6d4b70ba6bee49de980520cbdeab198e.json",
           "sha256": "fc6893129d550b7b24a709f1d2479f15376432193e4874ac6ffd8d39eea56072"
         },
@@ -1449,25 +1449,25 @@
             {
               "id": "clause:bb475a33f606492d91dd0fa384fbcffc",
               "length": 388,
-              "offset": 76401,
+              "offset": 76476,
               "sha256": "908eb00d17ab1eb41e47d43a0cc85664435f919b708ee29d577764a89a40a4f8"
             },
             {
               "id": "clause:280f0c53d42540fcb95df05454e3afd8",
               "length": 125,
-              "offset": 76789,
+              "offset": 76864,
               "sha256": "404d33d7adf89b89b1edddde283b20e82a5ab0bb98f7bf92cc1a3e4044b16d52"
             },
             {
               "id": "clause:ded4242a11b64c0c80014784d9f3522e",
               "length": 135,
-              "offset": 76914,
+              "offset": 76989,
               "sha256": "b865911c057cb532bc5aebac5c348281be03b0eda842ec25fd907a5091280e58"
             }
           ],
           "id": "rule:ca536e7c8ef24f09a49bd0c598972ef5",
           "length": 648,
-          "offset": 76401,
+          "offset": 76476,
           "record": "instructions/rules/ca536e7c8ef24f09a49bd0c598972ef5.json",
           "sha256": "e3bea5bb62e53a6fbd8bab674199f7ba53dbf3baa008936998f59739543200f0"
         },
@@ -1475,7 +1475,7 @@
           "clauses": [],
           "id": "rule:4402e5c1ec654514a43ca011c2800ba6",
           "length": 81,
-          "offset": 77049,
+          "offset": 77124,
           "record": "instructions/rules/4402e5c1ec654514a43ca011c2800ba6.json",
           "sha256": "5b5fe45de2ef010f24d13133cbed05523533e3940139db3f9a00bd885b81c74f"
         },
@@ -1483,7 +1483,7 @@
           "clauses": [],
           "id": "rule:13f54add0c144229bf870b4b39835acf",
           "length": 891,
-          "offset": 77131,
+          "offset": 77206,
           "record": "instructions/rules/13f54add0c144229bf870b4b39835acf.json",
           "sha256": "631f7b9abd60c342343272b6c72b955786e4ced731c29bdaa94849ded0a50bb4"
         },
@@ -1492,19 +1492,19 @@
             {
               "id": "clause:87806f6d11bf442fbafd84b680bd55ce",
               "length": 894,
-              "offset": 78023,
+              "offset": 78098,
               "sha256": "7c8b2f25551d30847a55da0fc5add3b461b87e4a8a85acb4b6cbd489a5b2b287"
             },
             {
               "id": "clause:97900973dff74106b6351b14f94ac243",
               "length": 1117,
-              "offset": 78917,
+              "offset": 78992,
               "sha256": "3d8f0050d314108fbe5bd630076cac978d14bd4caa105dd84898650c5af3521e"
             }
           ],
           "id": "rule:b6576b5590d4430da697c160e083b10c",
           "length": 2011,
-          "offset": 78023,
+          "offset": 78098,
           "record": "instructions/rules/b6576b5590d4430da697c160e083b10c.json",
           "sha256": "eaebafc1e1e9daf7ee31c190c5cd394a3cceb8e839128d1811f806f3d2b21f30"
         }
@@ -1525,7 +1525,7 @@
       ],
       "id": "shell",
       "length": 1959,
-      "offset": 80035,
+      "offset": 80110,
       "owner": "lore",
       "provenance_date": "2026-10-05",
       "rationale": "Preserve shell and platform conventions.",
@@ -1536,7 +1536,7 @@
           "clauses": [],
           "id": "rule:5b1c2e9a734c498fb8285b1eb1cba9cf",
           "length": 312,
-          "offset": 80045,
+          "offset": 80120,
           "record": "instructions/rules/5b1c2e9a734c498fb8285b1eb1cba9cf.json",
           "sha256": "d920966d471bc5e38df5578a41ef495d895dda669d94b082aa786607ce075d7c"
         },
@@ -1544,7 +1544,7 @@
           "clauses": [],
           "id": "rule:14ca161849ea4f398d3ce84106c6cfa2",
           "length": 491,
-          "offset": 80357,
+          "offset": 80432,
           "record": "instructions/rules/14ca161849ea4f398d3ce84106c6cfa2.json",
           "sha256": "ac621b02502ef5e4fb0e35511a2650afa5edf6317319ea6ea229ad7470dde102"
         },
@@ -1552,7 +1552,7 @@
           "clauses": [],
           "id": "rule:b94c3ae8c7ca4e1db9a4c1502357ebe0",
           "length": 172,
-          "offset": 80848,
+          "offset": 80923,
           "record": "instructions/rules/b94c3ae8c7ca4e1db9a4c1502357ebe0.json",
           "sha256": "6545ca27c6494d45739add569c468873e7818862b58dc0db3e805250dd511810"
         },
@@ -1560,7 +1560,7 @@
           "clauses": [],
           "id": "rule:0472de81465f41dcb870eec7f86bfa47",
           "length": 682,
-          "offset": 81020,
+          "offset": 81095,
           "record": "instructions/rules/0472de81465f41dcb870eec7f86bfa47.json",
           "sha256": "338361491033fa50eebd496e47b5d675c812b64ae704f7348ae9d84f8e5e2c4b"
         },
@@ -1568,7 +1568,7 @@
           "clauses": [],
           "id": "rule:57a265755a39447d85cf71bbb5ba1b44",
           "length": 292,
-          "offset": 81702,
+          "offset": 81777,
           "record": "instructions/rules/57a265755a39447d85cf71bbb5ba1b44.json",
           "sha256": "94582ebe513f1808d5131403f12bd7577410209697999b0be4eb6ef52418da2b"
         }
@@ -1596,7 +1596,7 @@
       ],
       "id": "outcome-notes",
       "length": 3638,
-      "offset": 81995,
+      "offset": 82070,
       "owner": "lore",
       "provenance_date": "2026-10-05",
       "rationale": "Keep the note formats consumed by outcome measures.",
@@ -1607,7 +1607,7 @@
           "clauses": [],
           "id": "rule:986dd690d14b42a1a7ca315e475ff7c2",
           "length": 97,
-          "offset": 82031,
+          "offset": 82106,
           "record": "instructions/rules/986dd690d14b42a1a7ca315e475ff7c2.json",
           "sha256": "1373c5730ce20adb6089db72cfcb5f2881d295445d98aa5811cbfe99513222f5"
         },
@@ -1616,19 +1616,19 @@
             {
               "id": "clause:9379ea0e68104f34a097b0b064e0d87b",
               "length": 1096,
-              "offset": 82129,
+              "offset": 82204,
               "sha256": "dbf1fc864708ff8cdf48137acd4366fa960ec41084a78a8648345cd4f7b12683"
             },
             {
               "id": "clause:4e20590799f94d18a2705ab08bd487dc",
               "length": 99,
-              "offset": 83225,
+              "offset": 83300,
               "sha256": "2c9bf80e4b93a105892023400d688ff851ade739a954963a2d4e08a305ae3a5b"
             }
           ],
           "id": "rule:96745a06cd69497b8ffe0511c66bda2f",
           "length": 1195,
-          "offset": 82129,
+          "offset": 82204,
           "record": "instructions/rules/96745a06cd69497b8ffe0511c66bda2f.json",
           "sha256": "d40aed8e1b4c545d88f45065db8b6245914437a213270d06f4560a9f1d549191"
         },
@@ -1636,7 +1636,7 @@
           "clauses": [],
           "id": "rule:c7937306f4db45d889f8b03b97b7424a",
           "length": 740,
-          "offset": 83324,
+          "offset": 83399,
           "record": "instructions/rules/c7937306f4db45d889f8b03b97b7424a.json",
           "sha256": "f1dba864099a46bd98a259131f4ffb0e3e2039833eff2bf7f72e81f3c68630cf"
         },
@@ -1644,7 +1644,7 @@
           "clauses": [],
           "id": "rule:f8ca50a059d941f2a8ee677a59d71f7c",
           "length": 1122,
-          "offset": 84064,
+          "offset": 84139,
           "record": "instructions/rules/f8ca50a059d941f2a8ee677a59d71f7c.json",
           "sha256": "7ba88ac88b0aa0fa63a6a80da7b9a5cef4a90e7d6dedd575baf62d4703c4f957"
         },
@@ -1652,7 +1652,7 @@
           "clauses": [],
           "id": "rule:86172e9df3bc47369bde0a298b8a292a",
           "length": 447,
-          "offset": 85186,
+          "offset": 85261,
           "record": "instructions/rules/86172e9df3bc47369bde0a298b8a292a.json",
           "sha256": "1372732082081c85558485b6ce6f5dbfd96caa9d2008e94a4e38601ec234ac0e"
         }
@@ -1680,7 +1680,7 @@
       ],
       "id": "trials",
       "length": 5034,
-      "offset": 85634,
+      "offset": 85709,
       "owner": "lore",
       "provenance_date": "2026-10-05",
       "rationale": "Preserve explicit trial assignment and override rules.",
@@ -1692,25 +1692,25 @@
             {
               "id": "clause:451bf8813ba44bdfae7281e9ee907e42",
               "length": 861,
-              "offset": 85645,
+              "offset": 85720,
               "sha256": "2ecbc39c59e139518cb8f8ee8cdc6d5202d7c961ac561be9620a42da9114be3b"
             },
             {
               "id": "clause:efd40cef1cb5463dac6eeb0312a05f98",
               "length": 101,
-              "offset": 86506,
+              "offset": 86581,
               "sha256": "116e1e1707032e2e5567b01930dbbf0ba7cf95c31243d18929cad698d35a25a2"
             },
             {
               "id": "clause:7cafe6d6f24d43628143458b09205fc1",
               "length": 98,
-              "offset": 86607,
+              "offset": 86682,
               "sha256": "9298eb97b22054746c50b6ef2d50452891b2d5f1fec9ed7ec19c45b04b4db348"
             }
           ],
           "id": "rule:b2d5d7b434c74989a11e2b7a88dcd829",
           "length": 1060,
-          "offset": 85645,
+          "offset": 85720,
           "record": "instructions/rules/b2d5d7b434c74989a11e2b7a88dcd829.json",
           "sha256": "2d2a98304ad6c395fb6ece78d8fc90c0a5c7d3b5b4b4c2aff3f25f70904a8b23"
         },
@@ -1718,7 +1718,7 @@
           "clauses": [],
           "id": "rule:00bc708d91bf4a1b80ce498d206479e4",
           "length": 1932,
-          "offset": 86706,
+          "offset": 86781,
           "record": "instructions/rules/00bc708d91bf4a1b80ce498d206479e4.json",
           "sha256": "71ef391cee22f02915ffdeeacadb4743e5cea36219e7b36168686ccc11f0230d"
         },
@@ -1726,7 +1726,7 @@
           "clauses": [],
           "id": "rule:6e47fe41e61e4fa4a39e084d05e7a8a1",
           "length": 1999,
-          "offset": 88669,
+          "offset": 88744,
           "record": "instructions/rules/6e47fe41e61e4fa4a39e084d05e7a8a1.json",
           "sha256": "90e4597dea5a124c896f12220e33ac1795824a4f6a6fc0e044fe157085c37267"
         }
@@ -1775,7 +1775,7 @@
       ],
       "id": "feedback",
       "length": 4361,
-      "offset": 90669,
+      "offset": 90744,
       "owner": "lore",
       "provenance_date": "2026-10-05",
       "rationale": "Preserve immediate redacted feedback routing.",
@@ -1787,13 +1787,13 @@
             {
               "id": "clause:ffb53fd6e0914415af30b11d1dcf18c3",
               "length": 98,
-              "offset": 90682,
+              "offset": 90757,
               "sha256": "904e4bd50edf26e63121700fe84c48318581056ef18265e44029a598846b8045"
             }
           ],
           "id": "rule:09d96981ac844d2fbfcb375c3bd77994",
           "length": 876,
-          "offset": 90682,
+          "offset": 90757,
           "record": "instructions/rules/09d96981ac844d2fbfcb375c3bd77994.json",
           "sha256": "afbd84087b0e273dd1391e123bb34cd28c637187b1645deb99400ebc576bed66"
         },
@@ -1802,13 +1802,13 @@
             {
               "id": "clause:6b4b8fc1589d479bb71fa26829e0a09d",
               "length": 50,
-              "offset": 92139,
+              "offset": 92214,
               "sha256": "2810faa8e7ee4909c0a0949f6b786873a8c9afc86d4964178d7c7b3d1c57a28d"
             }
           ],
           "id": "rule:7bea58c0548e40e38d39247aa236a76d",
           "length": 746,
-          "offset": 91558,
+          "offset": 91633,
           "record": "instructions/rules/7bea58c0548e40e38d39247aa236a76d.json",
           "sha256": "40f8a11ed9e937274c5e71b6e78c0d61586d823c5e29451eff7a2a4789127879"
         },
@@ -1816,7 +1816,7 @@
           "clauses": [],
           "id": "rule:3626fd73a87c4d438ac6a0b6c3ffbf27",
           "length": 548,
-          "offset": 92304,
+          "offset": 92379,
           "record": "instructions/rules/3626fd73a87c4d438ac6a0b6c3ffbf27.json",
           "sha256": "205c2488d87522c9438bc3f39a4237d49e6da542ab2973afe763339da05fbd0a"
         },
@@ -1824,7 +1824,7 @@
           "clauses": [],
           "id": "rule:406df98201e14fe9b3a736887d7010b2",
           "length": 422,
-          "offset": 92852,
+          "offset": 92927,
           "record": "instructions/rules/406df98201e14fe9b3a736887d7010b2.json",
           "sha256": "fc86ef066af165d26278556711e2a8bb5e4d3d476dc16c76662993920e7e79ee"
         },
@@ -1832,7 +1832,7 @@
           "clauses": [],
           "id": "rule:a5554bc873f348648268c912ee06b92a",
           "length": 187,
-          "offset": 93274,
+          "offset": 93349,
           "record": "instructions/rules/a5554bc873f348648268c912ee06b92a.json",
           "sha256": "632fc9610a54d1733619928268e9f91970581eb8e5723a1cc7d127697278eddd"
         },
@@ -1841,31 +1841,31 @@
             {
               "id": "clause:54fba52a1dea4929be2ac3f6ca6d5593",
               "length": 29,
-              "offset": 93461,
+              "offset": 93536,
               "sha256": "a3b3174eedeb538371ea7fb1e99b9043f07ef980687067db9828d13ca48e1976"
             },
             {
               "id": "clause:4c12bb3fedd34f6c9ed29bc3259fe322",
               "length": 140,
-              "offset": 93490,
+              "offset": 93565,
               "sha256": "d8628dfe27c4aa81f8d3931d08447462860f240cd539cb5f0717fa571f84b1f2"
             },
             {
               "id": "clause:802676e4beba4c1199ddb706b914f1f0",
               "length": 178,
-              "offset": 93630,
+              "offset": 93705,
               "sha256": "6ad5d6b927c4ffd636a24ef8de2371fbc52526fdded1542a09e353032d3ec179"
             },
             {
               "id": "clause:725271de6beb455ba2e1666cf879e304",
               "length": 157,
-              "offset": 93808,
+              "offset": 93883,
               "sha256": "f2148327007251895eaf31bea7442ee4cf837019e3af6f71afd07fadf610e2a4"
             }
           ],
           "id": "rule:92d0731cd46d4f88913d0e99ac92ec52",
           "length": 504,
-          "offset": 93461,
+          "offset": 93536,
           "record": "instructions/rules/92d0731cd46d4f88913d0e99ac92ec52.json",
           "sha256": "249e30507c2d8a066841447c34c4f9d650cef3aba77ef5b470f8cc1588ceb399"
         },
@@ -1874,13 +1874,13 @@
             {
               "id": "clause:66d48b23511f4e5383f003b2969ef3ab",
               "length": 14,
-              "offset": 94165,
+              "offset": 94240,
               "sha256": "d27f2cf8b1a0045036f9d3c3a8cf4208d3a82c204ef99984764c9a2c930dfcde"
             }
           ],
           "id": "rule:bd35453d8e704d1c8905187a28adc47f",
           "length": 390,
-          "offset": 93965,
+          "offset": 94040,
           "record": "instructions/rules/bd35453d8e704d1c8905187a28adc47f.json",
           "sha256": "7f2b2b1a0ad70dd0d474dacb61aef8240aea3e2a8486735fb20a4aeb45fd8e9c"
         },
@@ -1889,13 +1889,13 @@
             {
               "id": "clause:c62c65f5359c4a5a9d5ee035d02428cb",
               "length": 26,
-              "offset": 94573,
+              "offset": 94648,
               "sha256": "dfede53a514c268465ca70bae8ffc33100fe66227c164d6520364cfc622ade25"
             }
           ],
           "id": "rule:10ed8d349aee4d89b942d408f1e43176",
           "length": 336,
-          "offset": 94355,
+          "offset": 94430,
           "record": "instructions/rules/10ed8d349aee4d89b942d408f1e43176.json",
           "sha256": "d4520122fc9a0296dd18f6a9eda5eafe71a96ba318dd9f72e64d84b946b1eccb"
         },
@@ -1904,13 +1904,13 @@
             {
               "id": "clause:70653632e57b429680dd121d82cceefd",
               "length": 23,
-              "offset": 94711,
+              "offset": 94786,
               "sha256": "25b2e13217bda21628bd33502ea4e76d3c4a2d786a138606e377baf8133acf9c"
             }
           ],
           "id": "rule:5478cf24c27543bfb7d7f9186b9e6199",
           "length": 339,
-          "offset": 94691,
+          "offset": 94766,
           "record": "instructions/rules/5478cf24c27543bfb7d7f9186b9e6199.json",
           "sha256": "c917a530d6ff62973996ac1246a7b1eb1d310b22c33f36bdcb793984a1fef41e"
         }
@@ -1939,7 +1939,7 @@
       "generated": "tasks-resolve",
       "id": "projects",
       "length": 6034,
-      "offset": 95031,
+      "offset": 95106,
       "owner": "lore",
       "provenance_date": "2026-10-05",
       "rationale": "Name every project and feedback owner from its records entry, through the tasks resolver.",

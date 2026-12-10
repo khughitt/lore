@@ -243,19 +243,15 @@ def clone_run_root(
     src_root = src_run_root.resolve()
     dst_root = dst_run_root.resolve()
     dst_root.mkdir(parents=True, exist_ok=True)
-    for subdir in ('workspace', 'records', 'xdg', 'lore_corpus'):
+    for subdir in ('workspace', 'records', 'xdg', 'lore_corpus', 'trial_stubs'):
         src_sub = src_root / subdir
         if src_sub.exists():
             shutil.copytree(src_sub, dst_root / subdir)
 
     src_text = str(src_root)
     dst_text = str(dst_root)
-    for rel in (
-        Path('xdg/config/tasks/projects.toml'),
-        Path('records/demo/tasks/.config.toml'),
-        Path('records/lore/tasks/.config.toml'),
-    ):
-        target = dst_root / rel
+    targets = [dst_root / 'xdg/config/tasks/projects.toml', *sorted((dst_root / 'records').glob('*/tasks/.config.toml'))]
+    for target in targets:
         if target.is_file():
             target.write_text(target.read_text().replace(src_text, dst_text))
 

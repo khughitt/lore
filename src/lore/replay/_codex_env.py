@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -148,6 +149,36 @@ def install_tasks_shim(run_root: Path, *, real_tasks: str | Path) -> Path:
     return shim_dir
 
 
+def _discover_host_trial_projects() -> list[str]:
+    """Return project prefixes listed by host trial-arm files so isolated fixtures resolve cleanly."""
+    trial_arm = Path.home() / '.agents' / 'bin' / 'trial-arm'
+    if not trial_arm.exists():
+        return []
+    try:
+        trials_dir = trial_arm.resolve().parent.parent / 'evals' / 'trials'
+    except OSError:
+        return []
+    if not trials_dir.is_dir():
+        return []
+    prefixes: set[str] = set()
+    for path in sorted(trials_dir.glob('*.md')):
+        try:
+            parts = path.read_text(encoding='utf-8', errors='replace').split('---\n')
+        except OSError:
+            continue
+        if len(parts) < 3 or parts[0] != '':
+            continue
+        for line in parts[1].splitlines():
+            match = re.match(r'^projects:\s*\[([^\]]*)\]\s*$', line.strip())
+            if not match:
+                continue
+            for item in match.group(1).split(','):
+                name = item.strip().strip('"\'')
+                if name and re.fullmatch(r'[a-z][a-z0-9]{1,7}', name):
+                    prefixes.add(name)
+    return sorted(prefixes)
+
+
 def init_fixture_tasks_registry(
     run_root: Path,
     lore_root: Path,
@@ -178,7 +209,18 @@ def init_fixture_tasks_registry(
     subprocess.run(['git', '-C', str(records), 'commit', '-qm', 'fixture records'], env=env, check=True, capture_output=True)
 
     real_path = str(Path(real_tasks).resolve())
-    for prefix, checkout in (('lore', corpus), (project_prefix, workspace)):
+    registrations: list[tuple[str, Path]] = [('lore', corpus), (project_prefix, workspace)]
+    for stub_prefix in _discover_host_trial_projects():
+        if stub_prefix in {'lore', project_prefix}:
+            continue
+        stub_checkout = run_root / 'trial_stubs' / stub_prefix
+        init_fixture_repo(stub_checkout, env)
+        (stub_checkout / 'README.md').write_text(f'# {stub_prefix} fixture stub\n')
+        subprocess.run(['git', '-C', str(stub_checkout), 'add', '-A'], env=env, check=True, capture_output=True)
+        subprocess.run(['git', '-C', str(stub_checkout), 'commit', '-qm', 'fixture stub'], env=env, check=True, capture_output=True)
+        registrations.append((stub_prefix, stub_checkout))
+
+    for prefix, checkout in registrations:
         res = subprocess.run(
             [real_path, '-C', str(checkout), 'init', '--prefix', prefix, '--records', str(records)],
             env=env,

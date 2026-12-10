@@ -135,3 +135,9 @@ def test_codex_grant_live_tasks_decision_shim_and_clone(tmp_path):
     )
     assert show_1b['decisions'][0]['resolution']['data']['outcome'] == 'accept'
 
+    # If host trial-arm is present, it resolves cleanly against the isolated fixture registry
+    trial_arm = Path.home() / '.agents' / 'bin' / 'trial-arm'
+    if trial_arm.exists():
+        ta = subprocess.run([str(trial_arm), task_id], cwd=fx1b.workspace, env=fx1b.env, capture_output=True, text=True)
+        assert ta.returncode == 0, ta.stderr + ta.stdout
+

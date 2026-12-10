@@ -112,7 +112,8 @@
   An explicit task grant, recorded in a task note quoting the user's words and
   session, carries through stages, fixes and handoffs within its action scope,
   repository, destination/ref and limits; recover that note and accepted revisions.
-  Checkpoints or new commit IDs do not expire it. Closure, revocation or retargeting
+  Checkpoints, new commit IDs and a turn pause with its recovery (one a limits change
+  caused included) do not expire it. Closure, revocation or retargeting
   does; reopening does not revive it. General “proceed” or plan approval alone grants no
   external authority. Check all outgoing commits for unrelated or unreviewed changes;
   separate those changes or seek new authority.
@@ -241,10 +242,13 @@
   worktree, process and retained-item accounting you already hold and says it was not
   refreshed; the session that resumes refreshes it before other work, which here
   outranks Processes' accounting at park. As the controller (or working alone), write
-  the pause report, park the task `--waiting-on user --reason decision` linked to or
-  inline-opening a named decision (`--decision <uuid>` or `--decision-kind question
-  --decision-origin workflow --decision-text "<decision>"`) with the decision as its
-  next step, and end the turn. As a subagent, or a session another agent launched
+  the pause report as single-line `tasks note` calls, since file writes are refused
+  while paused (split a note the hook refuses for its length across further notes);
+  park the task `--waiting-on user --reason decision` linked to or inline-opening a
+  named decision (`--decision <uuid>` or `--decision-kind question --decision-origin
+  workflow --decision-text "<decision>"`) with the decision as its next step; and end
+  the turn with that decision, and any exact budget first line, in your closing
+  message, since question tools are refused while paused. As a subagent, or a session another agent launched
   (even one the hook did not link, which it treats as a root), park any claim
   `--waiting-on agent` for whoever launched you and return a short status (done, left,
   running); only the controller writes the pause report. A linked session learns of
@@ -257,7 +261,8 @@
   the user to send (a reply without it continues under the default limits), continue
   in a user-chosen fresh controller when compaction or context growth is the binding
   cause, narrow the work, or stop. The user's reply ends the pause; it is not an
-  approval of routine steps, and the next turn asks nothing about continuing until it
+  approval of routine steps, a recorded task grant that applied before the pause
+  applies after it with its original scope and limits, and the next turn asks nothing about continuing until it
   too crosses a limit; the other stops above still apply. Never edit the hook's state
   or limits, split work across turns or controllers, or start a fresh session to stay
   under a limit.

@@ -830,11 +830,14 @@ it this way:
   When asking for the machine, name the pilot and what it showed. Where `host-budget`
   is installed, a CPU-heavy run the pilot puts at more than about an hour never holds
   the `default` profile's fan-out grant for hours: it runs under `host-budget run
-  --profile long`, or is split into pieces that each finish within about an hour, or
-  is parked for a quiet host (`tasks park --reason quiet`) and then runs under
-  `--profile quiet`. Runs one session launches together share one grant: wrap them in
-  a single `host-budget run` and divide `$OPS_WORKERS` among them, never one grant
-  each. Each profile's share is the host's policy, in hostkit's `budget.toml`.
+  --profile long`, or is parked for a quiet host (`tasks park --reason quiet`) and then
+  runs under `--profile quiet`. Splitting it into shorter pieces bounds each piece, not
+  the profile: pieces run back to back are one run. Runs one session launches together
+  share one grant: wrap them in a single `host-budget run` and set each run's worker
+  count to its part of `$OPS_WORKERS` (each child otherwise inherits the whole grant),
+  at least 1 each, running them in series when the grant is smaller than the number of
+  runs; never one grant each. `host-budget show --profile <name>` prints a profile's
+  share and current grant; the host's budget policy sets them.
 - A plan or runbook that verifies a rollout across hosts and profiles verifies one host
   and one profile end to end, and treats the other hosts and profiles configured by the
   same process (the same installer, links and settings source) as covered: an issue that

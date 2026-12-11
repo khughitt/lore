@@ -78,7 +78,14 @@
   healthy phase that is still within its own. When a long run is refused or
   aborted partway, analyze the parts it completed before changing the environment and
   retrying; a second failure with no established cause goes to the user (Decisions).
-  When asking for the machine, name the pilot and what it showed.
+  When asking for the machine, name the pilot and what it showed. Where `host-budget`
+  is installed, a CPU-heavy run the pilot puts at more than about an hour never holds
+  the `default` profile's fan-out grant for hours: it runs under `host-budget run
+  --profile long`, or is split into pieces that each finish within about an hour, or
+  is parked for a quiet host (`tasks park --reason quiet`) and then runs under
+  `--profile quiet`. Runs one session launches together share one grant: wrap them in
+  a single `host-budget run` and divide `$OPS_WORKERS` among them, never one grant
+  each. Each profile's share is the host's policy, in hostkit's `budget.toml`.
 <!-- rule:558c97f11b5d4a9ea13f1637c10bf95f end -->
 <!-- rule:fd94c4f5761740cfaef4497c38d1a6ae begin -->
 - A plan or runbook that verifies a rollout across hosts and profiles verifies one host

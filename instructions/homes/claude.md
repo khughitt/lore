@@ -723,7 +723,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 71c4c42240d5c17a) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 71c4c42240d5c17a. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 71c4c42240d5c17a --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 8e43946719328689) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 8e43946719328689. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 8e43946719328689 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -796,7 +796,14 @@ Checkout rules (lore generation 71c4c42240d5c17a) arrive from a Claude Code star
   healthy phase that is still within its own. When a long run is refused or
   aborted partway, analyze the parts it completed before changing the environment and
   retrying; a second failure with no established cause goes to the user (Decisions).
-  When asking for the machine, name the pilot and what it showed.
+  When asking for the machine, name the pilot and what it showed. Where `host-budget`
+  is installed, a CPU-heavy run the pilot puts at more than about an hour never holds
+  the `default` profile's fan-out grant for hours: it runs under `host-budget run
+  --profile long`, or is split into pieces that each finish within about an hour, or
+  is parked for a quiet host (`tasks park --reason quiet`) and then runs under
+  `--profile quiet`. Runs one session launches together share one grant: wrap them in
+  a single `host-budget run` and divide `$OPS_WORKERS` among them, never one grant
+  each. Each profile's share is the host's policy, in hostkit's `budget.toml`.
 - A plan or runbook that verifies a rollout across hosts and profiles verifies one host
   and one profile end to end, and treats the other hosts and profiles configured by the
   same process (the same installer, links and settings source) as covered: an issue that

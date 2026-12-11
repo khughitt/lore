@@ -594,7 +594,10 @@ it this way:
   authorized total across all charge paths, including retries, concurrency,
   resumption and unavoidable already-admitted charges, without resetting the
   allowance per step. A provider cap, runner guard or conservatively priced fixed
-  workload qualifies only if it actually bounds those charges; an estimate, log,
+  workload qualifies only if it actually bounds those charges, such as a serial
+  fixed workload whose client reserves each attempt's maximum charge before sending
+  and refuses an attempt that would take settled and unsettled charges past the
+  total, even where the provider publishes no overshoot bound; an estimate, log,
   alert or promise to monitor does not. If the bound or control is unestablished,
   keep paid execution blocked and recommend a bounded alternative or return the
   unresolved scope or budget choice to the user. Explicit spending permission

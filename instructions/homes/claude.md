@@ -595,13 +595,14 @@ it this way:
   resumption and unavoidable already-admitted charges, without resetting the
   allowance per step. A provider cap, runner guard or conservatively priced fixed
   workload qualifies only if it actually bounds those charges, such as a serial
-  fixed workload whose client reserves each attempt's maximum charge before sending
-  and refuses an attempt that would take settled and unsettled charges past the
-  total, even where the provider publishes no overshoot bound; an estimate, log,
-  alert or promise to monitor does not. If the bound or control is unestablished,
-  keep paid execution blocked and recommend a bounded alternative or return the
-  unresolved scope or budget choice to the user. Explicit spending permission
-  remains required; within that authority, do not repeat approval for each step.
+  fixed workload whose client journals a reservation of each attempt's published
+  maximum charge before sending and refuses an attempt that would take settled and
+  unsettled charges past the total, even where the provider publishes no overshoot
+  bound; an estimate, log, alert or promise to monitor does not. If the bound or
+  control is unestablished, keep paid execution blocked and recommend a bounded
+  alternative or return the unresolved scope or budget choice to the user.
+  Explicit spending permission remains required; within that authority, do not
+  repeat approval for each step.
   Authors and reviewers check these requirements against recorded human intent,
   rejecting unjustified expansion or a missing control dependency before dedicated
   machinery is implemented; internal consistency or a late spend checkpoint alone
@@ -722,7 +723,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 9a49a60dbd32e358) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 9a49a60dbd32e358. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 9a49a60dbd32e358 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 71c4c42240d5c17a) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 71c4c42240d5c17a. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 71c4c42240d5c17a --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 

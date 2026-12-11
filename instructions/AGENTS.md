@@ -595,13 +595,14 @@ it this way:
   resumption and unavoidable already-admitted charges, without resetting the
   allowance per step. A provider cap, runner guard or conservatively priced fixed
   workload qualifies only if it actually bounds those charges, such as a serial
-  fixed workload whose client reserves each attempt's maximum charge before sending
-  and refuses an attempt that would take settled and unsettled charges past the
-  total, even where the provider publishes no overshoot bound; an estimate, log,
-  alert or promise to monitor does not. If the bound or control is unestablished,
-  keep paid execution blocked and recommend a bounded alternative or return the
-  unresolved scope or budget choice to the user. Explicit spending permission
-  remains required; within that authority, do not repeat approval for each step.
+  fixed workload whose client journals a reservation of each attempt's published
+  maximum charge before sending and refuses an attempt that would take settled and
+  unsettled charges past the total, even where the provider publishes no overshoot
+  bound; an estimate, log, alert or promise to monitor does not. If the bound or
+  control is unestablished, keep paid execution blocked and recommend a bounded
+  alternative or return the unresolved scope or budget choice to the user.
+  Explicit spending permission remains required; within that authority, do not
+  repeat approval for each step.
   Authors and reviewers check these requirements against recorded human intent,
   rejecting unjustified expansion or a missing control dependency before dedicated
   machinery is implemented; internal consistency or a late spend checkpoint alone

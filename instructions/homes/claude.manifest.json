@@ -3,8 +3,8 @@
   "home": "claude",
   "inputs": {
     "home_context": "10e32da914da3be2404949e6ec939e81df3135b7451db9905fcd44e0e2ea43eb",
-    "artifact": "59d063ee9c1db167d19016f9029cfb628f60041d7dc58ff023ed1e01777c34ea",
-    "manifest": "c6f99f46a5e35d2e77b97da78a3046ac9721b84e3e47227cfae192bd1ce0c6ed",
+    "artifact": "4433f15d1accba9e4d53c15ae453dab715b40a0a8273997d2714e7efacd66be1",
+    "manifest": "db116a6b64839ec503c9ac66986b52185ef445cdb939df6649b5140af593f4d8",
     "applicability": "0a46bb74289ea96c1628703a2a5e98f587b0740daf479dd31b94478436c8032a"
   },
   "routed": [
@@ -40,8 +40,8 @@
     }
   ],
   "home_file": {
-    "sha256": "debffa90efa53f0d4e747a30b1f310f179688d7663e3924d9d9f66a0911683dc",
-    "bytes": 99845
+    "sha256": "2785b0d85b7ea69488135fa365d9e1f4b1cf60390c0e55b94a0978297019e234",
+    "bytes": 101744
   },
-  "generation": "fd0ddce03a3f51fa"
+  "generation": "37020307b07434d8"
 }

@@ -132,6 +132,8 @@ def build_world(base, home):
     shutil.rmtree(root / 'instructions/rules', ignore_errors=True)
     # Applicability entries name today's rule ids, which the reference world replaces.
     (root / 'instructions/applicability.toml').unlink(missing_ok=True)
+    # Home files are rendered from today's corpus, so they would be stale against the reference one.
+    shutil.rmtree(root / 'instructions/homes', ignore_errors=True)
     # Reference worlds use immutable initial policy, not today's editable prose.
     baseline = (ROOT / 'tools/fixtures/instruction-assembly/baseline.md').read_bytes()
     boundary = baseline.index(b'<!-- ops:projects start')

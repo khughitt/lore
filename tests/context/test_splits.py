@@ -32,4 +32,6 @@ def test_split_ranges_are_adjacent_and_only_the_branches_have_entries():
 def test_wait_rule_keeps_the_bytes_hq_renders():
     corpus = load(ROOT, 'working')
     wait = next(r for r in corpus.rules if r.id == 'rule:369c00284c7e47028337d6e8c06e41e7')
-    assert wait.sha256 == '6191033db0292e977b386d3ac2e5b7a444e2a1736cda6a393c2995634ea1d58a'
+    # hq's tools/codex-instructions renders these bytes into Codex's developer_instructions.
+    # A deliberate edit updates this pin and asks the user to refresh hq's rendered configs.
+    assert wait.sha256 == 'ea1bcda4026b0f5a205605879ab6c6d88561d4314f6911892e01b5acf6d72853'

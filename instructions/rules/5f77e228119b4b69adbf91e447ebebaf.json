@@ -1,0 +1,30 @@
+{
+  "assessments": [],
+  "events": [],
+  "id": "rule:5f77e228119b4b69adbf91e447ebebaf",
+  "impact": {
+    "categories": [],
+    "reason": "Classification not yet reviewed.",
+    "tier": "unknown"
+  },
+  "incidents": [],
+  "purpose": {
+    "basis": "unknown",
+    "sources": [],
+    "text": "Purpose not yet recorded."
+  },
+  "relations": [],
+  "revisions": [
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "c945f48954ee35cdaa0480488fb510c213d0446738fd5f75777723f54c72d08c",
+      "text": "- A runbook gives the user one checked command per manual phase: an executable\n  script or tool that loads its own state, checks its preconditions and stops on its\n  own failure. Never have the user turn on `errexit` (`set -e`) in their interactive\n  shell, source an environment that later steps rely on, or carry variables through\n  a long sequence of pasted commands: one failure there closes the shell or strands a\n  partial environment. A failed phase reports what it observed and one short command\n  to resume or recover, and restores each persistent host change it made or names it\n  as handed over.\n"
+    }
+  ],
+  "schema": 1,
+  "searches": [],
+  "sources": [],
+  "state": "active",
+  "title": "Runbooks give executable phases"
+}

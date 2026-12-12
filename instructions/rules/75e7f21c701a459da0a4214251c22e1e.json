@@ -1,0 +1,36 @@
+{
+  "assessments": [],
+  "events": [],
+  "id": "rule:75e7f21c701a459da0a4214251c22e1e",
+  "impact": {
+    "categories": [],
+    "reason": "Classification not yet reviewed.",
+    "tier": "unknown"
+  },
+  "incidents": [],
+  "purpose": {
+    "basis": "unknown",
+    "sources": [],
+    "text": "Purpose not yet recorded."
+  },
+  "relations": [],
+  "revisions": [
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "ee3c6dfe2621ec34f4557321a5c0637355c8ace0a6a555fa772a17a63107b559",
+      "text": "- The user's interactive shell is Zsh, which the dotfiles configure. A command\n  written for the user to type (a runbook step, a recovery or resume command) is\n  written for Zsh, whatever shell a harness's tool runs and whatever `SHELL` a\n  process inherits. The user's word in a session overrides this.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "030a8f07f70c18e9738e2499a89c7dc1df18cb22ba19298c2cf199627626d172",
+      "text": "- The user's interactive shell is Zsh, which the dotfiles configure. A command\n  the user is to run in their own terminal (a runbook step, a recovery or resume\n  command) is written for Zsh, whatever shell a harness's tool runs and whatever\n  `SHELL` a process inherits. The user's word in a session overrides this.\n"
+    }
+  ],
+  "schema": 1,
+  "searches": [],
+  "sources": [],
+  "state": "active",
+  "title": "Commands for the user target Zsh"
+}

@@ -1001,6 +1001,18 @@ output itself.
 
 ## Shell
 
+- The user's interactive shell is Zsh, which the dotfiles configure. A command
+  the user is to run in their own terminal (a runbook step, a recovery or resume
+  command) is written for Zsh, whatever shell a harness's tool runs and whatever
+  `SHELL` a process inherits. The user's word in a session overrides this.
+- A runbook gives the user one checked command per manual phase: an executable
+  script or tool that loads its own state, checks its preconditions and stops on its
+  own failure. Never have the user turn on `errexit` (`set -e`) in their interactive
+  shell, source an environment that later steps rely on, or carry variables through
+  a long sequence of pasted commands: one failure there closes the shell or strands a
+  partial environment. A failed phase reports what it observed and one short command
+  to resume or recover, and restores each persistent host change it made or names it
+  as handed over.
 - Claude Code's Bash tool runs bash (`CLAUDE_CODE_SHELL` in its settings); Codex's
   shell tool runs the login shell, zsh. Under zsh an unquoted word starting with `=`
   (`echo ===`) or a glob that matches nothing (`--include=*.py`) fails the whole

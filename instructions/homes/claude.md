@@ -723,7 +723,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 51b947bb22f6ac92) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 51b947bb22f6ac92. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 51b947bb22f6ac92 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation f02e1d31c26074fc) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation f02e1d31c26074fc. For any other checkout, or with no matching block, run `lore context checkout-rules --generation f02e1d31c26074fc --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -928,6 +928,18 @@ output itself.
 
 ## Shell
 
+- The user's interactive shell is Zsh, which the dotfiles configure. A command
+  the user is to run in their own terminal (a runbook step, a recovery or resume
+  command) is written for Zsh, whatever shell a harness's tool runs and whatever
+  `SHELL` a process inherits. The user's word in a session overrides this.
+- A runbook gives the user one checked command per manual phase: an executable
+  script or tool that loads its own state, checks its preconditions and stops on its
+  own failure. Never have the user turn on `errexit` (`set -e`) in their interactive
+  shell, source an environment that later steps rely on, or carry variables through
+  a long sequence of pasted commands: one failure there closes the shell or strands a
+  partial environment. A failed phase reports what it observed and one short command
+  to resume or recover, and restores each persistent host change it made or names it
+  as handed over.
 - `tasks root <task-id>` takes a full task id and prints the registered root of its
   project (`--pretty` for the bare path); it refuses a bare prefix. To find a project
   by prefix, read `tasks projects --paths --pretty`, or the `root` field of its default

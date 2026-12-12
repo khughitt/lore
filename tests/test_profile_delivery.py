@@ -137,7 +137,8 @@ def test_action_safeguards_and_reviewer_rubric_are_delivered(delivery):
                  "rubric: early-1", "rubric: supported-1", "enrolled flow-trial",
                  "skip the skills' per-task implementer/reviewer", "A spend signal says",
                  "## Communication", "review: <spec|plan|impl> round <n>",
-                 "exactly one matching", "tasks note --stdin"):
+                 "`~/.agents/bin/review record <task> <file>`",
+                 "review record <task> <file> --fallback-for <harness>:<session>"):
         assert term in core
     assert "Across the life of any numbered plan" not in core
     assert "Across the life of any numbered plan" in reference

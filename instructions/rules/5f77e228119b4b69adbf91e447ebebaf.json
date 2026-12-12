@@ -20,6 +20,12 @@
       "locator": null,
       "sha256": "c945f48954ee35cdaa0480488fb510c213d0446738fd5f75777723f54c72d08c",
       "text": "- A runbook gives the user one checked command per manual phase: an executable\n  script or tool that loads its own state, checks its preconditions and stops on its\n  own failure. Never have the user turn on `errexit` (`set -e`) in their interactive\n  shell, source an environment that later steps rely on, or carry variables through\n  a long sequence of pasted commands: one failure there closes the shell or strands a\n  partial environment. A failed phase reports what it observed and one short command\n  to resume or recover, and restores each persistent host change it made or names it\n  as handed over.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "6995875a6705967d2946dac84dad419f3c3ad463bd04e869416889d54416bdd9",
+      "text": "- A runbook prefers one checked command per unavoidable manual phase: an executable\n  script or tool that loads its own state and owns its failure handling. Never ask\n  the user to turn on `errexit` (`set -e`) in their interactive shell, or to keep a\n  sourced environment across a long runbook: one failure there closes the shell or\n  strands a partial environment. A failed phase reports what it observed and one\n  short command to resume or recover, and restores each persistent host change it\n  made or names it as handed over.\n"
     }
   ],
   "schema": 1,

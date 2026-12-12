@@ -26,6 +26,12 @@
       "locator": null,
       "sha256": "030a8f07f70c18e9738e2499a89c7dc1df18cb22ba19298c2cf199627626d172",
       "text": "- The user's interactive shell is Zsh, which the dotfiles configure. A command\n  the user is to run in their own terminal (a runbook step, a recovery or resume\n  command) is written for Zsh, whatever shell a harness's tool runs and whatever\n  `SHELL` a process inherits. The user's word in a session overrides this.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "c36e9d9a43d2e1d2c917e6acae8f94351777073977db2ce2e8490fa662396648",
+      "text": "- The user's interactive shell is Zsh, which the dotfiles configure. A command\n  the user is to run in their own terminal (a runbook step, a recovery or resume\n  command) is written for Zsh, whatever shell a harness's tool runs and whatever\n  `SHELL` a process inherits. A command the user enters through a harness's own\n  prompt, such as Claude Code's `!` prefix, runs in that harness's tool shell and is\n  written for it. The user's word in a session overrides this.\n"
     }
   ],
   "schema": 1,

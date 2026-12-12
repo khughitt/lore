@@ -723,7 +723,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 37020307b07434d8) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 37020307b07434d8. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 37020307b07434d8 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 3deacb9b5cf3df39) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 3deacb9b5cf3df39. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 3deacb9b5cf3df39 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -803,33 +803,41 @@ Checkout rules (lore generation 37020307b07434d8) arrive from a Claude Code star
   each piece and runs the piece as `host-budget run --job <task-id> -- <cmd>`, and ends
   with `host-budget release <task-id>`. Splitting it into shorter pieces does not make
   it a short run: pieces run back to back are one run. `lease` exits 0 when granted.
-  Exit 75 means not now: retry with `--wait <duration>` or park the task; it is no
-  reason to park for a quiet host. Exit 2 means never as asked (usage, a size no mode
-  can grant, a job that is already running, a damaged lease): correct the request
-  instead of retrying it, unless the message says to ask again, as it does for a second
-  request while the job's first is still being answered. Exit 1 gives no permission by
-  itself: read `state` in `host-budget show --json`. `ungoverned` or `observing` means
-  the host gives no leases by its policy: a native run that fits the mode's
-  `burst.max_cpus` and needs no memory limit goes as a plain `host-budget run --cpus N
-  -- <cmd>`, a larger one is parked for a quiet host (`tasks park --reason quiet`), and
-  a container run that takes its limits from the lease is not started: park it until
-  the host gives leases. Any other state (`enforcing`, `stopped`, `stale`), or a `show`
-  that itself fails, is a fault: the run starts in no form; report the `lease` message
-  and the state, and park the task (`tasks park --reason environment`). Only the
-  positive evidence of `ungoverned` or `observing` lets a run start without a lease; a
-  failed or unknown governor never does. A container job passes its lease's
-  `OPS_BUDGET`, `HOST_BUDGET_MEMORY` and `HOST_BUDGET_CGROUP_PARENT` to `docker run
-  --cpus --memory --cgroup-parent`, and never runs under a plain `host-budget run`,
-  which sets `OPS_BUDGET` as a worker hint only and gives no lease, no memory limit and
-  no cgroup parent. A run that needs the whole host is still parked for a quiet host,
-  and resumes on the user's word that the host is free, under `host-budget mode night`.
-  A plain `host-budget run` is never refused for lack of capacity, though it can refuse
+  Exit 75 means not now: retry with `--wait <duration>` or park the task. While
+  `host-budget show` lists another lease, a 75 is no reason to park for a quiet host;
+  with no other lease held it means the mode in force has no room for the request by
+  itself, and the run is parked for a quiet host as below. Exit 2 means never as asked
+  (usage, a size no mode can grant, a job that is already running, a lease of another
+  size already held, a damaged lease): correct what the message names instead of
+  retrying, unless the message says to ask again, as it does for a second request while
+  the job's first is still being answered. Exit 1 gives no permission by itself: ask
+  again when the message says to; otherwise read `state` in `host-budget show --json`.
+  `ungoverned` or `observing` means the host gives no leases by its policy: a native run
+  that fits the mode's `burst.max_cpus` (`burst.ceiling` in that output) and needs no
+  memory limit goes as a plain `host-budget run --cpus N -- <cmd>`, any other native run
+  is parked for a quiet host (`tasks park --reason quiet`), and a container run is not
+  started, since its limits come from the lease: park it until the host gives leases.
+  Any other state (`enforcing`, `stopped`, `stale`), a `show` that itself fails, or an
+  exit 2 whose message names the policy or another file and not the request, is a fault:
+  the run starts in no form; report the `lease` message and the state, and park the task
+  (`tasks park --reason environment`). Only the positive evidence of `ungoverned` or
+  `observing` lets a run start without a lease; a failed or unknown governor never does.
+  A container job passes the `OPS_BUDGET`, `HOST_BUDGET_MEMORY` and
+  `HOST_BUDGET_CGROUP_PARENT` that `run --job` sets in its command's environment to
+  `docker run --cpus --memory --cgroup-parent`, so the command expands them itself (a
+  script, or a quoted shell), and never runs under a plain `host-budget run`, which sets
+  `OPS_BUDGET` as a worker hint only and gives no lease, no memory limit and no cgroup
+  parent. A run that gets 75 with no other lease held, or that needs the whole host, is
+  parked for a quiet host (`tasks park --reason quiet`). It resumes on the user's word
+  that the host is free: run `host-budget mode night`, then take the lease, or start the
+  plain run on a host that gives no leases, in that mode. Where `mode` exits 1 the host
+  has no governor to hold a mode, and the run waits for the night mode by the clock. A
+  plain `host-budget run` is never refused for lack of capacity, though it can refuse
   for a missing prerequisite; its worker count can differ between launches, and running
-  work can slow when capacity shrinks. Runs one session launches together are wrapped
-  in a single `host-budget run`, each run's worker count set to its part of
-  `$OPS_WORKERS` (each child otherwise inherits the whole count), at least 1 each, in
-  series when the count is smaller than the number of runs; never one `host-budget run`
-  each.
+  work can slow when capacity shrinks. Runs one session launches together are wrapped in
+  a single `host-budget run`, each run's worker count set to its part of `$OPS_WORKERS`
+  (each child otherwise inherits the whole count), at least 1 each, in series when the
+  count is smaller than the number of runs; never one `host-budget run` each.
 - A plan or runbook that verifies a rollout across hosts and profiles verifies one host
   and one profile end to end, and treats the other hosts and profiles configured by the
   same process (the same installer, links and settings source) as covered: an issue that

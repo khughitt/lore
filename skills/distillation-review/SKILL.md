@@ -90,9 +90,34 @@ a conflicting verdict. Existing project correction/re-review requirements still 
 
 ## Report and handoff
 
-Save `<slug>-distillation-report.md` under the owning review task's authorized
-`docs/notes/`. Link it from that task. Use portable paths labelled as code or records;
-include frozen revisions and the verification/critic record.
+Check the owning task's authorized destinations first. Preserve existing paths
+on edits. Keep typed rounds in `review record` attachments and other required
+workspace reports at their unique workspace paths. Never duplicate either.
+The controller saves a returned standalone critic review once, separately
+from the final distillation review.
+
+For standalone reviews require authorized private records. Keep specific
+project destinations. Follow the installed tasks skill's `references.md`.
+By default use
+`docs/notes/<slug>-distillation-report.md` and a distinct `<slug>-critic-report.md`
+there for the standalone critic. When the project's own guidance outside
+generated regions says “Private working documents follow ops working-documents version 1.”
+use these private records paths for new standalone reviews instead.
+
+    docs/process/YYYY-MM-DD-review-<task-id>-<slug>-critic-report.md
+    docs/process/YYYY-MM-DD-review-<task-id>-<slug>-distillation-report.md
+
+Use each document's local creation day, the actual owner and unique safe slugs.
+Avoid report, summary, findings and analysis as prefixes in any case. Before
+writing, declare each separate path on the owner as a distinct output with
+`kind=review`. In v1 put `Owner <task-id>` in the first paragraph below one H1.
+Give reviewed revisions, reviewer identity, findings and verdict. Preserve
+the full critic text and cite its authorized location from the final review.
+Use portable paths labelled as code or records and include the verification
+record. Commit records through `tasks commit` as the profile directs. Before
+each v1 commit the committer follows the tasks skill's `commits.md`, runs the
+ops checker, records command and result on the owner, stops on failure and
+rechecks after edits.
 
 The report contains, in order:
 

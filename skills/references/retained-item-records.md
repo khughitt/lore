@@ -101,9 +101,20 @@ outside note text.
 | Artifact | Destination |
 | --- | --- |
 | Small immutable evidence | `tasks attach` with a new name per version. Reference it as `files:<name>` and verify the ledger, bytes and applicable checks. |
-| Evolving operational report, ledger, receipt or handoff | The task's authorized records or overlay document home under `docs/notes/`, or persistent task storage with a durable, permitted pointer. Give the document a purpose, owner, status and evidence links. Specs and plans follow the profile. |
+| Evolving operational report, ledger, receipt or handoff | Use the authorized document home below or persistent task storage with a durable, permitted pointer. Give the document a purpose, owner, status and evidence links. Specs and plans follow the profile. |
 | Large, mutable or layout-refused raw evidence | Persistent task storage with location, hash and owner discoverable from the task. Add an accessible summary or labelled derivative where permitted. |
 | Current reusable contract | The owning project's reference documentation, written as current behavior and typed under its adopted standard. |
+
+Check location and privacy before choosing a records or overlay path. Keep
+existing documents and prescribed destinations, including fixed report and
+ledger pairs. The usual authorized home is `docs/notes/`. Only where the
+project's own guidance outside generated regions says “Private working documents follow ops working-documents version 1.”
+use `docs/process/` for new standalone task documents in private records.
+Follow the installed tasks skill's `references.md` for dated names, ownership
+and exact output declarations before writing. Follow its `commits.md` for the
+committer's check and task evidence before each affected commit.
+Keep typed reviews in `review record` attachments and other required workspace
+reports in their workspaces. Only standalone reviews use the document route.
 
 A named reference navigates to the current document. Pin exact historical review
 and checkpoint versions separately. Reference kinds are descriptive and confer

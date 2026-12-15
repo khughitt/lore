@@ -1,0 +1,30 @@
+{
+  "assessments": [],
+  "events": [],
+  "id": "rule:1f7b9a1a3dcf42288e0ab04721500766",
+  "impact": {
+    "categories": [],
+    "reason": "Classification not yet reviewed.",
+    "tier": "unknown"
+  },
+  "incidents": [],
+  "purpose": {
+    "basis": "unknown",
+    "sources": [],
+    "text": "Purpose not yet recorded."
+  },
+  "relations": [],
+  "revisions": [
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "6a87e9389cb26dcc4516aae3ee0d9d26d241bac736843b7a6e446d22e80ccc57",
+      "text": "- Immediately before integrating into local main in a registered project\n  with detached records, run `tasks list --project PREFIX --tag merge-hold --json`\n  for that target. Proceed only on a successful complete response with\n  empty tasks and warnings. Make a blocked landing depend on each hold\n  via `tasks dep`. Keep the run independent of its own release. This\n  cooperative check cannot prevent a concurrent Git write.\n"
+    }
+  ],
+  "schema": 1,
+  "searches": [],
+  "sources": [],
+  "state": "active",
+  "title": "Check for open merge holds before landing on local main"
+}

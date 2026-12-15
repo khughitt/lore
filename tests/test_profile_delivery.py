@@ -31,6 +31,20 @@ def test_hook_renders_before_export(delivery):
     assert not list((w.corpus/'src').rglob('__pycache__'))
 
 
+def test_personal_working_document_routes(delivery):
+    source = Path(__file__).resolve().parents[1] / "profiles/personal.md"
+    shutil.copy2(source, delivery.corpus / "profiles/personal.md")
+    rendered = hook(delivery).stdout
+    assert rendered.startswith("profile: personal")
+    assert "working-documents" in rendered
+    assert "Private working documents follow ops working-documents version 1." in rendered
+    assert "docs/process/" in rendered
+    assert "docs/entities/" in rendered
+    assert "docs/notes/" in rendered
+    assert "check-working-docs" in rendered
+    assert "review record" in rendered
+
+
 @pytest.mark.parametrize('payload',['bad-json','null','[]','{}'])
 def test_payload_cwd_falls_back(delivery,payload):
     assert hook(delivery,payload).stdout.startswith('profile: personal')

@@ -427,6 +427,42 @@ it this way:
   does its request say so, and its park names the work that must not land meanwhile.
   The park's next step says who runs it: an agent unattended, or a person who must
   run or attend it; and whether it needs no other agent sessions open on the host.
+- Before asking for quiet time, consider existing evidence, an authorized share of
+  capacity, a snapshot or brief exclusive access to records. Reserve only
+  the phase that needs quiet. Record why, who runs it, session conditions,
+  duration, prior refusals, remaining allowance, the reviewed subject and
+  each phase's inputs and invalidators.
+- For quiet jobs with Git-derived inputs, even frozen images, rehearse the actual
+  launch and resume checks in the pilot before booking. Use isolated test
+  inputs and the same runner revision. Reach the safe boundary before
+  expensive or external work, advance fixture main outside the watched
+  paths and repeat. Frozen and moving jobs must tolerate this advance.
+  A fixed base must stop. Separately change a required input and verify refusal.
+  Record commands, revisions, expected and observed results and reasons.
+  Reuse only unchanged evidence. If unsafe or wrong, fix preparation first.
+  On load refusal park the pilot if incomplete. Host-only jobs can skip Git.
+- Before `tasks start` clears a park, compare the recipe and capture every
+  valid pin's observed tip or its unchanged pinned commit. Missing, invalid
+  or unknown required checks stop execution. Recheck host, allowance and
+  inputs on every resume. Frozen work continues on verified immutable bytes
+  even if a live source change blocks a later landing.
+- For a quiet landing on a moving base, pin the reviewed topic. Watch the change
+  and validation paths on main, including edits later reverted. Build and
+  test a separate candidate from the topic and checked base. Record each
+  attempt before building. Allow at most one authorized rebuild per window,
+  counting restarts and re-parks against the same allowance. Stricter limits
+  win. Check for an already landed result after interruption. To rebuild,
+  re-park the original pins and recipe, verify and reclaim. Stop on lost
+  ownership, refusal, another advance or exhausted allowance. Recheck
+  inputs, topic and destination immediately before a clean fast-forward.
+  Reconcile any race. Never transfer measurements to a different candidate.
+- If a quiet job needs a fixed live base, agree on target, reason, owner and
+  release first. Cover only local main in registered projects with detached
+  records. Follow the Tasks parking skill to name a blocked merge hold in
+  the exact pin. Re-park old exact main bookings before use. Check the
+  hold's tag, blocked status, link to the run and tip at pickup and before
+  each dependent read. Stop on movement or release. Close the hold after
+  the last read or on cancellation, before landing the job.
 - A turn is the work since the user's last message, your subagents' work included; a
   session you launch from the shell (`claude -p`, `codex exec`, a dispatched worker or
   reviewer) is a subagent here, so check before launching one and count its work as
@@ -670,6 +706,12 @@ it this way:
   ownership. A push, a PR, or a merge that changes a live global surface (these global
   instructions, hooks, services) is external under every profile; use the recorded-grant
   exception above, otherwise ask.
+- Immediately before integrating into local main in a registered project
+  with detached records, run `tasks list --project PREFIX --tag merge-hold --json`
+  for that target. Proceed only on a successful complete response with
+  empty tasks and warnings. Make a blocked landing depend on each hold
+  via `tasks dep`. Keep the run independent of its own release. This
+  cooperative check cannot prevent a concurrent Git write.
 - Reviewers inspecting retained evidence read “Inspect retained evidence” in
   `~/.agents/skills/references/retained-item-card.md`.
   Reviewers do not modify reviewed code, input evidence, task records or the ledger,
@@ -723,7 +765,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 3deacb9b5cf3df39) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 3deacb9b5cf3df39. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 3deacb9b5cf3df39 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation e300255871a26928) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation e300255871a26928. For any other checkout, or with no matching block, run `lore context checkout-rules --generation e300255871a26928 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 

@@ -207,6 +207,44 @@
   The park's next step says who runs it: an agent unattended, or a person who must
   run or attend it; and whether it needs no other agent sessions open on the host.
 <!-- rule:2a9504952fac4b83b913f1df27f5453d end -->
+<!-- rule:98820d6e8efd4a1c93c3e988143fadaf begin -->
+- Before asking for quiet time, consider existing evidence, an authorized share of
+  capacity, a snapshot or brief exclusive access to records. Reserve only
+  the phase that needs quiet. Record why, who runs it, session conditions,
+  duration, prior refusals, remaining allowance, the reviewed subject and
+  each phase's inputs and invalidators.
+- For quiet jobs with Git-derived inputs, even frozen images, rehearse the actual
+  launch and resume checks in the pilot before booking. Use isolated test
+  inputs and the same runner revision. Reach the safe boundary before
+  expensive or external work, advance fixture main outside the watched
+  paths and repeat. Frozen and moving jobs must tolerate this advance.
+  A fixed base must stop. Separately change a required input and verify refusal.
+  Record commands, revisions, expected and observed results and reasons.
+  Reuse only unchanged evidence. If unsafe or wrong, fix preparation first.
+  On load refusal park the pilot if incomplete. Host-only jobs can skip Git.
+- Before `tasks start` clears a park, compare the recipe and capture every
+  valid pin's observed tip or its unchanged pinned commit. Missing, invalid
+  or unknown required checks stop execution. Recheck host, allowance and
+  inputs on every resume. Frozen work continues on verified immutable bytes
+  even if a live source change blocks a later landing.
+- For a quiet landing on a moving base, pin the reviewed topic. Watch the change
+  and validation paths on main, including edits later reverted. Build and
+  test a separate candidate from the topic and checked base. Record each
+  attempt before building. Allow at most one authorized rebuild per window,
+  counting restarts and re-parks against the same allowance. Stricter limits
+  win. Check for an already landed result after interruption. To rebuild,
+  re-park the original pins and recipe, verify and reclaim. Stop on lost
+  ownership, refusal, another advance or exhausted allowance. Recheck
+  inputs, topic and destination immediately before a clean fast-forward.
+  Reconcile any race. Never transfer measurements to a different candidate.
+- If a quiet job needs a fixed live base, agree on target, reason, owner and
+  release first. Cover only local main in registered projects with detached
+  records. Follow the Tasks parking skill to name a blocked merge hold in
+  the exact pin. Re-park old exact main bookings before use. Check the
+  hold's tag, blocked status, link to the run and tip at pickup and before
+  each dependent read. Stop on movement or release. Close the hold after
+  the last read or on cancellation, before landing the job.
+<!-- rule:98820d6e8efd4a1c93c3e988143fadaf end -->
 <!-- rule:1f37e3afebdd433a9ccaa2970cde7289 begin -->
 - A turn is the work since the user's last message, your subagents' work included; a
   session you launch from the shell (`claude -p`, `codex exec`, a dispatched worker or
@@ -470,6 +508,14 @@
   instructions, hooks, services) is external under every profile; use the recorded-grant
   exception above, otherwise ask.
 <!-- rule:5a5808d0572f49e49afe103d7569231e end -->
+<!-- rule:1f7b9a1a3dcf42288e0ab04721500766 begin -->
+- Immediately before integrating into local main in a registered project
+  with detached records, run `tasks list --project PREFIX --tag merge-hold --json`
+  for that target. Proceed only on a successful complete response with
+  empty tasks and warnings. Make a blocked landing depend on each hold
+  via `tasks dep`. Keep the run independent of its own release. This
+  cooperative check cannot prevent a concurrent Git write.
+<!-- rule:1f7b9a1a3dcf42288e0ab04721500766 end -->
 <!-- rule:046dfb8c365f454a86390b6b4167e487 begin -->
 - Reviewers inspecting retained evidence read “Inspect retained evidence” in
   `~/.agents/skills/references/retained-item-card.md`.

@@ -32,6 +32,7 @@ to read one of them from anywhere.
 - `nodes` — nodes — A problem-agnostic knowledge substrate: typed markdown nodes
 - `ns` — natural-systems (natural-systems-v2) — Research on structure across representation, observation, scale, and coupling
 - `obs` — obs — Cross-project execution evidence, observability, and historical analysis
+- `ohai` — ohai — Desktop notifications drawn with shaders, for applications and coding agents
 - `ops` — ops — The hub for work spanning projects, and the shared tooling
 - `packs` — packs — Domain packs: distilled knowledge, skills and tools that specialists load
 - `photos` — phone-photos — Copy phone photos locally and upload them during a nightly window

@@ -765,7 +765,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation e300255871a26928) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation e300255871a26928. For any other checkout, or with no matching block, run `lore context checkout-rules --generation e300255871a26928 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 16fd09fa522a8ac2) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 16fd09fa522a8ac2. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 16fd09fa522a8ac2 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -1261,6 +1261,7 @@ to read one of them from anywhere.
 - `nodes` — nodes — A problem-agnostic knowledge substrate: typed markdown nodes
 - `ns` — natural-systems (natural-systems-v2) — Research on structure across representation, observation, scale, and coupling
 - `obs` — obs — Cross-project execution evidence, observability, and historical analysis
+- `ohai` — ohai — Desktop notifications drawn with shaders, for applications and coding agents
 - `ops` — ops — The hub for work spanning projects, and the shared tooling
 - `packs` — packs — Domain packs: distilled knowledge, skills and tools that specialists load
 - `photos` — phone-photos — Copy phone photos locally and upload them during a nightly window

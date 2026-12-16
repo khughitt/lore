@@ -6,6 +6,7 @@
 # --- Worktrees
 
 [rule.3278f93fcc9342819ee39d1bc5ba318f]  # Isolated worktrees and setup
+reviewed = "4c44f4521c8b17640c26c657b2a536d49c65e8545eb7f8ed589c6b39bc2b2575"
 governs = ["worktree-lifecycle"]
 by = "first-edit"
 note = "worktree-lifecycle here means the whole worktree setup an actor may be spared: creating it, hydrating it, reporting a missing setup route, preparing its baseline, and removing it; band's launcher does all of these before its worker starts. The obligation to change code only inside a worktree is met by the launcher placing the worker in one."
@@ -229,6 +230,7 @@ note = "\"When a target or reviewed repository's root AGENTS.md cites a code gui
 rule_sha256 = "aac4d32729b440411c74e34f9d9c15b63bb3d0c1f5d85536074fed28a9d23e63"
 
 [rule.48ef50fb32d24e7fa13b92a69affc29b]  # Full-suite route
+reviewed = "10e1ac37803f2783f04f51f8f57652c3cf7786011fee415d8eaf751df9985ce5"
 any = [
   { when = [{ fact = "target.test_policy", in = ["broad"] }] },
   { when = [{ fact = "actor.harness", not_in = ["claude-code"] }] },

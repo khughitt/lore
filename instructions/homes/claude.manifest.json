@@ -3,9 +3,9 @@
   "home": "claude",
   "inputs": {
     "home_context": "10e32da914da3be2404949e6ec939e81df3135b7451db9905fcd44e0e2ea43eb",
-    "artifact": "732abd6b91d50df15b289c2c97617672a4e2c953ccc9b73569c14565e748f022",
-    "manifest": "469d620f53ee78a6d86cc191ffa40c15f5e948347b2717ed44466375e32b215e",
-    "applicability": "b0ff823d7af1222168d57ad438f70631f4be59a0daef210b07e99c3adaac86c2"
+    "artifact": "1a4d4c564c0aff762dd03cf04905df7ef10494f2106a2d2a92b28e343937772d",
+    "manifest": "809ac85cdc6e07a76d1c42b7262658f2cb0f64a32471f962b076f91c969a73fe",
+    "applicability": "b9f04f28f7ad86b2d8197527c3d0f26b2c6504f5c5501b83e4f29c2a4af540af"
   },
   "routed": [
     {
@@ -22,7 +22,7 @@
     },
     {
       "id": "rule:48ef50fb32d24e7fa13b92a69affc29b",
-      "sha256": "497ad91fafc7f08460f41bea3fe901461eaeb57c43260259e0bdd2bc63d7ed25"
+      "sha256": "7f6f0eff7d8507ab52d3aafc06b743e3cf550c4c835efdb08c82b4e1cfe03f12"
     },
     {
       "id": "rule:da431a1b3ac14c21800cb5488031d7e8",
@@ -40,8 +40,8 @@
     }
   ],
   "home_file": {
-    "sha256": "416df8ea9536c37ff6c2dee87fa3ba154044216b5bdfc784fcb5bb22b0f0c44b",
-    "bytes": 105690
+    "sha256": "f9ec6b9bdb9cf50e1aefada11f1d0006f9ebbfec98e97391f570e79e42039264",
+    "bytes": 106855
   },
-  "generation": "c90c976b25611a8e"
+  "generation": "153445fd504d1d0e"
 }

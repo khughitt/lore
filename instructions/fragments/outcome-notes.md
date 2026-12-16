@@ -46,9 +46,13 @@ in this form.
   spec and plan rounds, and on a flow task a person's rulings on findings go through
   `~/.agents/bin/review decide`, never a hand-written round. On a task outside flow,
   a human review is written by hand in this shape, numbered after the artifact's last
-  round in `~/.agents/bin/review show <task>`. This shape measures only spec, plan
-  and implementation reviews; record a review of any other artifact (a scope brief
-  or research note) as a plain task note that does not begin with `review:`.
+  round in `~/.agents/bin/review show <task>`. The user's approval of a spec or plan is
+  a human review, conditional or not: outside flow, the session that receives it writes
+  it as a round of its own with `verdict: accept`, counting any conditions in `findings`
+  (`findings: condition 2`). When it follows a peer's `revise`, the peer's round stays
+  as recorded. Never repeat by hand a round a flow gate wrote. This shape measures only
+  spec, plan and implementation reviews; record a review of any other artifact (a scope
+  brief or research note) as a plain task note that does not begin with `review:`.
 <!-- rule:f8ca50a059d941f2a8ee677a59d71f7c end -->
 <!-- rule:86172e9df3bc47369bde0a298b8a292a begin -->
 - When you file a task because work closed as `done` fell short, changed, or grew,

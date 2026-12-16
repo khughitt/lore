@@ -6,11 +6,10 @@
 # --- Worktrees
 
 [rule.3278f93fcc9342819ee39d1bc5ba318f]  # Isolated worktrees and setup
-reviewed = "5b805a131ef80a38e683b11bf1aece2821616bc98e6ab7ba2a2e3f651615cd8d"
 governs = ["worktree-lifecycle"]
 by = "first-edit"
 note = "worktree-lifecycle here means the whole worktree setup an actor may be spared: creating it, hydrating it, reporting a missing setup route, preparing its baseline, and removing it; band's launcher does all of these before its worker starts. The obligation to change code only inside a worktree is met by the launcher placing the worker in one."
-rule_sha256 = "9b96b98296f8fa2d9a579a816c372958586ffb6d5b32630cb3513e8370b2f921"
+rule_sha256 = "f3328937dcf68ecd54e4cc09c69795a256fe6f95a9d5bd017c28f40f67b5333b"
 
 [rule.813cfae03116426f9b5da22b5af1cf83]  # Preserve ignored files before removal
 reviewed = "29123f06794d4cd3b7f00aa682ce0526533627111d4be49b5fabca62856a5008"
@@ -165,7 +164,7 @@ rule_sha256 = "2414256015586fa85b15e2c0cbf2257c6db0e1a3406ce808fa1d5104f9cf17de"
 [rule.c7901a4e3f4f4928be74629fa3ac5f1c]  # Persistent service approval
 governs = ["host-services"]
 note = "A process meant to outlive the session."
-rule_sha256 = "1bacaca09a4daf948f29753f2bb7def2385eab4410ffbc112122b35782720c23"
+rule_sha256 = "6c9d14f84537eece31cf5f94502ef31e7e2efc38e3ae63d5032ad7d1ad1c4ec1"
 
 [rule.0c5fc9cf30154db6b11fb7f73662249a]  # Live desktop permission
 governs = ["desktop"]
@@ -230,13 +229,12 @@ note = "\"When a target or reviewed repository's root AGENTS.md cites a code gui
 rule_sha256 = "aac4d32729b440411c74e34f9d9c15b63bb3d0c1f5d85536074fed28a9d23e63"
 
 [rule.48ef50fb32d24e7fa13b92a69affc29b]  # Full-suite route
-reviewed = "bb6fd5c316bcc00d0a98c8ddde0830b8488ecf0585da21225b2a250e2509f5d9"
 any = [
   { when = [{ fact = "target.test_policy", in = ["broad"] }] },
   { when = [{ fact = "actor.harness", not_in = ["claude-code"] }] },
 ]
 note = "\"Under effective broad policy\"."
-rule_sha256 = "497ad91fafc7f08460f41bea3fe901461eaeb57c43260259e0bdd2bc63d7ed25"
+rule_sha256 = "7f6f0eff7d8507ab52d3aafc06b743e3cf550c4c835efdb08c82b4e1cfe03f12"
 
 [rule.da431a1b3ac14c21800cb5488031d7e8]  # Use the test front door
 reviewed = "11fd656736bd565abcd9b276680fff38f1d3c4553abcbb1817e4bb7bcc573b4a"

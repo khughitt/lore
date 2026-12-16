@@ -1020,8 +1020,12 @@ it this way:
   variables. For a runner that ignores those variables (such as `vitest`, `jest` or
   `make`), pass its worker flag from `$OPS_WORKERS` inside a quoted shell (`host-budget
   run -- sh -c '<cmd> --maxWorkers="$OPS_WORKERS"'` or `-j "$OPS_WORKERS"`) unless the
-  project config already sets a tighter cap or serial execution; never set
-  `VITEST_MAX_WORKERS` as a generic cap (Vitest 5 overwrites explicit project
+  project config already sets a tighter cap or serial execution. When passing
+  `--maxWorkers="$OPS_WORKERS"` to a runner whose default worker minimum can exceed
+  `$OPS_WORKERS` (such as Vitest 2, where `--maxWorkers` alone fails with
+  `options.minThreads and options.maxThreads must not conflict`), also pass
+  `--minWorkers=1` — not on Vitest 4+ or `jest`, which do not accept `--minWorkers`.
+  Never set `VITEST_MAX_WORKERS` as a generic cap (Vitest 5 overwrites explicit project
   `maxWorkers` and `fileParallelism: false`).
 - A test that starts a subprocess passes it an environment built key by key: `PATH`,
   `HOME` pointed at a temporary directory the test owns, and each other variable the

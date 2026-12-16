@@ -60,7 +60,7 @@
   there is no recipe) only when the hooks are not installed, when the fast check does
   not cover the affected behavior, or when you are asked to. The baseline the Git rule
   requires (at a new worktree's creation, or at execution's Setup for planned work) is
-  a scheduled exception and runs the full suite.
+  a scheduled exception and runs the full-suite route the Git rule names.
 <!-- rule:48ef50fb32d24e7fa13b92a69affc29b end -->
 <!-- rule:da431a1b3ac14c21800cb5488031d7e8 begin -->
 - In a project with the test front door (a justfile with `test-fast`), never call a test

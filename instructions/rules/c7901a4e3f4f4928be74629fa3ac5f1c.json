@@ -463,6 +463,61 @@
       "locator": null,
       "sha256": "1bacaca09a4daf948f29753f2bb7def2385eab4410ffbc112122b35782720c23",
       "text": "- A process meant to outlive the session needs the user's approval at that moment (a\n  persistent service is a host change), then starts as a transient user service:\n  `systemd-run --user --unit=<name> --service-type=exec --working-directory=<dir>\n  [-E VAR=value] <cmd>`, once `systemctl --user` answers and, for a launch over ssh,\n  lingering is on (`loginctl show-user <user> -p Linger`; enabling it is the user's\n  decision). When a check fails, report which one and launch nothing; `setsid` and\n  `nohup` are no fallback. Its return means started, not ready, so a bounded readiness\n  check (its port, a health command) follows, and the report names the unit,\n  `journalctl --user -u <name>` and `systemctl --user stop <name>`. Neither `setsid`,\n  which leaves the process in the terminal's scope, nor `systemd-run --scope`, which\n  runs it as systemd-run's own child with the caller's environment and blocks until it\n  exits, is a service launch. A server that a later step of this session drives stays\n  under the cleanup bullet above.\n"
+    },
+    {
+      "clauses": [
+        {
+          "id": "clause:562857a6b5de44cba4adeaaf9ad09508",
+          "offset": 0,
+          "overlaps": [],
+          "parent_sha256": "6c9d14f84537eece31cf5f94502ef31e7e2efc38e3ae63d5032ad7d1ad1c4ec1",
+          "sha256": "0823bdcc1c8ddb581e0d48829fdc1d5acda49f6b06d4f543a0d7bacbcb823892",
+          "text": "- A process meant to outlive the session needs the user's approval at that moment (a\n  persistent service is a host change), then starts as a transient user service:\n  "
+        },
+        {
+          "id": "clause:bb8d8d4452b54f4db90fa7911bc9939b",
+          "offset": 168,
+          "overlaps": [],
+          "parent_sha256": "6c9d14f84537eece31cf5f94502ef31e7e2efc38e3ae63d5032ad7d1ad1c4ec1",
+          "sha256": "3d70774deb42f40deb80c9aedc09c946a38067cc64a48a8810879663bf38aaf4",
+          "text": "`systemd-run --user --unit=<name> --service-type=exec --working-directory=<dir>\n  [-E VAR=value] <cmd>`, once `systemctl --user` answers and, for a launch over ssh,\n  lingering is on (`loginctl show-user <user> -p Linger`; enabling it is the user's\n  decision). "
+        },
+        {
+          "id": "clause:9432642395a94804bbd4e87ff4132a53",
+          "offset": 430,
+          "overlaps": [],
+          "parent_sha256": "6c9d14f84537eece31cf5f94502ef31e7e2efc38e3ae63d5032ad7d1ad1c4ec1",
+          "sha256": "cc1dd36becc36dae7130b3d2076a85a6a77e72419afe4a0588ca248a0178ead6",
+          "text": "When a precondition fails, report which one and launch nothing; `setsid` and\n  `nohup` are no fallback. "
+        },
+        {
+          "id": "clause:34641865228b4d7fa91055291b04e4ba",
+          "offset": 534,
+          "overlaps": [],
+          "parent_sha256": "6c9d14f84537eece31cf5f94502ef31e7e2efc38e3ae63d5032ad7d1ad1c4ec1",
+          "sha256": "1adfef7caeb1d4a0d3e2536cbb03a46a95b09ae71af0ca7d27daa06df5bf51c3",
+          "text": "Its return means started, not ready, so a bounded readiness\n  check (its port, a health command) follows; if that fails, stop the unit and report\n  what its journal shows. Otherwise the report names the unit,\n  `journalctl --user -u <name>` and `systemctl --user stop <name>`. "
+        },
+        {
+          "id": "clause:21f507f65bbd4a81b4b53f1fbd14fff5",
+          "offset": 811,
+          "overlaps": [],
+          "parent_sha256": "6c9d14f84537eece31cf5f94502ef31e7e2efc38e3ae63d5032ad7d1ad1c4ec1",
+          "sha256": "6ff60635920146954bac97a1893d0c9c111b2aaa65471ba15b299eb98d4adb48",
+          "text": "Neither `setsid`,\n  which leaves the process in the terminal's scope, nor `systemd-run --scope`, which\n  runs it as systemd-run's own child with the caller's environment and blocks until it\n  exits, is a service launch. "
+        },
+        {
+          "id": "clause:f7040a6c7d7b43b8a50eb13e27c92607",
+          "offset": 1031,
+          "overlaps": [],
+          "parent_sha256": "6c9d14f84537eece31cf5f94502ef31e7e2efc38e3ae63d5032ad7d1ad1c4ec1",
+          "sha256": "f165d9ecb60a1affa96087203208b49d35257a03b497bcd3f4702310a8365bf1",
+          "text": "A server that a later step of this session drives stays\n  under the cleanup bullet above.\n"
+        }
+      ],
+      "locator": null,
+      "sha256": "6c9d14f84537eece31cf5f94502ef31e7e2efc38e3ae63d5032ad7d1ad1c4ec1",
+      "text": "- A process meant to outlive the session needs the user's approval at that moment (a\n  persistent service is a host change), then starts as a transient user service:\n  `systemd-run --user --unit=<name> --service-type=exec --working-directory=<dir>\n  [-E VAR=value] <cmd>`, once `systemctl --user` answers and, for a launch over ssh,\n  lingering is on (`loginctl show-user <user> -p Linger`; enabling it is the user's\n  decision). When a precondition fails, report which one and launch nothing; `setsid` and\n  `nohup` are no fallback. Its return means started, not ready, so a bounded readiness\n  check (its port, a health command) follows; if that fails, stop the unit and report\n  what its journal shows. Otherwise the report names the unit,\n  `journalctl --user -u <name>` and `systemctl --user stop <name>`. Neither `setsid`,\n  which leaves the process in the terminal's scope, nor `systemd-run --scope`, which\n  runs it as systemd-run's own child with the caller's environment and blocks until it\n  exits, is a service launch. A server that a later step of this session drives stays\n  under the cleanup bullet above.\n"
     }
   ],
   "schema": 1,

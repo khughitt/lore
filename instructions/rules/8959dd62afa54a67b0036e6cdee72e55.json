@@ -594,6 +594,76 @@
       },
       "sha256": "009a0f487e00fa3fb6962781eaaa109e842c20535fbb209a519bcca6b7f6f0e9",
       "text": "- A test, fixture or scratch script that runs git keeps it off the host's real config\n  and repositories. Overriding `HOME` alone is not enough: with `XDG_CONFIG_HOME`\n  still exported and no `~/.gitconfig` in the new `HOME`, `git config --global` writes\n  to an existing `$XDG_CONFIG_HOME/git/config`, the user's real one. Set\n  `GIT_CONFIG_GLOBAL` to a temporary file (or `/dev/null`, with `GIT_AUTHOR_*` and\n  `GIT_COMMITTER_*` set) plus `GIT_CONFIG_NOSYSTEM=1`, or override `XDG_CONFIG_HOME`\n  along with `HOME`, and prefer `git -c key=value` to `git config --global`. A git\n  hook can export `GIT_DIR`, `GIT_INDEX_FILE` and `GIT_WORK_TREE`, which win over\n  `git -C <dir>`: unset every inherited `GIT_*` variable before building a fixture,\n  and before its first write assert both that `git rev-parse --show-toplevel` is the\n  fixture directory and that `git rev-parse --absolute-git-dir` lies inside it (with\n  only `GIT_DIR` set, the top level reads as the current directory while writes still\n  reach the real repository).\n"
+    },
+    {
+      "clauses": [
+        {
+          "id": "clause:fb77edae2d584c87b77c032c7b3bb137",
+          "offset": 2,
+          "overlaps": [],
+          "parent_sha256": "ee2931b2f934f9ef7612fdde5c46b99e2921d48a4e404f0a5d0421bea11df740",
+          "sha256": "c109cbaa9551a4f32681ec87f1a2fdaa75be432b248c19830f11c3b2e8934521",
+          "text": "A test, fixture or scratch script that runs git in a repository it creates keeps it\n  off the host's real config and repositories. Overriding `HOME` alone is not enough:\n  with `XDG_CONFIG_HOME` still exported and no `~/.gitconfig` in the new `HOME`,\n  `git config --global` writes to an existing `$XDG_CONFIG_HOME/git/config`, the user's\n  real one. Set\n  `GIT_CONFIG_GLOBAL` to a temporary file (or `/dev/null`, with `GIT_AUTHOR_*` and\n  `GIT_COMMITTER_*` set) plus `GIT_CONFIG_NOSYSTEM=1`, or override `XDG_CONFIG_HOME`\n  along with `HOME`, and prefer `git -c key=value` to `git config --global`."
+        },
+        {
+          "id": "clause:d752936de8fb43e5aeb01766ef9447bd",
+          "offset": 602,
+          "overlaps": [
+            "clause:6b82172a0ed341bc9113515f489de650"
+          ],
+          "parent_sha256": "ee2931b2f934f9ef7612fdde5c46b99e2921d48a4e404f0a5d0421bea11df740",
+          "sha256": "c975fdff482e7ae3ce9a95d94bc63fc3d2b21a676c25904b873ee225e262fe05",
+          "text": "A git\n  hook can export `GIT_DIR`, `GIT_INDEX_FILE` and `GIT_WORK_TREE`, which win over\n  `git -C <dir>`: unset every inherited `GIT_*` variable before building a fixture,\n  and before its first write assert that `git rev-parse --show-toplevel` is the fixture\n  directory and that `git rev-parse --absolute-git-dir` and\n  `git rev-parse --path-format=absolute --git-path index` both lie inside it (with only\n  `GIT_DIR` set, the top level reads as the current directory while writes still reach\n  the real repository; with only `GIT_INDEX_FILE` set, the first two read as the fixture\n  while staging writes the other index)."
+        },
+        {
+          "id": "clause:6b82172a0ed341bc9113515f489de650",
+          "offset": 864,
+          "overlaps": [
+            "clause:d752936de8fb43e5aeb01766ef9447bd"
+          ],
+          "parent_sha256": "ee2931b2f934f9ef7612fdde5c46b99e2921d48a4e404f0a5d0421bea11df740",
+          "sha256": "145ea973a7790e48ba0ab31db07b6921f8f39cf0adfd7d8b92c5feb648f8aba0",
+          "text": "directory and that `git rev-parse --absolute-git-dir` and\n  `git rev-parse --path-format=absolute --git-path index` both lie inside it (with only\n  `GIT_DIR` set, the top level reads as the current directory while writes still reach\n  the real repository; with only `GIT_INDEX_FILE` set, the first two read as the fixture\n  while staging writes the other index)."
+        }
+      ],
+      "locator": null,
+      "sha256": "ee2931b2f934f9ef7612fdde5c46b99e2921d48a4e404f0a5d0421bea11df740",
+      "text": "- A test, fixture or scratch script that runs git in a repository it creates keeps it\n  off the host's real config and repositories. Overriding `HOME` alone is not enough:\n  with `XDG_CONFIG_HOME` still exported and no `~/.gitconfig` in the new `HOME`,\n  `git config --global` writes to an existing `$XDG_CONFIG_HOME/git/config`, the user's\n  real one. Set\n  `GIT_CONFIG_GLOBAL` to a temporary file (or `/dev/null`, with `GIT_AUTHOR_*` and\n  `GIT_COMMITTER_*` set) plus `GIT_CONFIG_NOSYSTEM=1`, or override `XDG_CONFIG_HOME`\n  along with `HOME`, and prefer `git -c key=value` to `git config --global`. A git\n  hook can export `GIT_DIR`, `GIT_INDEX_FILE` and `GIT_WORK_TREE`, which win over\n  `git -C <dir>`: unset every inherited `GIT_*` variable before building a fixture,\n  and before its first write assert that `git rev-parse --show-toplevel` is the fixture\n  directory and that `git rev-parse --absolute-git-dir` and\n  `git rev-parse --path-format=absolute --git-path index` both lie inside it (with only\n  `GIT_DIR` set, the top level reads as the current directory while writes still reach\n  the real repository; with only `GIT_INDEX_FILE` set, the first two read as the fixture\n  while staging writes the other index). This isolation is only for repositories the\n  script creates. A command that writes a real one (a merge, commit, fetch or\n  maintenance in a checkout or a records repository) keeps the host's global and system\n  git config: override none of `HOME`, `XDG_CONFIG_HOME`, `GIT_CONFIG_GLOBAL` and\n  `GIT_CONFIG_NOSYSTEM` for it, and pass any extra setting as `git -c key=value`. Host\n  safety settings, such as a synced tree's ref-packing policy, live only in that config.\n"
+    },
+    {
+      "clauses": [
+        {
+          "id": "clause:fb77edae2d584c87b77c032c7b3bb137",
+          "offset": 2,
+          "overlaps": [],
+          "parent_sha256": "6285c0ef86be1ccc491e950301c7eef2995177dbfae6d5fd29f424f1590f748f",
+          "sha256": "8577a775f5e7c1c9484a79b774de2d55783d0d4fd1013c4cd2c8011c8df43dbc",
+          "text": "A test, fixture or scratch script that runs git keeps it off the host's real config\n  and repositories. Overriding `HOME` alone is not enough: with `XDG_CONFIG_HOME`\n  still exported and no `~/.gitconfig` in the new `HOME`, `git config --global` writes\n  to an existing `$XDG_CONFIG_HOME/git/config`, the user's real one. Set\n  `GIT_CONFIG_GLOBAL` to a temporary file (or `/dev/null`, with `GIT_AUTHOR_*` and\n  `GIT_COMMITTER_*` set) plus `GIT_CONFIG_NOSYSTEM=1`, or override `XDG_CONFIG_HOME`\n  along with `HOME`, and prefer `git -c key=value` to `git config --global`."
+        },
+        {
+          "id": "clause:d752936de8fb43e5aeb01766ef9447bd",
+          "offset": 573,
+          "overlaps": [
+            "clause:6b82172a0ed341bc9113515f489de650"
+          ],
+          "parent_sha256": "6285c0ef86be1ccc491e950301c7eef2995177dbfae6d5fd29f424f1590f748f",
+          "sha256": "c975fdff482e7ae3ce9a95d94bc63fc3d2b21a676c25904b873ee225e262fe05",
+          "text": "A git\n  hook can export `GIT_DIR`, `GIT_INDEX_FILE` and `GIT_WORK_TREE`, which win over\n  `git -C <dir>`: unset every inherited `GIT_*` variable before building a fixture,\n  and before its first write assert that `git rev-parse --show-toplevel` is the fixture\n  directory and that `git rev-parse --absolute-git-dir` and\n  `git rev-parse --path-format=absolute --git-path index` both lie inside it (with only\n  `GIT_DIR` set, the top level reads as the current directory while writes still reach\n  the real repository; with only `GIT_INDEX_FILE` set, the first two read as the fixture\n  while staging writes the other index)."
+        },
+        {
+          "id": "clause:6b82172a0ed341bc9113515f489de650",
+          "offset": 835,
+          "overlaps": [
+            "clause:d752936de8fb43e5aeb01766ef9447bd"
+          ],
+          "parent_sha256": "6285c0ef86be1ccc491e950301c7eef2995177dbfae6d5fd29f424f1590f748f",
+          "sha256": "145ea973a7790e48ba0ab31db07b6921f8f39cf0adfd7d8b92c5feb648f8aba0",
+          "text": "directory and that `git rev-parse --absolute-git-dir` and\n  `git rev-parse --path-format=absolute --git-path index` both lie inside it (with only\n  `GIT_DIR` set, the top level reads as the current directory while writes still reach\n  the real repository; with only `GIT_INDEX_FILE` set, the first two read as the fixture\n  while staging writes the other index)."
+        }
+      ],
+      "locator": null,
+      "sha256": "6285c0ef86be1ccc491e950301c7eef2995177dbfae6d5fd29f424f1590f748f",
+      "text": "- A test, fixture or scratch script that runs git keeps it off the host's real config\n  and repositories. Overriding `HOME` alone is not enough: with `XDG_CONFIG_HOME`\n  still exported and no `~/.gitconfig` in the new `HOME`, `git config --global` writes\n  to an existing `$XDG_CONFIG_HOME/git/config`, the user's real one. Set\n  `GIT_CONFIG_GLOBAL` to a temporary file (or `/dev/null`, with `GIT_AUTHOR_*` and\n  `GIT_COMMITTER_*` set) plus `GIT_CONFIG_NOSYSTEM=1`, or override `XDG_CONFIG_HOME`\n  along with `HOME`, and prefer `git -c key=value` to `git config --global`. A git\n  hook can export `GIT_DIR`, `GIT_INDEX_FILE` and `GIT_WORK_TREE`, which win over\n  `git -C <dir>`: unset every inherited `GIT_*` variable before building a fixture,\n  and before its first write assert that `git rev-parse --show-toplevel` is the fixture\n  directory and that `git rev-parse --absolute-git-dir` and\n  `git rev-parse --path-format=absolute --git-path index` both lie inside it (with only\n  `GIT_DIR` set, the top level reads as the current directory while writes still reach\n  the real repository; with only `GIT_INDEX_FILE` set, the first two read as the fixture\n  while staging writes the other index). The exception is a script whose purpose is to\n  write a real repository (a merge, commit, fetch or maintenance in a checkout or a\n  records repository): for those commands keep the host's global and system git config,\n  overriding none of `HOME`, `XDG_CONFIG_HOME`, `GIT_CONFIG_GLOBAL` and\n  `GIT_CONFIG_NOSYSTEM`, and pass any extra setting as `git -c key=value`. Host safety\n  settings, such as a synced tree's ref-packing policy, live only in that config. Such a\n  script still unsets an inherited `GIT_DIR`, `GIT_INDEX_FILE` and `GIT_WORK_TREE` when\n  it writes a repository other than the one whose hook launched it.\n"
     }
   ],
   "schema": 1,

@@ -24,9 +24,10 @@
   `systemd-run --user --unit=<name> --service-type=exec --working-directory=<dir>
   [-E VAR=value] <cmd>`, once `systemctl --user` answers and, for a launch over ssh,
   lingering is on (`loginctl show-user <user> -p Linger`; enabling it is the user's
-  decision). When a check fails, report which one and launch nothing; `setsid` and
+  decision). When a precondition fails, report which one and launch nothing; `setsid` and
   `nohup` are no fallback. Its return means started, not ready, so a bounded readiness
-  check (its port, a health command) follows, and the report names the unit,
+  check (its port, a health command) follows; if that fails, stop the unit and report
+  what its journal shows. Otherwise the report names the unit,
   `journalctl --user -u <name>` and `systemctl --user stop <name>`. Neither `setsid`,
   which leaves the process in the terminal's scope, nor `systemd-run --scope`, which
   runs it as systemd-run's own child with the caller's environment and blocks until it

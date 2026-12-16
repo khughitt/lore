@@ -248,13 +248,12 @@ note = "\"In a project with the test front door (a justfile with test-fast)\"."
 rule_sha256 = "84c400f1f675a17cd529a87a5c5c80b051ef6b8e6f63f9eb61319ea26da289b6"
 
 [rule.6d4b70ba6bee49de980520cbdeab198e]  # Cap local test and build fan-out with host-budget
-reviewed = "7d34861f5f4e788311c1d2613c72c94e33560749bba96fae694c6fa9397d2083"
 any = [
   { when = [{ fact = "host.host_budget", eq = true }] },
   { when = [{ fact = "actor.harness", not_in = ["claude-code"] }] },
 ]
 note = "\"Where host-budget is installed\"."
-rule_sha256 = "fc6893129d550b7b24a709f1d2479f15376432193e4874ac6ffd8d39eea56072"
+rule_sha256 = "06e92574d6cb915d799a8381aa094bc99c0fd4d6fecfd085ce3bf1da88b28ef5"
 
 # --- Actor mechanics
 

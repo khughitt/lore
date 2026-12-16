@@ -13,11 +13,10 @@
 - A live test of a worktree's code runs it by explicit path (`.worktrees/<name>/bin/<tool>`) or an environment override, never by repointing a shared launcher, symlink, service unit, or config include on the host at the worktree. When a host pointer must be repointed, record it in a task note at that moment (what, from, to, how to restore) and restore it before `tasks park` or `tasks done`; while it stands, the park note names it. Before removing a worktree, check that no host pointer resolves into it (`readlink -f` over `~/bin/*`, `~/.local/bin/*`, user systemd units, known config includes) and refuse while one does. A rollout that hands live state to another project's tool checks where that tool resolves on `PATH` first, rather than assuming the main checkout.
 <!-- rule:269303f01843402aa6eb86399b53c47a end -->
 <!-- rule:8959dd62afa54a67b0036e6cdee72e55 begin -->
-- A test, fixture or scratch script that runs git in a repository it creates keeps it
-  off the host's real config and repositories. Overriding `HOME` alone is not enough:
-  with `XDG_CONFIG_HOME` still exported and no `~/.gitconfig` in the new `HOME`,
-  `git config --global` writes to an existing `$XDG_CONFIG_HOME/git/config`, the user's
-  real one. Set
+- A test, fixture or scratch script that runs git keeps it off the host's real config
+  and repositories. Overriding `HOME` alone is not enough: with `XDG_CONFIG_HOME`
+  still exported and no `~/.gitconfig` in the new `HOME`, `git config --global` writes
+  to an existing `$XDG_CONFIG_HOME/git/config`, the user's real one. Set
   `GIT_CONFIG_GLOBAL` to a temporary file (or `/dev/null`, with `GIT_AUTHOR_*` and
   `GIT_COMMITTER_*` set) plus `GIT_CONFIG_NOSYSTEM=1`, or override `XDG_CONFIG_HOME`
   along with `HOME`, and prefer `git -c key=value` to `git config --global`. A git
@@ -28,12 +27,14 @@
   `git rev-parse --path-format=absolute --git-path index` both lie inside it (with only
   `GIT_DIR` set, the top level reads as the current directory while writes still reach
   the real repository; with only `GIT_INDEX_FILE` set, the first two read as the fixture
-  while staging writes the other index). This isolation is only for repositories the
-  script creates. A command that writes a real one (a merge, commit, fetch or
-  maintenance in a checkout or a records repository) keeps the host's global and system
-  git config: override none of `HOME`, `XDG_CONFIG_HOME`, `GIT_CONFIG_GLOBAL` and
-  `GIT_CONFIG_NOSYSTEM` for it, and pass any extra setting as `git -c key=value`. Host
-  safety settings, such as a synced tree's ref-packing policy, live only in that config.
+  while staging writes the other index). The exception is a script whose purpose is to
+  write a real repository (a merge, commit, fetch or maintenance in a checkout or a
+  records repository): for those commands keep the host's global and system git config,
+  overriding none of `HOME`, `XDG_CONFIG_HOME`, `GIT_CONFIG_GLOBAL` and
+  `GIT_CONFIG_NOSYSTEM`, and pass any extra setting as `git -c key=value`. Host safety
+  settings, such as a synced tree's ref-packing policy, live only in that config. Such a
+  script still unsets an inherited `GIT_DIR`, `GIT_INDEX_FILE` and `GIT_WORK_TREE` when
+  it writes a repository other than the one whose hook launched it.
 <!-- rule:8959dd62afa54a67b0036e6cdee72e55 end -->
 <!-- rule:813cfae03116426f9b5da22b5af1cf83 begin -->
 - Plain `git worktree remove` deletes ignored files without `--force`. Before any

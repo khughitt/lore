@@ -178,7 +178,7 @@ Permitted edits follow in the separate edit phase (§4).
 ## 3. The rubric
 
 Each criterion names its evidence and the verdicts it can produce. Verdicts are the ones
-`curate` uses: `keep` (nothing to change), `refined` (edited in the pass; meaning
+`curate-tasks` uses: `keep` (nothing to change), `refined` (edited in the pass; meaning
 unchanged or a fact corrected), `stale` (the text contradicts the tree or its own
 authority, or omits an orientation its reader needs, criterion 8; proposal in the note),
 `decision` (a choice the human owns; proposal in the note). A `refined` edit the pass may

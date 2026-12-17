@@ -9,6 +9,6 @@ layout_allowed = [
   "instructions/rules/3278f93fcc9342819ee39d1bc5ba318f.json",
 
   # Immutable assembly references, checked against historical Git blobs and hashes.
-  "tools/fixtures/instruction-assembly/baseline.md",
-  "tools/fixtures/instruction-assembly/initial.md",
+  "tests/fixtures/instruction-assembly/baseline.md",
+  "tests/fixtures/instruction-assembly/initial.md",
 ]

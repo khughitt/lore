@@ -256,7 +256,7 @@ def test_add_rule_refuses_record_directory_symlink(world):
 def test_git_pilot_claim_boundaries(world):
     module = load_assembler(world)
     r = clause_record(module)
-    pilot = json.loads((ROOT / 'tools/fixtures/rule-provenance/historical-excerpt.json').read_bytes())
+    pilot = json.loads((ROOT / 'tests/fixtures/rule-provenance/historical-excerpt.json').read_bytes())
     r['events'], r['sources'] = pilot['events'], pilot['sources']
     event = r['events'][0]
     event['subject']['id'] = r['revisions'][0]['clauses'][0]['id']
@@ -295,7 +295,7 @@ def test_git_pilot_authoring_workflow(world):
     rid = re.search(rb'rule:[0-9a-f]{32}', result.stdout)[0].decode()
     path = world.root / module.record_path(rid); r = json.loads(path.read_bytes())
     r['impact'] = dict(tier='low', categories=['style'], reason='Fixture standing style preference.')
-    adopted = json.loads((ROOT / 'tools/fixtures/rule-provenance/reaffirmed.json').read_bytes())
+    adopted = json.loads((ROOT / 'tests/fixtures/rule-provenance/reaffirmed.json').read_bytes())
     r['sources'], r['events'] = adopted['sources'], adopted['events']
     subject = dict(binding='revision', id=rid, sha256=r['revisions'][0]['sha256'])
     r['events'][0]['subject'] = subject; r['events'][0]['claim']['adoption']['target'] = subject

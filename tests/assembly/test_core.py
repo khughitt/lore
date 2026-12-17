@@ -215,7 +215,7 @@ def test_historical_reference_fixtures_match_independent_git_blobs():
     for name, object_id, expected in [
         ('baseline.md', '5297be329c58bc758b20c48a504a87887be5470a', '66f5ae3d32e218ac3688969171179501ecdcc253e4d9a01f48c05ddb04350642'),
         ('initial.md', '08bd5862dcd0fa47000dac7f13e8617875f99586', '2729ca9ae116c50501a65764af73b4729498df283407f8b6a5a5e98e15cc2760')]:
-        fixture = (ROOT / 'tools/fixtures/instruction-assembly' / name).read_bytes()
+        fixture = (ROOT / 'tests/fixtures/instruction-assembly' / name).read_bytes()
         assert fixture == git(ROOT, 'cat-file', 'blob', object_id)
         assert hashlib.sha256(fixture).hexdigest() == expected
 
@@ -924,6 +924,8 @@ def test_pinned_proofs_survive_current_policy_renderer_and_internal_api_change(w
                               '        raise ValueError("current production validation must not run")\n')
     script.write_text(changed)
     change_evidence(world, revision='0' * 40)
+    (world.root / 'scripts/instruction-assembly-proof-driver.py').write_text('raise RuntimeError("current driver must not run")\n')
+    (world.root / 'tools').mkdir(exist_ok=True)
     (world.root / 'tools/instruction-assembly-proof-driver.py').write_text('raise RuntimeError("current driver must not run")\n')
     (world.config.parent / 'resolver.json').write_text('{}')  # the live resolver must not be read
     assert invoke(world, 'verify-baseline', *args).returncode == 0
@@ -984,6 +986,7 @@ def test_deployed_recipes_ignore_stale_preparation_environment(world):
     shutil.copy(ROOT / 'bin/skill-sizes.py', world.root / 'bin/skill-sizes.py')
     (world.root / 'hooks').mkdir(exist_ok=True)
     shutil.copy(ROOT / 'hooks/claude-profile', world.root / 'hooks/claude-profile')  # check_cmd compiles it
+    (world.root / 'tools').mkdir(exist_ok=True)
     for name in ('ops-check', 'ops-docs'):
         (world.root / 'tools' / name).write_text('import sys\n')
     (world.root / 'tools/tt').write_text('import subprocess, sys\nsys.exit(subprocess.run(sys.argv[sys.argv.index("--") + 1:]).returncode)\n')
@@ -1021,8 +1024,8 @@ def test_later_policy_bytes_are_rendered_without_changing_historical_fixtures(wo
     assert result.returncode == 0 and result.stdout == expected
     assert build(world).returncode == 0
     assert outputs(world)[0] == expected
-    assert (world.root / 'tools/fixtures/instruction-assembly/initial.md').read_bytes() == \
-        (ROOT / 'tools/fixtures/instruction-assembly/initial.md').read_bytes()
+    assert (world.root / 'tests/fixtures/instruction-assembly/initial.md').read_bytes() == \
+        (ROOT / 'tests/fixtures/instruction-assembly/initial.md').read_bytes()
 
 
 
@@ -1037,8 +1040,8 @@ VERSION_ONE_PROJECTS = 'owner = "ops"\nsource = "instructions/fragments/projects
 
 
 def historical_pair(world):
-    """Commit a version-one pair: the pinned assembler, unmarked sources, and the catalog
-    with the Projects input still owned by ops."""
+    """Commit a version-one pair: the pinned assembler, unmarked sources, the version-one
+    tools/ fixture and driver layout, and the catalog with the Projects input still owned by ops."""
     module = load_assembler(world)
     catalog = world.root / 'instructions/assembly.toml'
     paths = [world.root / 'bin/assemble-instructions', catalog] + list((world.root / 'instructions/fragments').glob('*.md'))
@@ -1048,9 +1051,15 @@ def historical_pair(world):
     paths[0].write_bytes(git(ROOT, 'show', 'e73938cf41ca425c45dfb132947041dddfea4fd5:bin/assemble-instructions'))
     assert catalog.read_text().count(GENERATED_PROJECTS) == 1
     catalog.write_text(catalog.read_text().replace(GENERATED_PROJECTS, VERSION_ONE_PROJECTS))
+    hist_fixtures = world.root / 'tools/fixtures/instruction-assembly'
+    hist_driver = world.root / 'tools/instruction-assembly-proof-driver.py'
+    shutil.copytree(world.root / 'tests/fixtures/instruction-assembly', hist_fixtures, dirs_exist_ok=True)
+    shutil.copy(world.root / 'scripts/instruction-assembly-proof-driver.py', hist_driver)
     commit_pair(world)
     revision = git(world.root, 'rev-parse', 'HEAD').decode().strip()
     for path, data in saved.items(): path.write_bytes(data)
+    shutil.rmtree(world.root / 'tools/fixtures')
+    hist_driver.unlink()
     return revision
 
 

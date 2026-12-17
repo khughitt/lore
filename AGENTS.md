@@ -24,7 +24,7 @@ the live render. The executing assembler must equal its index bytes in a staged 
 
 Use `just test-one tests/assembly -k staged` for staged cases.
 `just test-one` runs serially. `just test-fast` and `just test` both cover all tests in
-`tools/` and `tests/` on 4 pytest-xdist workers; there is no affected-only selection. Tests run in
+`tests/` on 4 pytest-xdist workers; there is no affected-only selection. Tests run in
 the locked environment `pyproject.toml` and `uv.lock` declare: `just setup` installs it
 into `.venv` on the system interpreter, and the test recipes refuse, naming
 `just setup`, while it is missing. Rerun `just setup` after a system Python upgrade or
@@ -85,10 +85,10 @@ is a warning, while broken bindings or uncovered obligations are fatal.
 - `bin/lore hook profile-notice|stale-notice`: relay notice subscribers (one schema-2
   envelope in, `{}` or `{"context"}` out); hq's hook routes run `lore-profile-notice` at
   Claude Code and Codex session start and `lore-stale-notice` at Claude Code's.
-- `scripts/replay-codex-grants.py` and `scripts/codex_grant_replay/`: operator-triggered offline Codex grant replay CLI and harness (never auto-run in `just test` or CI; Layer 1 tests in `tests/test_codex_grant_fixtures.py`, live shim test in `tests/test_profile_tasks_live.py`).
+- `scripts/`: `scripts/instruction-assembly-proof-driver.py` (pinned proof driver), and `scripts/replay-codex-grants.py` with `scripts/codex_grant_replay/` (operator-triggered offline Codex grant replay CLI and harness; never auto-run in `just test` or CI; Layer 1 tests in `tests/test_codex_grant_fixtures.py`, live shim test in `tests/test_profile_tasks_live.py`).
 - `bin/assemble-instructions`: the sole artifact/manifest writer and guard.
-  `tests/assembly/`: domain-split assembly test suite;
-  `tools/`: remaining tests/fixtures, pinned proof driver and vendored tooling;
+  `tests/`: test suites (including `tests/assembly/`) and `tests/fixtures/`;
+  `tools/`: vendored tooling from ops;
   task records live in the records root.
 
 ## Rules

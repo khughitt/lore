@@ -73,7 +73,7 @@ def test_review_subject_order_against_dependencies(world, clause):
 @pytest.mark.parametrize('target', ['missing-owner', 'missing-source', 'valid'])
 def test_review_qualified_singular_sources(world, field, target):
     module = load_assembler(world)
-    r = json.loads((ROOT / 'tools/fixtures/rule-provenance/historical-excerpt.json').read_bytes())
+    r = json.loads((ROOT / 'tests/fixtures/rule-provenance/historical-excerpt.json').read_bytes())
     other = module.new_rule_record(RULE_B, 'Source owner', b'- Keep evidence.\n')
     other['state'] = 'retired'
     other['sources'] = json.loads(json.dumps(r['sources']))
@@ -142,7 +142,7 @@ def test_cross_record_finding_preserves_evidence_owner(world, stale, qualified, 
     r, scans, ctx = judgment_world(module)
     c = clause_record(module)['revisions'][0]['clauses'][0]
     r['revisions'][0]['clauses'] = [c]
-    r['sources'] = json.loads((ROOT / 'tools/fixtures/rule-provenance/historical-excerpt.json').read_bytes())['sources']
+    r['sources'] = json.loads((ROOT / 'tests/fixtures/rule-provenance/historical-excerpt.json').read_bytes())['sources']
     other = json.loads(json.dumps(r)); other['id'] = RULE_B; other['state'] = 'retired'
     other['sources'][0]['locator']['reference'] = 'Different evidence from the retired owner.'
     a = assessment(other, ctx, ident=ident)
@@ -178,7 +178,7 @@ def test_warning_dimensions_and_reaffirmation(world):
     r, scans, ctx = judgment_world(module)
     report = module.assess_rules({r['id']: r}, [ctx], scans)
     assert finding_kinds(report) == {'unknown-origin', 'uncertain-applicability', 'untested-effectiveness'}
-    reaffirmed = json.loads((ROOT / 'tools/fixtures/rule-provenance/reaffirmed.json').read_bytes())
+    reaffirmed = json.loads((ROOT / 'tests/fixtures/rule-provenance/reaffirmed.json').read_bytes())
     r['sources'], r['events'] = reaffirmed['sources'], reaffirmed['events']
     report = module.assess_rules({r['id']: r}, [ctx], scans)
     assert 'unknown-origin' not in finding_kinds(report)
@@ -241,7 +241,7 @@ def test_warning_group_preserves_unresolved_dimensions(world, authored, adopted)
     clause = r['revisions'][0]['clauses'][0]
     subjects = dict(container=dict(binding='revision', id=r['id'], sha256=r['revisions'][0]['sha256']),
                     clause=dict(binding='revision', id=clause['id'], sha256=clause['sha256']))
-    fixture = json.loads((ROOT / 'tools/fixtures/rule-provenance/reaffirmed.json').read_bytes())
+    fixture = json.loads((ROOT / 'tests/fixtures/rule-provenance/reaffirmed.json').read_bytes())
     r['sources'] = fixture['sources']
     event = fixture['events'][0]
     event['subject'] = subjects[authored]
@@ -251,7 +251,7 @@ def test_warning_group_preserves_unresolved_dimensions(world, authored, adopted)
     event['claim']['adoption'] = dict(status='none-recovered', actor=None, target=None, evidence=[], covers_clauses=False)
     r['events'] = [event]
     if adopted:
-        adoption = json.loads((ROOT / 'tools/fixtures/rule-provenance/reaffirmed.json').read_bytes())['events'][0]
+        adoption = json.loads((ROOT / 'tests/fixtures/rule-provenance/reaffirmed.json').read_bytes())['events'][0]
         adoption.update(id='adoption', subject=subjects[adopted])
         adoption['claim']['adoption'].update(target=subjects[adopted], covers_clauses=False)
         r['events'].append(adoption)
@@ -319,7 +319,7 @@ def test_warning_provenance_cli_filters_and_json(world):
 def test_reaffirmation_batch_and_clause_scope(world):
     module = load_assembler(world)
     r, scans, ctx = judgment_world(module)
-    fixture = json.loads((ROOT / 'tools/fixtures/rule-provenance/reaffirmed.json').read_bytes())
+    fixture = json.loads((ROOT / 'tests/fixtures/rule-provenance/reaffirmed.json').read_bytes())
     r['sources'], r['events'] = fixture['sources'], fixture['events']
     clause = clause_record(module)['revisions'][0]['clauses'][0]
     r['revisions'][0]['clauses'] = [clause]

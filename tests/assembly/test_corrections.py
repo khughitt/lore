@@ -41,7 +41,7 @@ def correction_event(record, ident, target, dimension='authorship', action='with
     'adoption-evidence', 'adoption-coverage'])
 def test_correction_payload_contract(world, case):
     module = load_assembler(world)
-    r = json.loads((ROOT / 'tools/fixtures/rule-provenance/reaffirmed.json').read_bytes())
+    r = json.loads((ROOT / 'tests/fixtures/rule-provenance/reaffirmed.json').read_bytes())
     c = correction_event(r, 'c1', 'event-1'); r['events'].append(c)
     if case == 'restore': c['correction']['action'] = 'restore'
     elif case == 'adoption': c['correction']['dimension'] = 'adoption'
@@ -72,7 +72,7 @@ def test_correction_payload_contract(world, case):
 def test_correction_reference_validation(world, case):
     module = load_assembler(world)
     name = 'historical-excerpt' if case == 'historical-subject' else 'reaffirmed'
-    r = json.loads((ROOT / f'tools/fixtures/rule-provenance/{name}.json').read_bytes())
+    r = json.loads((ROOT / f'tests/fixtures/rule-provenance/{name}.json').read_bytes())
     target = 'event-1'
     if case == 'separator':
         r['events'][0]['id'] = RULE_B + '#origin'
@@ -111,7 +111,7 @@ def test_correction_reference_validation(world, case):
 def test_correction_selected_set_and_approval(world, verdict):
     module = load_assembler(world)
     r, scans, ctx = judgment_world(module)
-    fixture = json.loads((ROOT / 'tools/fixtures/rule-provenance/reaffirmed.json').read_bytes())
+    fixture = json.loads((ROOT / 'tests/fixtures/rule-provenance/reaffirmed.json').read_bytes())
     r['sources'], r['events'] = fixture['sources'], fixture['events']
     r['events'].append(correction_event(r, 'c1', 'event-1'))
     r['events'].append(correction_event(r, 'c2', 'event-1', supersedes=[RULE_A + '#c1']))
@@ -129,7 +129,7 @@ def installed_correction_record(world):
     projects = next(b for b in catalog.split('\n[[fragments]]\n')[1:] if tomllib.loads('[[fragments]]\n' + b)['fragments'][0]['id'] == 'projects')
     catalog_path = world.root / 'instructions/assembly.toml'
     catalog_path.write_text(catalog_path.read_text() + '\n[[fragments]]\n' + projects)
-    r = json.loads((ROOT / 'tools/fixtures/rule-provenance/reaffirmed.json').read_bytes())
+    r = json.loads((ROOT / 'tests/fixtures/rule-provenance/reaffirmed.json').read_bytes())
     source.write_bytes(b'## Rules\n\n' + marked(r['id'], r['revisions'][0]['text'].encode()))
     path = world.root / module.record_path(r['id']); path.parent.mkdir()
     path.write_bytes(module.manifest_bytes(r))
@@ -172,7 +172,7 @@ def test_correction_only_sidecar_preserves_delivery(world):
 
 def correction_world(module):
     r, scans, ctx = judgment_world(module)
-    fixture = json.loads((ROOT / 'tools/fixtures/rule-provenance/reaffirmed.json').read_bytes())
+    fixture = json.loads((ROOT / 'tests/fixtures/rule-provenance/reaffirmed.json').read_bytes())
     r['sources'] = fixture['sources']
     author = deepcopy(fixture['events'][0]); author.update(id='origin-1', kind='proposal')
     author['claim']['authorship'].update(actor='agent', basis='observed', role='wording', statement='Synthetic observed agent wording.')
@@ -336,7 +336,7 @@ def test_correction_warning_dimensions(world, binding, reverse):
         r['revisions'][0]['clauses'] = [clause]
         r['events'][0]['subject'] = dict(binding='revision', id=clause['id'], sha256=clause['sha256'])
     else:
-        historical = json.loads((ROOT / 'tools/fixtures/rule-provenance/historical-excerpt.json').read_bytes())['events'][0]['subject']
+        historical = json.loads((ROOT / 'tests/fixtures/rule-provenance/historical-excerpt.json').read_bytes())['events'][0]['subject']
         historical['id'] = clause['id']; r['events'][0]['subject'] = historical
     if binding == 'retired': r['state'] = 'retired'; scans = {}
     independent = deepcopy(r['events'][1]); independent['id'] = 'independent-adoption'; r['events'].append(independent)

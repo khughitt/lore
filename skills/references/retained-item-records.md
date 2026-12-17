@@ -447,7 +447,7 @@ Layout acceptance grants no publication permission or privacy exemption.
 
 Use the [record schema](retention-v1-record.schema.json), the
 [Manifest 1 schema](retention-v1-manifest.schema.json), and positive and negative
-[cases](../../tools/fixtures/retention-contract/cases.json). The cases distinguish
+[cases](../../tests/fixtures/retention-contract/cases.json). The cases distinguish
 structural verdicts from semantic expectations. Readers parse strict JSON and
 reject duplicate keys, non-JSON constants, unknown fields and incompatible
 versions or types. Historical unversioned records keep their original

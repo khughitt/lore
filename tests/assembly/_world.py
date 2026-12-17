@@ -124,7 +124,7 @@ def build_world(base, home):
     # Home files are rendered from today's corpus, so they would be stale against the reference one.
     shutil.rmtree(root / 'instructions/homes', ignore_errors=True)
     # Reference worlds use immutable initial policy, not today's editable prose.
-    baseline = (ROOT / 'tools/fixtures/instruction-assembly/baseline.md').read_bytes()
+    baseline = (ROOT / 'tests/fixtures/instruction-assembly/baseline.md').read_bytes()
     boundary = baseline.index(b'<!-- ops:projects start')
     cuts = [m.start() for m in re.finditer(rb'^## ', baseline[:boundary], re.M)] + [boundary]
     historical = {name: baseline[a:b][:-1] for name, a, b in zip(IDS[:-1], cuts, cuts[1:])}
@@ -137,13 +137,14 @@ def build_world(base, home):
     for fragment in catalog['fragments']:
         if fragment['owner'] == 'lore' and 'generated' not in fragment:
             (root / fragment['source']).write_bytes(historical[fragment['id']])
-    shutil.copytree(ROOT / 'tools/fixtures/instruction-assembly', root / 'tools/fixtures/instruction-assembly')
+    shutil.copytree(ROOT / 'tests/fixtures/instruction-assembly', root / 'tests/fixtures/instruction-assembly')
     (root / 'bin').mkdir()
     if (ROOT / 'bin/assemble-instructions').exists():
         shutil.copy(ROOT / 'bin/assemble-instructions', root / 'bin/assemble-instructions')
-    driver = ROOT / 'tools/instruction-assembly-proof-driver.py'
+    (root / 'scripts').mkdir()
+    driver = ROOT / 'scripts/instruction-assembly-proof-driver.py'
     if driver.exists():
-        shutil.copy(driver, root / 'tools/instruction-assembly-proof-driver.py')
+        shutil.copy(driver, root / 'scripts/instruction-assembly-proof-driver.py')
     module = load_assembler(SimpleNamespace(root=root))
     directory = root / 'instructions/rules'; directory.mkdir()
     for fragment in catalog['fragments']:
@@ -153,7 +154,7 @@ def build_world(base, home):
         source.write_bytes(marked(rid, original))
         record = module.new_rule_record(rid, fragment['id'], original)
         (directory / (rid[5:] + '.json')).write_bytes(module.manifest_bytes(record))
-    initial = (root / 'tools/fixtures/instruction-assembly/initial.md').read_bytes()
+    initial = (root / 'tests/fixtures/instruction-assembly/initial.md').read_bytes()
     projects = initial[initial.index(b'<!-- ops:projects start'):]
     # The version-one Projects input stays in ops for the historical proofs.
     (ops / 'instructions/fragments').mkdir(parents=True)
@@ -289,7 +290,7 @@ def add_args(module, line=3, **kwargs):
 
 
 def clause_record(module):
-    return json.loads((ROOT / 'tools/fixtures/rule-provenance/compound.json').read_bytes())
+    return json.loads((ROOT / 'tests/fixtures/rule-provenance/compound.json').read_bytes())
 
 
 def judgment_world(module):

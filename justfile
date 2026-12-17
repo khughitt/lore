@@ -30,15 +30,15 @@ venv_guard := "{ .venv/bin/python -c \"import pytest, xdist\" >/dev/null 2>&1 ||
 # never drift from the gate it is supposed to be. Avoid single quotes inside them.
 # With no affected-only mechanism, set fast_cmd to the same command as test_cmd and say
 # so here; the target must always exist and the report shows the gap as equal durations.
-# Fast and full run the same tools and tests directories; there is no affected-only selection.
+# Fast and full run the same tests directory; there is no affected-only selection.
 # Both run it on 4 pytest-xdist workers from the locked environment. Pilot on a 32-CPU host,
 # 2026-10-31, 396 tests: serial 149 s, -n 4 34.5 s, -n 8 19.6 s (load 7-8); 4 is the
 # smallest count under the 45 s target. Not -n auto: that starts one worker per CPU (32
 # there), each building its own fixture template, on a host shared with other sessions.
 # Temporary JUnit reports let tt record each run's five slowest tests.
-fast_cmd := venv_guard + " && PYTHONPATH=\"src${PYTHONPATH:+:$PYTHONPATH}\" .venv/bin/python -m pytest -n 4 tools tests -q -rs --junitxml=\"${TT_JUNIT_DIR:?run through tt}/pytest.xml\""
-test_cmd := venv_guard + " && PYTHONPATH=\"src${PYTHONPATH:+:$PYTHONPATH}\" .venv/bin/python -m pytest -n 4 tools tests -q -rs --junitxml=\"${TT_JUNIT_DIR:?run through tt}/pytest.xml\""
-check_cmd := "python3 tools/ops-check && python3 tools/ops-docs check && tasks check && python3 bin/assemble-instructions check && python3 -m py_compile bin/skill-sizes.py bin/assemble-instructions tools/instruction-assembly-proof-driver.py hooks/claude-profile bin/lore bin/git-identity-check && python3 -m compileall -q src/lore scripts && python3 bin/lore context check"
+fast_cmd := venv_guard + " && PYTHONPATH=\"src${PYTHONPATH:+:$PYTHONPATH}\" .venv/bin/python -m pytest -n 4 tests -q -rs --junitxml=\"${TT_JUNIT_DIR:?run through tt}/pytest.xml\""
+test_cmd := venv_guard + " && PYTHONPATH=\"src${PYTHONPATH:+:$PYTHONPATH}\" .venv/bin/python -m pytest -n 4 tests -q -rs --junitxml=\"${TT_JUNIT_DIR:?run through tt}/pytest.xml\""
+check_cmd := "python3 tools/ops-check && python3 tools/ops-docs check && tasks check && python3 bin/assemble-instructions check && python3 -m py_compile bin/skill-sizes.py bin/assemble-instructions hooks/claude-profile bin/lore bin/git-identity-check && python3 -m compileall -q src/lore scripts && python3 bin/lore context check"
 
 # Staged paths that cannot change the code checks' verdict: a commit staging only these
 # runs docs_check_cmd instead of check_cmd. fnmatch globs, `*` crossing `/`. Narrow it
@@ -168,7 +168,7 @@ hook-pre-push:
     just test
 
 # What the pre-push hook runs when CI runs the full suite for every pushed ref. The fast
-# loop is the same complete tools directory: lore has no affected-only selection.
+# loop is the same complete tests directory: lore has no affected-only selection.
 hook-pre-push-fast:
     {{tt}} hook-pre-push-fast -- sh -c '{{check_cmd}}'
     just test-live

@@ -125,11 +125,13 @@ the normal checks ([instruction assembly](docs/instruction-assembly.md)).
   task records live in the records root (`tasks where` names it). The archived documents'
   history is in the records repository's lore directory; [AGENTS.md](AGENTS.md) says where
   to look up a commit id from before the 2026-10-27 or 2026-11-05 history rewrite.
-- `scripts/`: maintenance scripts, including the operator-triggered Codex grant replay
+- `scripts/`: maintenance scripts, including the pinned instruction-assembly proof driver
+  (`scripts/instruction-assembly-proof-driver.py`), and the operator-triggered Codex grant replay
   CLI (`scripts/replay-codex-grants.py`) and its offline harness (`scripts/codex_grant_replay/`),
   which never auto-runs in `just test` or CI.
-- `tools/`: tests/fixtures, pinned proof driver, and shared tooling
-  (`tools/tt`, `tools/ops-check`, `tools/ops-docs`, `tools/family.toml`) vendored from
+- `tests/`: test suites and `tests/fixtures/`.
+- `tools/`: shared tooling (`tools/tt`, `tools/ops-check`, `tools/ops-docs`,
+  `tools/family.toml`, `tools/code-organization.md`) vendored from
   [ops](https://github.com/khughitt/ops) (see [tools/README.md](tools/README.md)).
 
 ## Documentation

@@ -84,7 +84,7 @@ def test_record_schema_clause_quote_and_retired_history(world):
 
 def test_record_schema_fixtures(world):
     module = load_assembler(world)
-    fixtures = ROOT / 'tools/fixtures/rule-provenance'
+    fixtures = ROOT / 'tests/fixtures/rule-provenance'
     for name in ('simple', 'compound', 'historical-excerpt', 'reaffirmed'):
         module.validate_rule(json.loads((fixtures / (name + '.json')).read_text()))
     bad = json.loads((fixtures / 'invalid.json').read_text())
@@ -107,7 +107,7 @@ def test_rule_reader_uses_selected_index(world):
 
 def test_record_schema_historical_and_duplicate_events(world):
     module = load_assembler(world)
-    path = ROOT / 'tools/fixtures/rule-provenance/historical-excerpt.json'
+    path = ROOT / 'tests/fixtures/rule-provenance/historical-excerpt.json'
     record = json.loads(path.read_bytes())
     module.validate_rule(record)
     record['events'].append(record['events'][0])

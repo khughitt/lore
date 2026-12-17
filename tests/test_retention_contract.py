@@ -10,7 +10,7 @@ from types import SimpleNamespace
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-CASES = json.loads((ROOT / 'tools/fixtures/retention-contract/cases.json').read_text())
+CASES = json.loads((ROOT / 'tests/fixtures/retention-contract/cases.json').read_text())
 
 
 def strict_object(pairs):

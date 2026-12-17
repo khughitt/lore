@@ -7,7 +7,6 @@ import shutil
 from lore.terminal_report import report_table
 
 from . import _applicability, check, select_text
-from ._band_shadow import render, report
 from ._checkout import checkout_facts, label
 from ._corpus import APPLICABILITY, load
 from ._errors import ContextError
@@ -20,7 +19,7 @@ from ._serving import recovery_line, registered_root, resolve, serve, source_rev
 
 def run(args, cwd, root=EXECUTING_ROOT, *, env=None):
     """Relative path arguments resolve against cwd, the caller's directory."""
-    for name in ('context', 'record', 'attempts', 'fixture'):
+    for name in ('context', 'record'):
         value = getattr(args, name, None)
         if value is not None:
             setattr(args, name, pathlib.Path(cwd) / value)
@@ -40,8 +39,6 @@ def run(args, cwd, root=EXECUTING_ROOT, *, env=None):
             return _checkout_rules(args, cwd, env)
         if args.command == 'project':
             return _project(root, pathlib.Path(cwd) / args.cells, args)
-        if args.command == 'shadow-band':
-            return _shadow_band(root, args)
     except ContextError as error:
         print(f'lore context: {error}', file=sys.stderr)
         return 1
@@ -107,12 +104,6 @@ def _approve(root, rule_ids):
     reparsed = _applicability.parse(new.encode())
     for rule in rule_ids:
         print(f'{rule}  {reparsed[rule].reviewed}')
-    return 0
-
-
-def _shadow_band(root, args):
-    data = report(args.attempts, args.fixture, root)
-    sys.stdout.write(json.dumps(data, indent=2) + '\n' if args.json else render(data))
     return 0
 
 

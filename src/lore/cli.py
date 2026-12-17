@@ -107,10 +107,6 @@ def _context_parser(groups):
     project.add_argument('--json', action='store_true')
     approve = commands.add_parser('approve', help='write reviewed digests for user-approved entries')
     approve.add_argument('rules', nargs='+', metavar='RULE_ID')
-    band = commands.add_parser('shadow-band', help="what band's pi worker would receive, per recorded attempt")
-    band.add_argument('--attempts', required=True, metavar='DIR')
-    band.add_argument('--fixture', required=True, metavar='FILE')
-    band.add_argument('--json', action='store_true')
 
 
 def _list(as_json, env):

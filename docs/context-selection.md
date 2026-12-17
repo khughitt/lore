@@ -194,10 +194,6 @@ resolves the registered Lore checkout through `tasks`.
   preexisting start-hook parts. `F` is home-file bytes and `B` is block bytes.
   `replaced` is zero. `H = preexisting_hook_mean + B - replaced` and `U = F + H`.
   JSON also includes the input hashes and generation.
-- `lore context shadow-band --attempts DIR --fixture FILE [--json]`: the shadow selection
-  for each recorded band attempt, with the fixture context plus target facts read at
-  the attempt's branch point (`git show <branchPoint>:<path>`); unrecoverable facts are
-  unknown. Markdown by default, JSON with `--json`.
 
 Argument and input refusals print `lore context: <message>` and exit 1. A checkout
 lookup that cannot serve the generation prints its recovery line on stdout and

@@ -43,6 +43,7 @@ files and read on their own. Each operation needs only what it reads:
 | `./bin/lore profile …` and the `SessionStart` hook (`hooks/claude-profile`) | [tasks](https://github.com/khughitt/tasks) with `lore` registered in the host registry, and private profile values in lore's records directory |
 | `just assemble`, `bin/assemble-instructions check` and `just check` | tasks with `lore` and `ops` registered (its resolver supplies the generated Projects fragment), plus the evidence catalog's owners and records at their pinned commits |
 | Serving outputs into harness homes | [hq](https://github.com/khughitt/hq), which links lore's outputs and hook into each harness home |
+| `scripts/replay-codex-grants.py`: operator-triggered offline Codex grant behavioral replay | local `codex` CLI login and installed tasks (never auto-run in `just test` or CI) |
 
 The private values are accounts and commit identities. `profiles/private.example.toml`
 is a fictitious example for the shipped profiles: copy it to `profiles.toml` in the
@@ -124,6 +125,9 @@ the normal checks ([instruction assembly](docs/instruction-assembly.md)).
   task records live in the records root (`tasks where` names it). The archived documents'
   history is in the records repository's lore directory; [AGENTS.md](AGENTS.md) says where
   to look up a commit id from before the 2026-10-27 or 2026-11-05 history rewrite.
+- `scripts/`: maintenance scripts, including the operator-triggered Codex grant replay
+  CLI (`scripts/replay-codex-grants.py`) and its offline harness (`scripts/codex_grant_replay/`),
+  which never auto-runs in `just test` or CI.
 - `tools/`: assembly tests/fixtures, pinned proof driver, and shared tooling
   (`tools/tt`, `tools/ops-check`, `tools/ops-docs`, `tools/family.toml`) vendored from
   [ops](https://github.com/khughitt/ops) (see [tools/README.md](tools/README.md)).

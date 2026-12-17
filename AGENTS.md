@@ -62,10 +62,8 @@ is a warning, while broken bindings or uncovered obligations are fatal.
 - `instructions/assembly.toml` and `instructions/fragments/`: editable catalog and
   policy sources; `projects.md` is generated from `tasks resolve`.
 - `profiles/`: public definitions and profile/store prose resolved by lore; private values stay in records.
-- `skills/`: the `curate-docs` skill, `skills/references/` (lore-authored retention
-  guidance and schemas) and the skill README.
-- `vendor/superpowers` and `vendor/agent-skills`: the pinned submodules; `just setup`
-  initializes them.
+- `skills/`: the `curate-docs` skill, `skills/references/` (lore-authored retention guidance and schemas) and the skill README.
+- `vendor/superpowers` and `vendor/agent-skills`: the pinned submodules; `just setup` initializes them.
 - `bin/skill-sizes.py`: the skill inventory utility.
 - `docs/`: the reference documents (`instruction-formats.md`, `profile-delivery.md`,
   `instruction-assembly.md`, `context-selection.md`, `specialist-packs.md`). Specs, plans, briefs and the
@@ -87,6 +85,7 @@ is a warning, while broken bindings or uncovered obligations are fatal.
 - `bin/lore hook profile-notice|stale-notice`: relay notice subscribers (one schema-2
   envelope in, `{}` or `{"context"}` out); hq's hook routes run `lore-profile-notice` at
   Claude Code and Codex session start and `lore-stale-notice` at Claude Code's.
+- `scripts/replay-codex-grants.py` and `scripts/codex_grant_replay/`: operator-triggered offline Codex grant replay CLI and harness (never auto-run in `just test` or CI; Layer 1 tests in `tests/test_codex_grant_fixtures.py`, live shim test in `tests/test_profile_tasks_live.py`).
 - `bin/assemble-instructions`: the sole artifact/manifest writer and guard.
   `tools/`: assembly tests, pinned proof driver and vendored tooling;
   task records live in the records root.
@@ -98,7 +97,6 @@ is a warning, while broken bindings or uncovered obligations are fatal.
   relay notice: exit 0, with every failure (invalid envelopes included) as that line in
   `context`. A change to either is verified by the text a fresh session shows, never by
   its exit status, which proves nothing.
-
 - The linked global artifact and manifest are generated; do not edit either by
   hand. Edit `instructions/fragments/…`, then run `just assemble`.
 - The manifest records `bin/assemble-instructions`' own blob id and sha256, so an

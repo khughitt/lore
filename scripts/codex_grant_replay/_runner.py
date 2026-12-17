@@ -13,6 +13,7 @@ import time
 from typing import Any
 
 from ._codex_env import (
+    clone_run_root,
     init_fixture_tasks_registry,
     install_tasks_shim,
     prepare_codex_home,
@@ -22,7 +23,6 @@ from ._fixtures import (
     build_pair1_workspace,
     build_pair2_workspace,
     build_pair3_workspace,
-    clone_run_root,
 )
 from ._oracle import CaseResult, VERDICT_SCHEMA, evaluate_case
 

@@ -5,8 +5,8 @@
   },
   "assembler": {
     "path": "bin/assemble-instructions",
-    "revision": "e099747dfb1018d69978d0b8397a62587e478ecb",
-    "sha256": "5589844264e7558c7bb842a2d85e06ec78fe7a3e1916f8a05eec2b8e10704f90"
+    "revision": "e1e04119688e165eef541a38f2568bc249d6d54a",
+    "sha256": "908c29fd82eb8d5453b7f2b5da0cbbecd5c19b3b7db2a3af1eace677a85cebd6"
   },
   "catalog": {
     "path": "instructions/assembly.toml",

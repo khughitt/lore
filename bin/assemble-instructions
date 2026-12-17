@@ -144,6 +144,21 @@ def authored(fragment):
     return fragment['owner'] == 'lore' and 'generated' not in fragment
 
 
+def unannotated_fragments(catalog):
+    """Catalog fragments outside local rule annotation, with why each is unannotated."""
+    items = []
+    for fragment in catalog['fragments']:
+        if authored(fragment): continue
+        if 'generated' in fragment:
+            reason = f'generated fragment ({fragment["generated"]}); fragment-addressed and outside rule annotation.'
+        else:
+            reason = f'externally owned by {fragment["owner"]}; fragment-addressed and outside rule annotation.'
+        item = dict(id=fragment['id'], owner=fragment['owner'], source=fragment['source'], reason=reason)
+        if 'generated' in fragment: item['generated'] = fragment['generated']
+        items.append(item)
+    return items
+
+
 def generate(fragment):
     """A generated fragment's bytes from its renderer on this host."""
     try:
@@ -564,7 +579,7 @@ def read_rule_set(root, *, index=False, revision=None):
         paths = git_bytes(root, 'ls-tree', '-r', '--name-only', '-z', revision, '--', RULE_DIR).decode().split('\0')
     else:
         directory = contained(root, RULE_DIR)
-        paths = [p.relative_to(root).as_posix() for p in directory.glob('*.json')]
+        paths = sorted(p.relative_to(root).as_posix() for p in directory.glob('*.json'))
     records = {}
     for path in paths:
         if not path or '/exclusions/' in path: continue
@@ -823,7 +838,7 @@ def compare_assessment(a, subject, target, available, known_local):
         else: unknown.append('instruction dependency order')
     def relevant_order(snapshot):
         anchor = subject['id'] if subject['id'] in snapshot else subject['parent']
-        if anchor not in snapshot: return None
+        if anchor not in snapshot or not (set(refs) <= snapshot.keys()): return None
         return [subject['id'] if ref == anchor else ref for ref in snapshot if ref == anchor or ref in refs]
     compare('subject and dependency order', relevant_order(prior), relevant_order(supplied))
     for field, value in observed['environment'].items():
@@ -875,7 +890,7 @@ def origin_state(record, subject, subjects, contributions):
                 origin='reaffirmed-current' if adopted and not historic else 'recorded' if adopted and historic else 'unresolved')
 
 
-def assess_rules(records, contexts, scans):
+def assess_rules(records, contexts, scans, *, excluded_fragments=()):
     for record in records.values(): validate_rule(record)
     contexts = contexts or [unknown_context()]
     for context in contexts: validate_context(context)
@@ -885,12 +900,13 @@ def assess_rules(records, contexts, scans):
     available.update({'fragment:' + name: digest(scan['rendered']) for name, scan in scans.items()})
     known_local = set(records) | {c['id'] for r in records.values() for rev in r['revisions'] for c in rev['clauses']}
     judgments_by_subject = {}
-    for rid, record in records.items():
-        for a in record['assessments']:
+    for rid, record in sorted(records.items()):
+        for a in sorted(record['assessments'], key=lambda item: item['id']):
             judgments_by_subject.setdefault(a['subject']['id'], []).append((rid, a))
     report = dict(schema=1, coverage=dict(rules=sum(s['id'] == s['parent'] for s in subjects.values()),
         clauses=sum(s['id'] != s['parent'] for s in subjects.values()), retired=sum(r['state'] == 'retired' for r in records.values()),
-        tiers={tier: sum(r['state'] == 'active' and r['impact']['tier'] == tier for r in records.values()) for tier in TIERS}), contexts=[], findings=[], history=[])
+        tiers={tier: sum(r['state'] == 'active' and r['impact']['tier'] == tier for r in records.values()) for tier in TIERS},
+        excluded_fragments=list(excluded_fragments)), contexts=[], findings=[], history=[])
     contributions = {rid: event_contributions(record) for rid, record in records.items()}
     origins = {sid: origin_state(records[s['parent']], s, subjects, contributions[s['parent']]) for sid, s in subjects.items()}
     for rid, record in sorted(records.items()):
@@ -1005,6 +1021,8 @@ def warning_summary(report, baseline, changed):
 
 def provenance_text(report, *, width=100):
     lines = [f'Provenance: {report["coverage"]["rules"]} rules; {report["coverage"]["clauses"]} clauses. Warnings do not authorize removal.']
+    for item in report['coverage'].get('excluded_fragments', ()):
+        lines.append(f'Outside rule annotation: fragment:{item["id"]} ({item["owner"]} {item["source"]}) — {item["reason"]}')
     if report['contexts']:
         lines.extend(('', 'Contexts'))
     for c in report['contexts']:
@@ -1039,11 +1057,12 @@ def provenance_text(report, *, width=100):
 def provenance(root, args):
     index = index_selected(root, args.working_tree)
     if index and read_local(root, ASSEMBLER, index=True) != Path(__file__).read_bytes(): raise ValueError('executing assembler differs from index')
+    catalog = catalog_from(read_local(root, CATALOG, index=index))
     _, scans = local_scans(root, index=index)
     records, exclusions = read_provenance_inputs(root, index=index)
     validate_rule_set(records, scans, exclusions)
     contexts = [json.loads(Path(path).read_bytes()) for path in args.context]
-    report = assess_rules(records, contexts, scans)
+    report = assess_rules(records, contexts, scans, excluded_fragments=unannotated_fragments(catalog))
     report['findings'] = [f for f in report['findings'] if (not args.tier or f['tier'] in args.tier) and (not args.warning or f['kind'] in args.warning)]
     if args.json: sys.stdout.buffer.write(manifest_bytes(report))
     else: print(provenance_text(report, width=shutil.get_terminal_size((100, 0)).columns))
@@ -1053,7 +1072,7 @@ def read_exclusions(root, *, index=False, revision=None):
     directory = RULE_DIR + '/exclusions'
     if index: paths = git_bytes(root, 'ls-files', '-z', '--', directory).decode().split('\0')
     elif revision: paths = git_bytes(root, 'ls-tree', '-r', '--name-only', '-z', revision, '--', directory).decode().split('\0')
-    else: paths = [p.relative_to(root).as_posix() for p in contained(root, directory).glob('*')]
+    else: paths = sorted(p.relative_to(root).as_posix() for p in contained(root, directory).glob('*'))
     exclusions = {}
     for path in paths:
         if not path: continue
@@ -1085,15 +1104,16 @@ def read_provenance_inputs(root, *, index=False, revision=None):
     return records, read_exclusions(root, index=index, revision=revision)
 
 
-def check_warning_report(root, records, scans):
-    report = assess_rules(records, [], scans)
+def check_warning_report(root, records, scans, excluded_fragments=()):
+    report = assess_rules(records, [], scans, excluded_fragments=excluded_fragments)
     baseline, previous = None, {}
     try:
         previous = read_rule_set(root, revision='HEAD')
         if previous:
+            head_catalog = catalog_from(read_local(root, CATALOG, revision='HEAD'))
             _, before = local_scans(root, revision='HEAD')
             validate_rule_set(previous, before, read_exclusions(root, revision='HEAD'))
-            baseline = assess_rules(previous, [], before)
+            baseline = assess_rules(previous, [], before, excluded_fragments=unannotated_fragments(head_catalog))
     except (ValueError, OSError, UnicodeError) as error:
         sys.stderr.write('provenance: HEAD baseline unavailable: ' + str(error) + '\n')
     changed = {rid for rid in records if records[rid] != previous.get(rid)}
@@ -1470,7 +1490,7 @@ def main(argv=None):
             if read_local(root, MANIFEST, index=index) != manifest_bytes(manifest):
                 raise ValueError('manifest stale or unsupported version; run just assemble in lore')
             scans = {f['id']: scan_rules(sources[f['id']]) for f in catalog['fragments'] if authored(f)}
-            check_warning_report(root, records, scans)
+            check_warning_report(root, records, scans, unannotated_fragments(catalog))
         return 0
     except (ValueError, OSError, UnicodeError) as error:
         sys.stderr.write(f'assemble-instructions: {error}\n')

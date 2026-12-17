@@ -173,6 +173,91 @@ def test_local_assessment_id_with_separator_keeps_explicit_owner(world):
     assert finding['reason'] == 'Recorded judgment differs: ' + RULE_A + '#' + ident
 
 
+@pytest.mark.parametrize('missing_from', ['target', 'observed'])
+def test_missing_dependency_makes_subject_order_unknown_not_stale(world, missing_from):
+    module = load_assembler(world)
+    r, scans, ctx = judgment_world(module)
+    a = assessment(r, ctx)
+    if missing_from == 'observed':
+        a['context']['instructions'] = [i for i in a['context']['instructions'] if i['ref'] != 'guide']
+    r['assessments'] = [a]
+    target = json.loads(json.dumps(ctx))
+    if missing_from == 'target':
+        target['instructions'] = [i for i in target['instructions'] if i['ref'] != 'guide']
+    module.validate_rule_set({r['id']: r}, scans, {})
+    report = module.assess_rules({r['id']: r}, [target], scans)
+    assert 'stale-assessment' not in finding_kinds(report)
+    unverifiable = next(f for f in report['findings'] if f['kind'] == 'currency-unverifiable')
+    assert 'subject and dependency order' in unverifiable['differences']
+
+
+def test_cross_record_finding_order_is_independent_of_record_enumeration(world):
+    module = load_assembler(world)
+    r, scans, ctx = judgment_world(module)
+    c = clause_record(module)['revisions'][0]['clauses'][0]
+    r['revisions'][0]['clauses'] = [c]
+    r['sources'] = json.loads((ROOT / 'tests/fixtures/rule-provenance/historical-excerpt.json').read_bytes())['sources']
+    other = json.loads(json.dumps(r)); other['id'] = RULE_B; other['state'] = 'retired'
+    other['sources'][0]['locator']['reference'] = 'Retired owner evidence.'
+    a_first = assessment(r, ctx, ident='a1')
+    a_second = assessment(r, ctx, ident='a2')
+    b_only = assessment(other, ctx, ident='b1')
+    for item in (a_first, a_second, b_only):
+        item['subject'] = dict(binding='revision', id=c['id'], sha256=c['sha256'])
+        item['evidence'] = ['source-1']
+    r['assessments'] = [a_second, a_first]
+    other['assessments'] = [b_only]
+    target = json.loads(json.dumps(ctx))
+    target['model']['value'] = 'different-model'
+    report_ab = module.assess_rules({RULE_A: r, RULE_B: other}, [target], scans)
+    r_rev = json.loads(json.dumps(r)); r_rev['assessments'] = [a_first, a_second]
+    report_ba = module.assess_rules({RULE_B: other, RULE_A: r_rev}, [target], scans)
+    assert report_ab['findings'] == report_ba['findings']
+    stale = next(f for f in report_ab['findings'] if f['kind'] == 'stale-assessment')
+    assert stale['reason'] == 'Recorded judgment differs: ' + RULE_A + '#a1'
+    assert [d['reason'] for d in stale['details']] == [
+        'Recorded judgment differs: ' + RULE_A + '#a1',
+        'Recorded judgment differs: ' + RULE_A + '#a2',
+        'Recorded judgment differs: ' + RULE_B + '#b1',
+    ]
+    assert stale['details'][0]['evidence'] == ['source-1']
+    assert stale['details'][2]['evidence'] == [RULE_B + '#source-1']
+
+
+def test_provenance_coverage_reports_unannotated_fragments_in_json_and_human(world):
+    # Generated lore fragment (current Projects shape) via CLI.
+    json_result = invoke(world, 'provenance', '--json')
+    assert json_result.returncode == 0, json_result.stderr
+    report = json.loads(json_result.stdout)
+    excluded = report['coverage']['excluded_fragments']
+    assert len(excluded) == 1
+    entry = excluded[0]
+    assert entry['id'] == 'projects' and entry['owner'] == 'lore'
+    assert entry['source'] == 'instructions/fragments/projects.md'
+    assert entry['generated'] == 'tasks-resolve'
+    assert 'generated' in entry['reason'] and 'outside rule annotation' in entry['reason']
+    human_result = invoke(world, 'provenance')
+    assert human_result.returncode == 0, human_result.stderr
+    human = ' '.join(human_result.stdout.decode().split())
+    assert 'fragment:projects' in human and 'tasks-resolve' in human and 'outside rule annotation' in human
+    # Externally owned fragment (e.g. an external Ops Projects fragment) in catalog.
+    module = load_assembler(world)
+    external_catalog = {'fragments': [
+        {'id': 'core', 'owner': 'lore', 'source': 'instructions/fragments/core.md'},
+        {'id': 'projects', 'owner': 'ops', 'source': 'instructions/fragments/projects.md'},
+    ]}
+    ext_excluded = module.unannotated_fragments(external_catalog)
+    assert ext_excluded == [{
+        'id': 'projects', 'owner': 'ops', 'source': 'instructions/fragments/projects.md',
+        'reason': 'externally owned by ops; fragment-addressed and outside rule annotation.',
+    }]
+    r, scans, ctx = judgment_world(module)
+    ext_report = module.assess_rules({r['id']: r}, [ctx], scans, excluded_fragments=ext_excluded)
+    assert ext_report['coverage']['excluded_fragments'] == ext_excluded
+    ext_text = ' '.join(module.provenance_text(ext_report).split())
+    assert 'fragment:projects' in ext_text and 'externally owned by ops' in ext_text and 'outside rule annotation' in ext_text
+
+
 def test_warning_dimensions_and_reaffirmation(world):
     module = load_assembler(world)
     r, scans, ctx = judgment_world(module)

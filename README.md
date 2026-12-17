@@ -128,7 +128,7 @@ the normal checks ([instruction assembly](docs/instruction-assembly.md)).
 - `scripts/`: maintenance scripts, including the operator-triggered Codex grant replay
   CLI (`scripts/replay-codex-grants.py`) and its offline harness (`scripts/codex_grant_replay/`),
   which never auto-runs in `just test` or CI.
-- `tools/`: assembly tests/fixtures, pinned proof driver, and shared tooling
+- `tools/`: tests/fixtures, pinned proof driver, and shared tooling
   (`tools/tt`, `tools/ops-check`, `tools/ops-docs`, `tools/family.toml`) vendored from
   [ops](https://github.com/khughitt/ops) (see [tools/README.md](tools/README.md)).
 

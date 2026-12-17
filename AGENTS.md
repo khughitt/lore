@@ -22,7 +22,7 @@ and require a fresh Projects render from `tasks resolve`. Other default checks r
 disk and use the existing fragment. `check --working-tree` selects disk and requires
 the live render. The executing assembler must equal its index bytes in a staged check.
 
-Use `just test-one tools/test_assemble_instructions.py -k staged` for staged cases.
+Use `just test-one tests/assembly -k staged` for staged cases.
 `just test-one` runs serially. `just test-fast` and `just test` both cover all tests in
 `tools/` and `tests/` on 4 pytest-xdist workers; there is no affected-only selection. Tests run in
 the locked environment `pyproject.toml` and `uv.lock` declare: `just setup` installs it
@@ -87,7 +87,8 @@ is a warning, while broken bindings or uncovered obligations are fatal.
   Claude Code and Codex session start and `lore-stale-notice` at Claude Code's.
 - `scripts/replay-codex-grants.py` and `scripts/codex_grant_replay/`: operator-triggered offline Codex grant replay CLI and harness (never auto-run in `just test` or CI; Layer 1 tests in `tests/test_codex_grant_fixtures.py`, live shim test in `tests/test_profile_tasks_live.py`).
 - `bin/assemble-instructions`: the sole artifact/manifest writer and guard.
-  `tools/`: assembly tests, pinned proof driver and vendored tooling;
+  `tests/assembly/`: domain-split assembly test suite;
+  `tools/`: remaining tests/fixtures, pinned proof driver and vendored tooling;
   task records live in the records root.
 
 ## Rules

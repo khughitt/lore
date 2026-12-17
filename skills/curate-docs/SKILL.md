@@ -26,6 +26,12 @@ outcome-measure note.
 
 ## 1. Root, revision, mechanical
 
+During setup, assign one run ID with
+`python3 -c 'import uuid; print(uuid.uuid4().hex)'`. Keep it with the requested
+scope and filters, UTC start (`date -u +%Y-%m-%dT%H:%M:%SZ`), reviewer and initial
+code and records revisions from steps 1–2 (full IDs where available). Preserve these in the
+private handoff across interruptions. Reuse them for publication retries.
+
 1. **Where.** Resolve the project through the tracker, never by walking the tree.
    `--project` given: that project's row in `tasks projects` (JSON) carries `checkout`,
    the code checkout, and `records`, where its task records live. Otherwise `tasks
@@ -489,6 +495,40 @@ has already expired, acknowledgment leaves the task undeferred: report that it m
 remain ready. An already acknowledged pass needs no repeat writes; report the
 observed state. Keep the generator's settings and use only acknowledgment mode.
 
+### Publish the completed review
+
+After the final note, track publication separately from resolution, confirmation,
+handoffs and acknowledgment. Complete the sequence above where possible even if
+publication fails. Publish even if a later step is blocked. A preliminary snapshot
+or an open review earns no date. For a terminal incomplete attempt use
+`partial`, null completion and the available evidence with explicit gaps
+instead of a final note.
+
+Resolve a single registered ops root with `tasks resolve ops --json`. Require
+`<ops>/bin/curation --version` to print `curation 1`. Follow the producer contract
+and example in its `docs/curation-runs.md`, including first-use backup and host
+checks. Use only the reviewed project's authorized records. Outside the review,
+the recorder alone may create and close its reusable log.
+
+- Freeze one observed v1 `docs.review` result for that prefix with the original
+  run inputs, procedure `curate-docs rubric v8` and review ID as owner. Use
+  `completed` and the final note's UTC `at` for completion. In `evidence` cite
+  the review ID, exact note timestamp and SHA256 of the UTF-8 note text without
+  an added newline. Verify the match by reading back the task. Preserve its
+  original commit and dirty paths even after edits.
+- Count sections eligible, selected, judged, excluded and skipped where known
+  (null otherwise). List files and read ranges in native coverage. Explain
+  partial reads, exclusions, unread portions, limited checks and criteria left
+  unjudged in limits. Preserve the note's verdicts. Count actual changed and
+  unchanged sections separately from proposals, human decisions and verified
+  finding owners filed as of publication. Keep unresolved counts, resolution
+  and acknowledgment state distinct.
+- Keep the exact JSON in the authorized private handoff until confirmed.
+  Run `<ops>/bin/curation record <result.json>`, then verify this ID with
+  `<ops>/bin/curation last --project <prefix> --include-runs`. On failure,
+  report the blocker and follow the contract's recovery steps. Retry only
+  that input, never edits, notes, owner filing or acknowledgment.
+
 ## 6. Summary to the human
 
 Lead with the pass outcome, the count of routine `keep` criteria, the review task
@@ -516,13 +556,16 @@ omitting empty groups:
 - **questions**: anything the pass could not judge, including a rule with a removal
   reason but unknown origin or purpose, with the reason and what was searched.
 
-Nothing else. A pass with nothing in those groups says so in one line.
+A pass with nothing in those groups says so in one line. Include the v1 closing
+summary with project, activity, run ID, scope, filters, completion, sections
+judged / selected / eligible, limits, action counts, evidence, log and attachment.
+Separate open decisions, acknowledgment blockers and publication failures.
 
 ## Bounds
 
 - The review creates one task at most, the review task. Findings become tasks in the
   resolution step, after the review note, one per finding.
-- During the review phase, execute only §1's mechanical checks and §5's tracker
+- During the review phase, execute only §1’s setup and mechanical checks and §5’s tracker
   commands; nothing from the judged documents is executed. After the pre-edit snapshot,
   §4's edit phase permits the required setup, baseline and gates; §5's acknowledgment
   commands follow the notes and finding-owner handoffs.

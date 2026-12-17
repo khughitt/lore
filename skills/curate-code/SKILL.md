@@ -14,6 +14,11 @@ This is a read-only assessment, not permission to implement or file its proposal
 Run `/curate-code [--project <prefix>]` for the named project or, by default,
 the project that `tasks where` identifies in the current checkout.
 
+Assign one run ID with `python3 -c 'import uuid; print(uuid.uuid4().hex)'`.
+Keep it on the owning task with the request, filters, reviewer, snapshot
+(`date -u +%Y-%m-%dT%H:%M:%SZ`) and original code and records revisions
+(full IDs where available). Carry those inputs through interruptions and retries.
+
 Use the tasks skill for the owning review task. Resolve the target prefix with
 `tasks projects --json`: `<checkout>` is its code checkout and `<records>` is its
 full project records directory, not merely `docs/specs`. Read `<checkout>/README.md`,
@@ -137,8 +142,42 @@ The report contains, in order:
 
 These are caps and useful target sizes, not quotas: report fewer when evidence
 supports fewer, explaining the shortfall. Never pad with unsafe changes or invent
-an owner decision. Present the report for owner acceptance; only after acceptance
+an owner decision. Publish the review evidence below and present the report
+for owner acceptance even if publication fails. Only after acceptance
 may the controller file the accepted items, checking overlap again then.
+
+## Publish review evidence
+
+Once controller checks, the independent critic, dispositions and final report
+are complete, freeze one observed v1 `code.review` result. Report completion
+at finalization in UTC whole seconds, independently of later owner decisions.
+A parked review has no completion date. A terminal incomplete review is
+`partial` with null completion and explicit gaps.
+
+Resolve one registered ops root through `tasks resolve ops --json`. Require
+`<ops>/bin/curation --version` to print `curation 1`. Follow its
+`docs/curation-runs.md` producer contract and example, including first-use
+backup and host checks. The controller alone publishes to the reviewed
+project's authorized records. The recorder may create and close its reusable
+log. Leave reviewed code untouched.
+
+- Use the target prefix, original run inputs, skill revision as procedure
+  and owning task ID. Link exact report, critic and disposition evidence
+  by path and revision or digest. Keep foreign project details private.
+- Count eligible, selected, judged, excluded and skipped **hotspots** where
+  known (null otherwise). Record the scan window and ranking, examined paths
+  and ranks in native coverage. Explain exclusions, sampling, evidence gaps
+  and unexamined candidates in limits. Never imply project-wide coverage.
+- Preserve verified proposals, withdrawals and questions as native verdicts.
+  Count proposals and decisions separately. Changed and filed are zero.
+- Keep the exact JSON in the authorized private handoff until confirmed.
+  Run `<ops>/bin/curation record <result.json>` and verify the run ID with
+  `<ops>/bin/curation last --project <prefix> --include-runs`. After a
+  failure follow the contract's recovery steps and retry that input alone.
+  Do not repeat the review or file anything on a publication retry.
+- Include project, activity, run ID, scope, filters, completion, hotspots
+  judged / selected / eligible, limits, action counts, evidence, log and
+  attachment in the summary. Separate pending decisions and recording errors.
 
 ## Stop signs
 

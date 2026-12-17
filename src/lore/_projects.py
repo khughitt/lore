@@ -56,7 +56,7 @@ def _identity(prefix, entry):
     """(name, aliases, purpose), or None when the entry has no identity snapshot yet. A
     missing snapshot renders as a placeholder rather than refusing, so `just assemble` in
     lore always succeeds and the block shows its own gap where a reader will see it."""
-    if 'name' not in entry and 'purpose' not in entry:
+    if not any(key in entry for key in ('name', 'purpose', 'aliases', 'snapshot')):
         return None
     for key in ('name', 'purpose'):
         if not isinstance(entry.get(key), str) or not entry[key]:

@@ -752,8 +752,9 @@ def test_resolver_drift_and_failure_are_reported_and_skip_is_narrow(world):
 
 def test_entry_without_identity_renders_a_placeholder_naming_the_repair(world):
     rows = read_rows(world)
-    del rows[2]['entry']['name'], rows[2]['entry']['purpose']
-    del rows[3]['entry']['name'], rows[3]['entry']['purpose']
+    for index in (2, 3):
+        for key in ('name', 'purpose', 'aliases', 'snapshot'):
+            rows[index]['entry'].pop(key, None)
     write_resolver(world.root.parent, rows)
     assert build(world).returncode == 0
     text = (world.root / 'instructions/fragments/projects.md').read_text()
@@ -763,10 +764,18 @@ def test_entry_without_identity_renders_a_placeholder_naming_the_repair(world):
     assert build(world, 'check').returncode == 0
 
 
-@pytest.mark.parametrize('damage', ['identity', 'warning', 'unknown-profile'])
+@pytest.mark.parametrize('damage', ['identity', 'stray-aliases', 'empty-aliases', 'stray-snapshot', 'warning', 'unknown-profile'])
 def test_resolver_entries_that_cannot_render_fail_with_the_repair(world, damage):
     rows = read_rows(world)
     if damage == 'identity': rows[2]['entry']['purpose'] = ''
+    elif damage == 'stray-aliases':
+        del rows[2]['entry']['name'], rows[2]['entry']['purpose']
+    elif damage == 'empty-aliases':
+        del rows[2]['entry']['name'], rows[2]['entry']['purpose']
+        rows[2]['entry']['aliases'] = []
+    elif damage == 'stray-snapshot':
+        del rows[2]['entry']['name'], rows[2]['entry']['purpose'], rows[2]['entry']['aliases']
+        rows[2]['entry']['snapshot'] = {'source': 'seeded', 'refreshed': '2026-11-15T20:48:13Z'}
     elif damage == 'unknown-profile': rows[2]['entry']['profile'] = 'nonesuch'
     write_resolver(world.root.parent, rows)
     if damage == 'warning':
@@ -776,7 +785,11 @@ def test_resolver_entries_that_cannot_render_fail_with_the_repair(world, damage)
         path.write_text(json.dumps(replies))
     result = build(world)
     assert result.returncode == 1 and b'Traceback' not in result.stderr
-    assert {'identity': b'mind6: records entry has an invalid identity purpose', 'warning': b'cannot read its config',
+    assert {'identity': b'mind6: records entry has an invalid identity purpose',
+            'stray-aliases': b'mind6: records entry has an invalid identity name',
+            'empty-aliases': b'mind6: records entry has an invalid identity name',
+            'stray-snapshot': b'mind6: records entry has an invalid identity name',
+            'warning': b'cannot read its config',
             'unknown-profile': b'unknown or invalid profile'}[damage] in result.stderr
     assert not (world.root / 'instructions/AGENTS.manifest.json').exists()
 
@@ -965,7 +978,7 @@ def test_projects_fragment_structure_and_resolver_failures_are_guarded(world, ch
     if change == 'missing':
         if skip: projects.unlink()
         else:
-            # Only the fixture tasks and the interpreter are reachable, so no host tasks answers.
+            # Only git is reachable, so no tasks (fixture or host) answers.
             bare = world.root.parent / 'bare-bin'; bare.mkdir()
             (bare / 'git').symlink_to(shutil.which('git'))
             env = {**world.env, 'PATH': str(bare)}

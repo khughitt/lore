@@ -1390,5 +1390,5 @@ the Feedback section above says when.
 - `obs` — Execution evidence: session and task indexing, joins, baselines, and their reports.
 - `ops` — Shared tooling in bin/ (including the vendored tt, ops-check, ops-docs), the git and gh policy hooks, the Claude Code hooks (sessionstart, claim-guard, capture-notice, provenance), profiles and gates.
 - `relay` — Harness adapters, hook dispatch to non-Claude harnesses, the live-agent registry, and relay identity.
-- `tasks` — The tasks CLI and its tasks, curate, and scope skills.
+- `tasks` — The tasks CLI and its tasks, curate-tasks, and scope skills.
 <!-- ops:projects end -->

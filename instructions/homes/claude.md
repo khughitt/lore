@@ -774,7 +774,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 284d21da6f6dfafc) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 284d21da6f6dfafc. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 284d21da6f6dfafc --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation bf3f320e738cf67d) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation bf3f320e738cf67d. For any other checkout, or with no matching block, run `lore context checkout-rules --generation bf3f320e738cf67d --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -1309,5 +1309,5 @@ the Feedback section above says when.
 - `obs` — Execution evidence: session and task indexing, joins, baselines, and their reports.
 - `ops` — Shared tooling in bin/ (including the vendored tt, ops-check, ops-docs), the git and gh policy hooks, the Claude Code hooks (sessionstart, claim-guard, capture-notice, provenance), profiles and gates.
 - `relay` — Harness adapters, hook dispatch to non-Claude harnesses, the live-agent registry, and relay identity.
-- `tasks` — The tasks CLI and its tasks, curate, and scope skills.
+- `tasks` — The tasks CLI and its tasks, curate-tasks, and scope skills.
 <!-- ops:projects end -->

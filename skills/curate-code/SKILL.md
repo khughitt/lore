@@ -1,5 +1,5 @@
 ---
-name: distillation-review
+name: curate-code
 description: Use when asked for a project distillation pass, or to find deletion, simplification and consolidation opportunities in a fast-moving project's code and test architecture. Not for task-corpus curation or public-guide prose drift.
 ---
 
@@ -10,6 +10,9 @@ A small implementation is not sufficient evidence that its contract is unnecessa
 This is a read-only assessment, not permission to implement or file its proposals.
 
 ## Scope and inputs
+
+Run `/curate-code [--project <prefix>]` for the named project or, by default,
+the project that `tasks where` identifies in the current checkout.
 
 Use the tasks skill for the owning review task. Resolve the target prefix with
 `tasks projects --json`: `<checkout>` is its code checkout and `<records>` is its

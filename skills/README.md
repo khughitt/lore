@@ -1,6 +1,6 @@
 # skills
 
-hq's `links.toml` declares `~/.agents/skills` as a real directory of individual links
+HQ combines `links.toml` and `local/links.toml` to serve `~/.agents/skills` as a real directory of individual links
 into this repository, into the tasks, mind6, flows, hq and quarry checkouts, and into
 the superpowers submodule here;
 it is the skill directory for every harness other
@@ -9,7 +9,7 @@ cache. Its readers are Codex (shown as root `r0`), OpenCode (a recursive `**/SKI
 scan) and Crush (dotfiles' `crush/patch_skills_user_invocable.py` patches the
 directory for its command palette).
 
-Upstream revisions are pinned by the Git submodules; hq's `links.toml` records
+Upstream revisions are pinned by the Git submodules; hq's `local/links.toml` records
 which skills are served. There is no separate installer lock inventory.
 
 The layout is flat: every skill is served at `~/.agents/skills/<name>/SKILL.md`,
@@ -19,15 +19,15 @@ dropped or added. Keep new skills at this depth.
 
 - `specialist/` loads a pinned recipe. `build-specialist/` guides pack authors through a sourced quick pass and independently verified deeper work. Both are served once hq declares and applies their links for a home.
 - `curate-docs/` — the documentation-review rubric (ops
-  `docs/project-guides.md` and `docs/operations.md`), shaped like `curate`.
-  Served by a `lore:skills/curate-docs` declaration in hq's `links.toml` for each home
+  `docs/project-guides.md` and `docs/operations.md`), shaped like `curate-tasks`.
+  Served by a `lore:skills/curate-docs` declaration in hq's `local/links.toml` for each home
   surface.
-- `distillation-review/` — read-only code and test-architecture distillation with
+- `curate-code/` — read-only code and test-architecture distillation with
   provenance checks, controller verification and an independent critic before
-  owner acceptance. Harness delivery requires `lore:skills/distillation-review`
-  declarations on both home surfaces in hq's `links.toml`.
-- `tasks`, `curate`, `scope` — served from the tasks checkout by declarations in
-  hq's `links.toml`. A new skill is a declaration there for each home surface;
+  owner acceptance. Harness delivery requires `lore:skills/curate-code`
+  declarations on both home surfaces in hq's `local/links.toml`.
+- `tasks`, `curate-tasks`, `scope` — served from the tasks checkout by declarations in
+  hq's `local/links.toml`. A new skill is a declaration there for each home surface;
   `just link --apply` creates the links.
 - `quick-add` — served from the mind6 checkout's `skills/quick-add`. Linking needs
   no active release; invocation first checks the installed native CLI with the
@@ -74,7 +74,7 @@ dropped or added. Keep new skills at this depth.
   That marketplace entry pins no commit, so install or update the plugin only while
   upstream's default branch is at the release tag. Bump with
   `git -C vendor/superpowers checkout <tag>` and commit the pointer; when the
-  release adds or removes a skill, add or remove its declaration in hq's `links.toml`
+  release adds or removes a skill, add or remove its declaration in hq's `local/links.toml`
   (`lore:vendor/superpowers/skills/<name>`), in the commit after the bump here.
   Move a removed home link's declaration to `[retired]`, keeping its
   former target so `just link --apply` can safely remove it. On a fresh clone,

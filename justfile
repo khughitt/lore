@@ -38,7 +38,7 @@ venv_guard := "{ .venv/bin/python -c \"import pytest, xdist\" >/dev/null 2>&1 ||
 # Temporary JUnit reports let tt record each run's five slowest tests.
 fast_cmd := venv_guard + " && PYTHONPATH=\"src${PYTHONPATH:+:$PYTHONPATH}\" .venv/bin/python -m pytest -n 4 tools tests -q -rs --junitxml=\"${TT_JUNIT_DIR:?run through tt}/pytest.xml\""
 test_cmd := venv_guard + " && PYTHONPATH=\"src${PYTHONPATH:+:$PYTHONPATH}\" .venv/bin/python -m pytest -n 4 tools tests -q -rs --junitxml=\"${TT_JUNIT_DIR:?run through tt}/pytest.xml\""
-check_cmd := "python3 tools/ops-check && python3 tools/ops-docs check && tasks check && python3 bin/assemble-instructions check && python3 -m py_compile bin/skill-sizes.py bin/assemble-instructions tools/instruction-assembly-proof-driver.py hooks/claude-profile bin/lore bin/git-identity-check && python3 -m compileall -q src/lore && python3 bin/lore context check"
+check_cmd := "python3 tools/ops-check && python3 tools/ops-docs check && tasks check && python3 bin/assemble-instructions check && python3 -m py_compile bin/skill-sizes.py bin/assemble-instructions tools/instruction-assembly-proof-driver.py hooks/claude-profile bin/lore bin/git-identity-check && python3 -m compileall -q src/lore scripts && python3 bin/lore context check"
 
 # Staged paths that cannot change the code checks' verdict: a commit staging only these
 # runs docs_check_cmd instead of check_cmd. fnmatch globs, `*` crossing `/`. Narrow it

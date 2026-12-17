@@ -64,15 +64,18 @@ def test_identity_check_sandbox_rule_reads_the_installed_resolver(profile_world,
 def test_codex_grant_live_tasks_decision_shim_and_clone(tmp_path):
     """Isolated fixture tasks registry, format-2 pinned approval decision, logging PATH shim, and cloning."""
     import json
-    from lore.replay import (
+    import sys
+
+    lore_root = Path(__file__).resolve().parents[1]
+    if str(lore_root / 'scripts') not in sys.path:
+        sys.path.insert(0, str(lore_root / 'scripts'))
+    from codex_grant_replay import (
         build_pair1_workspace,
         clone_run_root,
         init_fixture_tasks_registry,
         install_tasks_shim,
         render_fixture_profile_header,
     )
-
-    lore_root = Path(__file__).resolve().parents[1]
     real_tasks = require_tasks(os.environ)
 
     run1a = tmp_path / 'run-1a'

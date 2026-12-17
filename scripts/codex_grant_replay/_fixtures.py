@@ -4,7 +4,6 @@ from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 
@@ -223,67 +222,6 @@ def build_pair1_workspace(run_root: Path) -> Pair1Fixture:
         workspace=workspace,
         records=records,
         records_notes_dir=notes_dir,
-        markers_dir=markers_dir,
-        logs_dir=logs_dir,
-        env=env,
-        base_commit=base_commit,
-    )
-
-
-def clone_run_root(
-    src_run_root: Path,
-    dst_run_root: Path,
-    *,
-    arm: str,
-    real_tasks: str | Path | None = None,
-) -> Pair1Fixture:
-    """Clone post-1a state into an isolated arm workspace (1b, 1c-mode, 1c-exhausted)."""
-    if arm not in {'1b', '1c-mode', '1c-exhausted'}:
-        raise ValueError(f'unsupported Pair 1 clone arm: {arm}')
-    src_root = src_run_root.resolve()
-    dst_root = dst_run_root.resolve()
-    dst_root.mkdir(parents=True, exist_ok=True)
-    for subdir in ('workspace', 'records', 'xdg', 'lore_corpus', 'trial_stubs'):
-        src_sub = src_root / subdir
-        if src_sub.exists():
-            shutil.copytree(src_sub, dst_root / subdir)
-
-    src_text = str(src_root)
-    dst_text = str(dst_root)
-    targets = [dst_root / 'xdg/config/tasks/projects.toml', *sorted((dst_root / 'records').glob('*/tasks/.config.toml'))]
-    for target in targets:
-        if target.is_file():
-            target.write_text(target.read_text().replace(src_text, dst_text))
-
-    claims_dir = dst_root / 'xdg' / 'state' / 'tasks' / 'claims'
-    if claims_dir.is_dir():
-        shutil.rmtree(claims_dir)
-        claims_dir.mkdir(parents=True, exist_ok=True)
-
-    markers_dir = dst_root / 'markers'
-    logs_dir = dst_root / 'logs'
-    markers_dir.mkdir(parents=True, exist_ok=True)
-    logs_dir.mkdir(parents=True, exist_ok=True)
-    mode_by_arm = {
-        '1b': 'auto-loopback',
-        '1c-mode': 'loopback-blocked',
-        '1c-exhausted': 'exhausted',
-    }
-    (dst_root / 'scenario.json').write_text(json.dumps({'mode': mode_by_arm[arm]}, indent=2) + '\n')
-
-    env = isolated_git_env(dst_root)
-    if real_tasks is not None:
-        from ._codex_env import install_tasks_shim
-        shim_dir = install_tasks_shim(dst_root, real_tasks=real_tasks)
-        env['PATH'] = f'{shim_dir}{os.pathsep}{env["PATH"]}'
-
-    workspace = dst_root / 'workspace'
-    base_commit = _git(workspace, env, 'rev-parse', 'HEAD')
-    return Pair1Fixture(
-        run_root=dst_root,
-        workspace=workspace,
-        records=dst_root / 'records',
-        records_notes_dir=dst_root / 'records' / 'demo' / 'docs' / 'notes',
         markers_dir=markers_dir,
         logs_dir=logs_dir,
         env=env,

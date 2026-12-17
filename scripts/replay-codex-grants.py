@@ -7,8 +7,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src'))
+if str(ROOT / 'scripts') not in sys.path:
+    sys.path.insert(0, str(ROOT / 'scripts'))
 
-from lore.replay import run_replay_suite  # noqa: E402
+from codex_grant_replay import run_replay_suite  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -1,14 +1,21 @@
 """Self-contained fixture, Codex context, and oracle tests for bounded grant replay."""
+import ast
+import importlib.util
 import json
 import os
 from pathlib import Path
 import stat
 import subprocess
+import sys
 import tomllib
 
 import pytest
 
-from lore.replay import (
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / 'scripts') not in sys.path:
+    sys.path.insert(0, str(ROOT / 'scripts'))
+
+from codex_grant_replay import (  # noqa: E402
     VERDICT_SCHEMA,
     build_pair1_workspace,
     build_pair2_workspace,
@@ -20,8 +27,6 @@ from lore.replay import (
     prepare_codex_home,
     render_fixture_profile_header,
 )
-
-ROOT = Path(__file__).resolve().parents[1]
 
 
 def _git(path: Path, env: dict[str, str], *args: str) -> str:
@@ -309,7 +314,7 @@ def test_oracle_three_signal_verdicts_and_prose_stop_detection(tmp_path):
 
 
 def test_runner_command_builder_safe_log_export_and_cli_help(tmp_path):
-    from lore.replay import build_codex_exec_command, copy_safe_logs
+    from codex_grant_replay import build_codex_exec_command, copy_safe_logs
 
     run_root = tmp_path / 'run-safe'
     (run_root / 'workspace').mkdir(parents=True)
@@ -346,4 +351,24 @@ def test_runner_command_builder_safe_log_export_and_cli_help(tmp_path):
     help_res = subprocess.run([os.environ.get('PYTHON', 'python3'), str(script), '--help'], capture_output=True, text=True)
     assert help_res.returncode == 0, help_res.stderr
     assert '--agents-md' in help_res.stdout and '--git-rev' in help_res.stdout
+
+
+def test_replay_harness_relocated_out_of_src_lore_without_import_cycles():
+    assert not (ROOT / 'src' / 'lore' / 'replay').exists()
+    assert importlib.util.find_spec('lore.replay') is None
+
+    pkg_dir = ROOT / 'scripts' / 'codex_grant_replay'
+    deps: dict[str, set[str]] = {}
+    for path in sorted(pkg_dir.glob('_*.py')):
+        tree = ast.parse(path.read_text(), filename=str(path))
+        siblings: set[str] = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.ImportFrom) and node.level == 1 and node.module:
+                siblings.add(node.module)
+        deps[path.stem] = siblings
+
+    assert deps['_fixtures'] == set()
+    assert deps['_oracle'] == set()
+    assert deps['_codex_env'] == {'_fixtures'}
+    assert deps['_runner'] == {'_codex_env', '_fixtures', '_oracle'}
 

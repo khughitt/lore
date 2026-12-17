@@ -1,6 +1,7 @@
 """Synthetic fixtures, isolated Codex context setup, and verdict checks for grant replay."""
 from ._codex_env import (
     CodexHomeLayout,
+    clone_run_root,
     init_fixture_tasks_registry,
     install_tasks_shim,
     prepare_codex_home,
@@ -13,7 +14,6 @@ from ._fixtures import (
     build_pair1_workspace,
     build_pair2_workspace,
     build_pair3_workspace,
-    clone_run_root,
     init_fixture_repo,
     isolated_git_env,
 )

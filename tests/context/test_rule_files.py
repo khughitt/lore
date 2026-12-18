@@ -108,6 +108,11 @@ def test_only_always_on_files_count_toward_the_always_on_limit():
     (layout(extra='unknown = true\n'), "10-tests has unknown key 'unknown'"),
     (b'schema = 1\nfile_limit = 24000\nalways_on_limit = 44000\n', 'layout declares no file'),
     (b'schema = [', 'layout is not TOML'),
+    (layout(file_limit=0), 'layout file_limit must be a positive integer'),
+    (layout().replace(b'always_on_limit = 44000', b'always_on_limit = "44000"'),
+     'layout always_on_limit must be a positive integer'),
+    (layout(tests_rules='rules = "rule:x"'), '10-tests rules must be a list of strings'),
+    (layout(tests_fragments='fragments = [1]'), '10-tests fragments must be a list of strings'),
 ])
 def test_layout_problems_are_refused(raw, message):
     with pytest.raises(ContextError, match=message):
@@ -211,3 +216,9 @@ def test_a_staged_check_lists_stray_outputs_from_the_index(layout_repo):
 def test_listing_the_index_outside_a_repository_is_refused(tmp_path):
     with pytest.raises(ContextError, match='cannot list instructions/homes from the index'):
         layout_homes(tmp_path, 'index')
+
+
+def test_a_home_directory_with_an_invalid_name_is_a_problem(layout_repo):
+    root = layout_repo
+    (root / 'instructions/homes/Not_A_Home').mkdir()
+    assert any("invalid home name 'Not_A_Home'" in problem for problem in check(root)[0])

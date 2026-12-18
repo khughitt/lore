@@ -4,8 +4,8 @@ Type: data model, guide; document types 1. Covers the selection context (schema 
 `instructions/selection-context.json`), the applicability file
 (`instructions/applicability.toml`), the selection record (schema 1) and the `lore context`
 commands. Band change workers requesting global context are the live selection
-consumer. The personal Claude home has a selected-file and start-hook delivery route.
-Its activation is tracked separately in lore-bc38c3. The package is
+consumer. The personal and work Claude homes share one selected-file and start-hook
+delivery route, wired by hq; every other home links the full artifact. The package is
 `src/lore/context/`; the assembler and the manifest format are in
 [instruction-formats.md](instruction-formats.md).
 
@@ -245,7 +245,7 @@ The selector reads no live state. Every fact comes from the supplied context.
 ## Home files and checkout rules
 
 `instructions/homes/claude.json` declares the facts shared by readers of the
-personal Claude home. The generator selects the live rules for those facts.
+personal and work Claude homes. The generator selects the live rules for those facts.
 A current applicability entry can route a rule to the hook when it depends on a
 checkout or host fact, its other facts are known in the home, and its tests name
 no duty. Rules joined by `requires` or `accompanies` stay in the file when selected.

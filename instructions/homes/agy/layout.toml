@@ -9,8 +9,9 @@ schema = 1
 # agy cuts a rule file at 24,000 bytes.
 file_limit = 24000
 
-# agy inlines about 60,000 bytes of rule text and prefers a project's own rules to these.
-# The ceiling leaves room for the largest project guide (13,009 bytes when measured).
+# agy's rules budget is 20,000 tokens, shared with a project's own rules: about 60,000 bytes
+# of this corpus's text when measured. The ceiling is that byte figure less the largest
+# project guide (13,009 bytes when measured) and a margin.
 always_on_limit = 44000
 
 

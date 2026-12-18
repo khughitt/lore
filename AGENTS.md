@@ -59,7 +59,7 @@ is a warning, while broken bindings or uncovered obligations are fatal.
 - `instructions/AGENTS.md` and its manifest hold global instructions and provenance.
   hq `./links.toml` serves the instructions. Root `AGENTS.md` guides this repository.
 - `instructions/homes/` holds home contexts and the outputs refreshed by `just assemble`;
-  `instructions/homes/agy/` holds agy's rule-file layout and files (`docs/context-selection.md`).
+  `instructions/homes/agy/` is agy's plugin: its rule-file layout and files (`docs/context-selection.md`).
 - `instructions/assembly.toml` and `instructions/fragments/`: editable catalog and
   policy sources; `projects.md` is generated from `tasks resolve`.
 - `profiles/`: public definitions and profile/store prose resolved by lore; private values stay in records.

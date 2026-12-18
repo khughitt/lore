@@ -295,14 +295,26 @@ whole artifact as a partition, with no selection by facts. A directory
 `instructions/homes/<home>/` holds `layout.toml` and the generated `rules/<name>.md`.
 `agy` is the one such home.
 
-agy 1.6.0 cuts a rule file at 24,000 bytes, on a line boundary. It inlines files with
-`trigger: always_on` until global and project rules together reach about 60,000 bytes,
-keeps a project's own rules ahead of global ones, and replaces the rest with their paths
-under a notice that they exceeded the rules budget. A file with `trigger: model_decision`
-is never inlined: agy lists its path and `description`, and the agent opens it when the
-description applies. A file in a rules directory with no front matter is not loaded. The
-per-file limit is stated in agy's bundled customization guide; the other behaviour was
-measured on that build with marker files.
+The agy home also holds `plugin.json`, which makes the directory an agy plugin, and hq
+links it into agy's plugin directory. agy 1.6.0 skips a symlinked rule file and a
+symlinked rules directory but follows a symlinked plugin directory and loads the rule
+files inside it with their triggers, so the files reach agy as a plugin's rules, never as
+links in its rules directory. `agy plugin validate instructions/homes/agy` counts the
+rule files agy would load.
+
+agy's bundled customization guide states two limits: a rule file is cut at 24,000 bytes,
+on a line boundary, and always-on and global rules share a budget of 20,000 tokens, past
+which agy replaces rule files with their paths under a notice that they exceeded the
+budget. With this corpus's text the budget came to about 60,000 bytes (59,225 were
+inlined, 60,300 were not), so `always_on_limit` is a byte figure standing in for a token
+budget: text that tokenises more densely can be replaced by its path below the ceiling.
+A file with `trigger: always_on` is inlined within that budget. A file with
+`trigger: model_decision` is never inlined: agy lists its path and `description`, and the
+agent opens it when the description applies. A file in a rules directory with no front
+matter is not loaded. The triggers, the byte figure and the symlink behaviour were
+measured on that build with marker files. When the single global `AGENTS.md` and a
+project's rules together passed the budget, agy replaced the global file; which of a
+plugin's rule files it replaces first was not measured.
 
 ```toml
 schema = 1
@@ -328,7 +340,7 @@ fragments = ["tests"]
 | `always_on_limit` | The most the `always_on` files may total, in bytes: the harness's inline allowance less room for a project's own rules. |
 | `name` | The output is `rules/<name>.md`. Lowercase letters, digits and hyphens. The harness lists files by path, so a numeric prefix orders them. |
 | `trigger` | `always_on` or `model_decision`. |
-| `description` | Required for `model_decision` and refused for `always_on`: the condition under which the agent reads the file. One line that starts with a capital letter and holds no `": "` or `" #"`, so it needs no quoting in the front matter. |
+| `description` | Required for `model_decision` and refused for `always_on`: the condition under which the agent reads the file. One line of two or more words that starts with a capital letter, holds only printable characters and no `": "` or `" #"`, so every YAML reader takes it unquoted as that string. |
 | `fragments` | Manifest fragment ids. A generated fragment is placed only this way. |
 | `rules` | Rule ids (`rule:<32 hex>`). |
 
@@ -336,7 +348,8 @@ A rule named under `rules` goes to that file. Every other rule goes to the file 
 its fragment, so a fragment can keep most of its rules in one file while a few are listed
 elsewhere. Each file is the front matter followed by the artifact reduced to that file's
 rules and generated blocks, in artifact order, under the headings above them. A generated
-block closes the section above it.
+block closes the section above it, and a heading that holds none of a file's lines is left
+out of that file.
 
 The render refuses a rule or generated fragment that no file receives; a rule listed twice
 or a fragment named twice; an id that is not in the manifest; a file that receives nothing;
@@ -344,11 +357,12 @@ a file over `file_limit`; `always_on` files over `always_on_limit`; and prose in
 artifact outside every rule and generated block, which no file could hold. A new rule in a
 fragment that no file names therefore fails `lore context check` until the layout places it.
 
-`lore context homes` writes each file and removes every other entry in `rules/`.
-`lore context check` compares each file with a fresh render and reports an entry the
-layout does not name. A directory under `instructions/homes/` without a layout is a
+`lore context homes` writes each file and removes a tracked file the layout no longer
+names. It writes nothing when `rules/` holds an entry git does not track, or when `rules/`
+or an output file is a symlink. `lore context check` compares each file with a fresh
+render and reports an entry the layout does not name. A directory under `instructions/homes/` without a layout is a
 problem. Checks read the layout and the files from the same view as the corpus.
 
 A rule that refers to "the rule above" or "below" can point into another file after the
 split. When a project's own rules are large enough, agy can still replace an `always_on`
-global file with its path.
+file with its path.

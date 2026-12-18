@@ -14,6 +14,7 @@ from ._git import EXECUTING_ROOT
 from ._homes import write_homes
 from ._projection import project
 from ._record import build_record, selector_identity
+from ._rule_files import write_rule_files
 from ._serving import recovery_line, registered_root, resolve, serve, source_revision, validate_lookup
 
 
@@ -30,6 +31,7 @@ def run(args, cwd, root=EXECUTING_ROOT, *, env=None):
             return _explain(root, args)
         if args.command == 'homes':
             write_homes(root)
+            write_rule_files(root)
             return 0
         if args.command == 'check':
             return _check(root)

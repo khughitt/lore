@@ -6,6 +6,7 @@ from ._errors import ContextError
 from ._facts import load_context
 from ._homes import check_homes
 from ._record import build_record, selector_identity
+from ._rule_files import check_rule_files
 from ._selection import decide
 from ._serving import check_home_sizes
 
@@ -44,6 +45,7 @@ def check(root, view='auto'):
                 problems.append('empty-context selection differs from the artifact'
                                 + (' in shadow mode' if shadow else ''))
         problems.extend(check_homes(root, view))
+        problems.extend(check_rule_files(root, view))
         if not problems:
             problems.extend(check_home_sizes(root, view))
     return problems, _applicability.stale(entries, rules)

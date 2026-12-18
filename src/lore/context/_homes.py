@@ -162,10 +162,10 @@ def write_homes(root):
             path = Path(root) / home_path(home, suffix)
             if path.is_symlink():
                 raise ContextError(f'refusing to replace symlink {path}')
-            _atomic_write(path, data)
+            atomic_write(path, data)
 
 
-def _atomic_write(path, data):
+def atomic_write(path, data):
     temporary = None
     try:
         with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as temp:

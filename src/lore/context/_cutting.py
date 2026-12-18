@@ -1,4 +1,4 @@
-"""Remove omitted rules' lines from the artifact, with the headings and blank runs they empty."""
+"""Remove rules' lines from the artifact, with the headings and blank runs they empty."""
 import re
 
 FENCE_OPEN = re.compile(rb' {0,3}(`{3,}|~{3,})(.*)\n$')
@@ -19,6 +19,27 @@ def cut(corpus, omitted, *, insert_at=None, insertion=b''):
         kinds.insert(index, 'text')
         removed.insert(index, False)
     return _join(lines, kinds, removed)
+
+
+def keep(corpus, rules, generated=()):
+    """The artifact reduced to the given rules and generated ranges, under their headings."""
+    lines, kinds, owners = _classify(corpus)
+    removed, ends, offset = [], set(), 0
+    for i, (line, kind, owner) in enumerate(zip(lines, kinds, owners)):
+        if kind == 'rule':
+            removed.append(owner not in rules)
+        else:
+            removed.append(kind == 'generated' and not any(s <= offset < s + n for s, n in generated))
+        if kind == 'generated' and (not i or kinds[i - 1] != 'generated'):
+            ends.add(i)
+        offset += len(line)
+    _empty_sections(lines, kinds, removed, None, ends)
+    return _join(lines, kinds, removed)
+
+
+def unowned_text(corpus):
+    """1-based numbers of the lines that are prose outside every rule and generated range."""
+    return [number for number, kind in enumerate(_classify(corpus)[1], 1) if kind == 'text']
 
 
 def _classify(corpus):
@@ -71,18 +92,22 @@ def _level(line):
     return len(HEADING.match(line).group(1))
 
 
-def _empty_sections(lines, kinds, removed, lost):
-    """Remove each section that lost rule text and keeps no rule line and no generated line."""
+def _empty_sections(lines, kinds, removed, lost, ends=()):
+    """Remove each section that lost lines (every section, when `lost` is None) and keeps
+    no rule line and no generated line.
+
+    A section runs to the next heading of its level or above, or to a line in `ends`
+    (the first line of a generated block, when the block is not part of the section above)."""
     for i, kind in enumerate(kinds):
         if kind != 'heading' or removed[i]:
             continue
         level = _level(lines[i])
-        end = next((j for j in range(i + 1, len(lines)) if kinds[j] == 'heading' and _level(lines[j]) <= level),
-                   len(lines))
+        end = next((j for j in range(i + 1, len(lines))
+                    if j in ends or (kinds[j] == 'heading' and _level(lines[j]) <= level)), len(lines))
         section = range(i + 1, end)
-        if not any(lost[j] for j in section):
+        if lost is not None and not any(lost[j] for j in section):
             continue
-        if any((kinds[j] == 'rule' and not removed[j]) or kinds[j] == 'generated' for j in section):
+        if any(kinds[j] in ('rule', 'generated') and not removed[j] for j in section):
             continue
         for j in (i, *section):
             removed[j] = True

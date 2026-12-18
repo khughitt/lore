@@ -196,3 +196,13 @@ def test_outputs_without_their_layout_are_a_problem(layout_repo, staged):
     if staged:
         git(root, 'add', LAYOUT)
     assert any(LAYOUT in problem for problem in check(root)[0])
+
+
+def test_a_staged_check_lists_stray_outputs_from_the_index(layout_repo):
+    root = layout_repo
+    stray = root / RULES / '99-old.md'
+    stray.write_bytes(b'left behind')
+    git(root, 'add', f'{RULES}/99-old.md')
+    stray.unlink()
+    assert any('99-old.md is not in the layout' in problem for problem in check(root)[0])
+    assert check(root, 'working')[0] == []

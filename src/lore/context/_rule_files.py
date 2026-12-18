@@ -15,8 +15,6 @@ from ._homes import atomic_write
 LAYOUT = 'layout.toml'
 OUTPUTS = 'rules'
 TRIGGERS = ('always_on', 'model_decision')
-# A YAML plain scalar that needs no quoting: the harness reads the description from front matter.
-PLAIN = re.compile(r'[A-Z][^\x00-\x1f]*')
 
 
 @dataclass(frozen=True)
@@ -51,6 +49,8 @@ def parse_layout(raw):
         raise ContextError('layout declares no file')
     files = []
     for table in tables:
+        if not isinstance(table, dict):
+            raise ContextError('layout file entries must be tables')
         file = _file(table)
         if any(file.name == other.name for other in files):
             raise ContextError(f'file {file.name} is declared twice')
@@ -78,15 +78,20 @@ def _file(table):
             raise ContextError(f'{name} is always_on and takes no description')
     elif not description:
         raise ContextError(f'{name} needs a description: the condition under which the harness reads it')
-    elif not isinstance(description, str) or not PLAIN.fullmatch(description) or description != description.strip() \
-            or ': ' in description or ' #' in description or description.endswith(':'):
-        raise ContextError(f'{name} description must be one plain line that starts with a capital letter '
-                           'and holds no ": " or " #"')
+    elif not isinstance(description, str) or not _plain(description):
+        raise ContextError(f'{name} description must be one plain line of two or more words that starts with '
+                           'a capital letter and holds no ": " or " #"')
     for key in ('fragments', 'rules'):
         value = table.get(key, [])
         if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
             raise ContextError(f'{name} {key} must be a list of strings')
     return RuleFile(name, trigger, description, tuple(table.get('fragments', [])), tuple(table.get('rules', [])))
+
+
+def _plain(text):
+    """Whether every YAML reader takes the text, unquoted in front matter, as that one string."""
+    return ('A' <= text[0] <= 'Z' and text.isprintable() and text == text.strip() and ' ' in text
+            and ': ' not in text and ' #' not in text and not text.endswith(':'))
 
 
 def render_rule_files(corpus, layout):
@@ -216,13 +221,22 @@ def write_rule_files(root):
     for home in layout_homes(root, 'working'):
         files = {f'{name}.md': data for name, data in _render_home(root, home, corpus, 'working').items()}
         directory = Path(root) / output_path(home, '')
-        directory.mkdir(exist_ok=True)
-        for name, data in files.items():
+        if directory.is_symlink():
+            raise ContextError(f'refusing to write through symlink {directory}')
+        dropped = sorted(output_names(root, home, 'working') - set(files))
+        tracked = output_names(root, home, 'index') if dropped else set()
+        for name in dropped:
+            if name not in tracked:
+                raise ContextError(f'{directory / name} is not in the layout and git does not track it; '
+                                   'move or delete it')
+        for name in files:
             if (directory / name).is_symlink():
                 raise ContextError(f'refusing to replace symlink {directory / name}')
-            atomic_write(directory / name, data)
-        for name in sorted(output_names(root, home, 'working') - set(files)):
-            try:
+        try:
+            directory.mkdir(exist_ok=True)
+            for name in dropped:
                 (directory / name).unlink()
-            except OSError as error:
-                raise ContextError(f'cannot remove {directory / name}: {error.strerror}') from None
+        except OSError as error:
+            raise ContextError(f'cannot prepare {directory}: {error.strerror}') from None
+        for name, data in files.items():
+            atomic_write(directory / name, data)

@@ -113,6 +113,11 @@ def test_only_always_on_files_count_toward_the_always_on_limit():
      'layout always_on_limit must be a positive integer'),
     (layout(tests_rules='rules = "rule:x"'), '10-tests rules must be a list of strings'),
     (layout(tests_fragments='fragments = [1]'), '10-tests fragments must be a list of strings'),
+    (b'schema = 1\nfile_limit = 24000\nalways_on_limit = 44000\nfile = [1]\n', 'layout file entries must be tables'),
+    (layout(description='Read before\u2028tests'), '10-tests description must be one plain line'),
+    (layout(description='Read before NEL tests').replace(b' NEL ', '\u0085'.encode()),
+     '10-tests description must be one plain line'),
+    (layout(description='Yes'), '10-tests description must be one plain line'),
 ])
 def test_layout_problems_are_refused(raw, message):
     with pytest.raises(ContextError, match=message):
@@ -138,6 +143,16 @@ def test_keep_reduces_the_artifact_to_named_rules_and_generated_ranges():
     assert keep(corpus, set(), corpus.generated) == b'<!-- generated -->\n## Projects\n\n- one project\n'
 
 
+def test_keep_drops_a_heading_that_holds_none_of_the_kept_lines():
+    corpus = corpus_of(*build([
+        ('text', '## First\n\n'), ('rule', AH, '- a\n'), ('text', '\n## Empty\n\n## Listing\n\n'),
+        ('generated', '- one project\n'), ('text', '\n## Last\n\n'), ('rule', CH, '- c\n'),
+    ]))
+    assert keep(corpus, {A}) == b'## First\n\n- a\n'
+    assert keep(corpus, {C}) == b'## Last\n\n- c\n'
+    assert keep(corpus, set(), corpus.generated) == b'- one project\n'
+
+
 @pytest.fixture
 def layout_repo(tmp_path):
     root = git_repo(tmp_path / 'repo', *example())
@@ -157,10 +172,45 @@ def test_write_produces_what_check_accepts_and_removes_files_the_layout_dropped(
     (root / RULES / '10-tests.md').write_bytes(b'edited')
     assert any('10-tests.md is missing or stale' in problem for problem in check(root)[0])
     (root / RULES / '99-old.md').write_bytes(b'left behind')
-    assert any('99-old.md is not in the layout' in problem for problem in check(root)[0])
+    git(root, 'add', f'{RULES}/99-old.md')
+    assert any('99-old.md is not in the layout' in problem for problem in check(root, 'working')[0])
     write_rule_files(root)
     assert sorted(p.name for p in (root / RULES).iterdir()) == ['00-core.md', '10-tests.md']
-    assert check(root)[0] == []
+    assert check(root, 'working')[0] == []
+
+
+def test_write_refuses_an_entry_git_does_not_track_and_writes_nothing(layout_repo):
+    root = layout_repo
+    (root / RULES / '10-tests.md').write_bytes(b'stale')
+    (root / RULES / '99-mine.md').write_bytes(b'not generated here')
+    with pytest.raises(ContextError, match='99-mine.md is not in the layout and git does not track it'):
+        write_rule_files(root)
+    assert (root / RULES / '99-mine.md').read_bytes() == b'not generated here'
+    assert (root / RULES / '10-tests.md').read_bytes() == b'stale'
+
+
+def test_write_refuses_a_symlinked_rules_directory(layout_repo, tmp_path):
+    root = layout_repo
+    elsewhere = tmp_path / 'elsewhere'
+    elsewhere.mkdir()
+    (elsewhere / 'other.md').write_bytes(b'kept')
+    for path in (root / RULES).iterdir():
+        path.unlink()
+    (root / RULES).rmdir()
+    (root / RULES).symlink_to(elsewhere)
+    with pytest.raises(ContextError, match='refusing to write through symlink'):
+        write_rule_files(root)
+    assert sorted(p.name for p in elsewhere.iterdir()) == ['other.md']
+
+
+def test_write_reports_a_rules_path_that_is_not_a_directory(layout_repo):
+    root = layout_repo
+    for path in (root / RULES).iterdir():
+        path.unlink()
+    (root / RULES).rmdir()
+    (root / RULES).write_bytes(b'a file')
+    with pytest.raises(ContextError, match='cannot list .*rules/: Not a directory'):
+        write_rule_files(root)
 
 
 def test_check_reads_the_staged_layout_and_outputs_together(layout_repo):
@@ -174,6 +224,16 @@ def test_check_reads_the_staged_layout_and_outputs_together(layout_repo):
     assert check(root)[0] == []
     git(root, 'rm', '-q', '--cached', f'{RULES}/00-core.md')
     assert any('00-core.md is missing or stale' in problem for problem in check(root)[0])
+
+
+def test_a_staged_check_reads_the_staged_layout_not_the_working_one(layout_repo):
+    root = layout_repo
+    (root / LAYOUT).write_bytes(layout(description='Read before running any test.'))
+    write_rule_files(root)
+    git(root, 'add', LAYOUT, RULES)
+    (root / LAYOUT).write_bytes(layout(description='Read before running some tests.'))
+    assert check(root, 'index')[0] == []
+    assert any('10-tests.md is missing or stale' in problem for problem in check(root, 'working')[0])
 
 
 def test_check_reports_a_layout_the_corpus_outgrew(layout_repo):

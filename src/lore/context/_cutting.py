@@ -33,7 +33,7 @@ def keep(corpus, rules, generated=()):
         if kind == 'generated' and (not i or kinds[i - 1] != 'generated'):
             ends.add(i)
         offset += len(line)
-    _empty_sections(lines, kinds, removed, list(removed), ends)
+    _empty_sections(lines, kinds, removed, None, ends)
     return _join(lines, kinds, removed)
 
 
@@ -93,7 +93,8 @@ def _level(line):
 
 
 def _empty_sections(lines, kinds, removed, lost, ends=()):
-    """Remove each section that lost lines and keeps no rule line and no generated line.
+    """Remove each section that lost lines (every section, when `lost` is None) and keeps
+    no rule line and no generated line.
 
     A section runs to the next heading of its level or above, or to a line in `ends`
     (the first line of a generated block, when the block is not part of the section above)."""
@@ -104,7 +105,7 @@ def _empty_sections(lines, kinds, removed, lost, ends=()):
         end = next((j for j in range(i + 1, len(lines))
                     if j in ends or (kinds[j] == 'heading' and _level(lines[j]) <= level)), len(lines))
         section = range(i + 1, end)
-        if not any(lost[j] for j in section):
+        if lost is not None and not any(lost[j] for j in section):
             continue
         if any(kinds[j] in ('rule', 'generated') and not removed[j] for j in section):
             continue

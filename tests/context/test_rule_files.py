@@ -3,7 +3,7 @@ import pytest
 
 from lore.context import ContextError, check
 from lore.context._cutting import keep
-from lore.context._rule_files import parse_layout, render_rule_files, write_rule_files
+from lore.context._rule_files import layout_homes, parse_layout, render_rule_files, write_rule_files
 
 from .conftest import A, AH, B, BH, C, CH, build, corpus_of, git, git_repo
 
@@ -206,3 +206,8 @@ def test_a_staged_check_lists_stray_outputs_from_the_index(layout_repo):
     stray.unlink()
     assert any('99-old.md is not in the layout' in problem for problem in check(root)[0])
     assert check(root, 'working')[0] == []
+
+
+def test_listing_the_index_outside_a_repository_is_refused(tmp_path):
+    with pytest.raises(ContextError, match='cannot list instructions/homes from the index'):
+        layout_homes(tmp_path, 'index')

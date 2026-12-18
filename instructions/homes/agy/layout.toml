@@ -1,0 +1,130 @@
+# How the delivered instructions are split into rule files for agy (docs/context-selection.md,
+# "Rule-file homes"). agy inlines `always_on` files and lists each `model_decision` file as
+# its path and description, to be opened when the description applies.
+#
+# A rule named under `rules` goes to that file; every other rule goes to the file that names
+# its fragment. `lore context check` refuses a rule or generated section left unassigned.
+schema = 1
+
+# agy cuts a rule file at 24,000 bytes.
+file_limit = 24000
+
+# agy inlines about 60,000 bytes of rule text and prefers a project's own rules to these.
+# The ceiling leaves room for the largest project guide (13,009 bytes when measured).
+always_on_limit = 44000
+
+
+[[file]]
+name = "00-core"
+trigger = "always_on"
+fragments = ["core", "refactoring", "profiles", "design-docs", "communication", "notation", "statements"]
+rules = [
+    "rule:944802e796494ca6be806cdec7f6f19a",  # git: Conventional commits
+    "rule:fc95a45fc349416181f73047e05a785e",  # git: Attribution and GitHub identity
+    "rule:7323cbf377fd432b8b26b0a315089865",  # git: Worktree paths in reports
+    "rule:9a1920fff2c24f07adf89379270a0098",  # git: Portable paths in code and docs
+]
+
+[[file]]
+name = "01-decisions"
+trigger = "always_on"
+rules = [
+    "rule:7f9ad06128c04030bb3c6b0a3d51d320",  # decisions: Apply the target project's maturity and safeguards
+    "rule:fdd377a3c264435296d1792c8f74c68b",  # decisions: Act on bounded recommendations
+    "rule:8d52bc64e99b42d78f4219f73c3b375c",  # decisions: Human-only decision gates
+    "rule:052f6da8885c4d2f81b11c0602eb6e92",  # decisions: Repeated live failure goes to the user
+    "rule:2c5785f136ca4ee590e1c69406276623",  # decisions: Question format
+    "rule:c165eee5aa0a4b819061b34386c78c23",  # decisions: Recover recorded intent before designs, continuations and questions
+    "rule:96e7765f238045f4af07742ea0783816",  # decisions: Separate current capability from intended scope
+    "rule:4fd096e0dfb040c7b5f77277569bbabd",  # decisions: Report stopped work and next ownership
+    "rule:6883dfc38858408a81e638f94cb6441a",  # decisions: Record task waits and resolve cycles
+    "rule:717a50b29e794e72b327bf60820479bf",  # decisions: Scripted stops versus human gates
+    "rule:5a5808d0572f49e49afe103d7569231e",  # decisions: Local integration and external actions
+    "rule:1f7b9a1a3dcf42288e0ab04721500766",  # decisions: Check for open merge holds before landing on local main
+    "rule:b2d5d7b434c74989a11e2b7a88dcd829",  # trials: Honor trial assignments
+    "rule:13f54add0c144229bf870b4b39835acf",  # tests: Halt tasks take priority
+]
+
+[[file]]
+name = "02-worktrees"
+trigger = "always_on"
+rules = [
+    "rule:3278f93fcc9342819ee39d1bc5ba318f",  # git: Isolated worktrees and setup
+    "rule:269303f01843402aa6eb86399b53c47a",  # git: Live worktree code and host pointers
+]
+
+[[file]]
+name = "10-git-fixtures-removal"
+trigger = "model_decision"
+description = "Read before removing a worktree, or running git from a test, fixture or scratch script."
+rules = [
+    "rule:8959dd62afa54a67b0036e6cdee72e55",  # git: Isolated fixture Git configuration
+    "rule:813cfae03116426f9b5da22b5af1cf83",  # git: Preserve ignored files before removal
+    "rule:eadfc260a2134d269009cae210212fdf",  # git: Submodule worktree removal
+]
+
+[[file]]
+name = "11-processes"
+trigger = "model_decision"
+description = "Read before starting a background, detached, long-running or persistent process, a run over a few minutes, or anything on the live desktop; and before tasks done or park."
+fragments = ["processes"]
+
+[[file]]
+name = "12-live-runs-spend"
+trigger = "model_decision"
+description = "Read before asking for or running a live, host, external, quiet-window or metered (paid) operation, and before retrying one that failed."
+rules = [
+    "rule:656c6752932246e7a7089a214e7f98f6",  # decisions: Retry allowance for foreseeable run failures
+    "rule:e6d33b7f0a9f4c52a5f34f745ea2dc19",  # decisions: Ask once for a prepared external or host sequence
+    "rule:2a9504952fac4b83b913f1df27f5453d",  # decisions: Queued steps pin the reviewed change, not a base commit
+    "rule:98820d6e8efd4a1c93c3e988143fadaf",  # decisions: Rehearse quiet runs and recheck the inputs each phase uses
+    "rule:fbbd81a9cc8642cb9f54ef949154cfc0",  # decisions: Estimate and control experimental spend upfront
+]
+
+[[file]]
+name = "13-turn-limits"
+trigger = "model_decision"
+description = "Read before launching a child agent or session, at each plan-task boundary, and when a turn-pause or spend warning or refusal appears."
+rules = [
+    "rule:1f37e3afebdd433a9ccaa2970cde7289",  # decisions: Pause a turn past its range
+    "rule:9cd0cd1f8ae0476da9a53ca58af12b91",  # decisions: Spend signals
+]
+
+[[file]]
+name = "14-reviews"
+trigger = "model_decision"
+description = "Read before requesting, running, recording or acting on a review of a spec, plan or implementation, before pairing with another session, and before merging a reviewed branch."
+fragments = ["outcome-notes"]
+rules = [
+    "rule:f261417fd1e34bf596f041a7437bf023",  # decisions: Pair tasks: peer acceptance and escalation setting
+    "rule:046dfb8c365f454a86390b6b4167e487",  # decisions: Read-only reviewers and saved reports
+    "rule:6a846b1f53ee406d9b48c7434364a2cf",  # decisions: Check base drift before final review or merge-base measurement
+    "rule:e5201d5768794401bf9d88a39b1ee445",  # decisions: Reopen unfinished review corrections
+    "rule:b7fe2b6f29a046a283cd91afb240c723",  # decisions: Apply the code organization checklist in implementation and review briefs
+    "rule:00bc708d91bf4a1b80ce498d206479e4",  # trials: Assign independent reviewer effort through native settings
+    "rule:6e47fe41e61e4fa4a39e084d05e7a8a1",  # trials: Brief reviewers and record rubric regimes
+]
+
+[[file]]
+name = "15-tests"
+trigger = "model_decision"
+description = "Read before running, writing or skipping tests or builds, and before closing a test-latency incident."
+fragments = ["tests"]
+
+[[file]]
+name = "16-shell"
+trigger = "model_decision"
+description = "Read before writing a command or runbook for the user to run, killing processes by pattern, looking up a project root, or reading a skill through the shell."
+fragments = ["shell"]
+
+[[file]]
+name = "17-feedback"
+trigger = "model_decision"
+description = "Read when a tool, hook or instruction blocks or misleads you, when the user gives feedback on agent behaviour, or when you find a defect in code the user does not maintain."
+fragments = ["feedback"]
+
+[[file]]
+name = "18-projects"
+trigger = "model_decision"
+description = "The list of project prefixes and feedback owners. Read when a request uses a short name that may be a project, or before filing feedback."
+fragments = ["projects"]

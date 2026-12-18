@@ -5,7 +5,8 @@ Type: data model, guide; document types 1. Covers the selection context (schema 
 (`instructions/applicability.toml`), the selection record (schema 1) and the `lore context`
 commands. Band change workers requesting global context are the live selection
 consumer. The personal and work Claude homes share one selected-file and start-hook
-delivery route, wired by hq; every other home links the full artifact. The package is
+delivery route, wired by hq; every other home links the full artifact. For agy, lore also
+generates the artifact as rule files ([Rule-file homes](#rule-file-homes)). The package is
 `src/lore/context/`; the assembler and the manifest format are in
 [instruction-formats.md](instruction-formats.md).
 
@@ -179,8 +180,8 @@ resolves the registered Lore checkout through `tasks`.
   terminal width is unknown.
 - `lore context check`: problems on stderr with exit 1; stale-entry warnings on stderr
   with exit 0. `just check` and the documentation-only pre-commit check run it.
-- `lore context homes` generates the home files and manifests from the working tree.
-  `just assemble` runs it after the instruction assembler.
+- `lore context homes` generates the home files and manifests, and each rule-file home's
+  files, from the working tree. `just assemble` runs it after the instruction assembler.
 - `lore context approve RULE_ID...` records approved entry digests. See Review state.
   Regenerate home files after changing entry review state.
 - `lore context checkout-rules [--home NAME] [--generation ID] [--path DIR] [--json]`
@@ -226,6 +227,8 @@ a list; a test value is outside the fact's values; an entry mixes top-level test
 `any`; a lead-in carries tests or lists another lead-in; `requires` or `accompanies`
 names a rule that is not live; `requires` has a cycle; `rule_sha256` is missing; or the
 empty-context selection differs from the artifact in either mode.
+It also fails on a home file or manifest that differs from a fresh render, and on each
+rule-file refusal listed under [Rule-file homes](#rule-file-homes).
 
 ## Band delivery
 
@@ -284,3 +287,68 @@ recovery line and exits successfully. The block names its generation and ends
 with the lookup pointer. When the heading differs from the generation in the
 home file, use the home file's generation in the lookup before a governed action.
 The size check and runtime bound use 9,000 UTF-16 code units for a hook string.
+
+## Rule-file homes
+
+A harness that loads a directory of rule files, each with its own trigger, receives the
+whole artifact as a partition, with no selection by facts. A directory
+`instructions/homes/<home>/` holds `layout.toml` and the generated `rules/<name>.md`.
+`agy` is the one such home.
+
+agy 1.6.0 cuts a rule file at 24,000 bytes, on a line boundary. It inlines files with
+`trigger: always_on` until global and project rules together reach about 60,000 bytes,
+keeps a project's own rules ahead of global ones, and replaces the rest with their paths
+under a notice that they exceeded the rules budget. A file with `trigger: model_decision`
+is never inlined: agy lists its path and `description`, and the agent opens it when the
+description applies. A file in a rules directory with no front matter is not loaded. The
+per-file limit is stated in agy's bundled customization guide; the other behaviour was
+measured on that build with marker files.
+
+```toml
+schema = 1
+file_limit = 24000
+always_on_limit = 44000
+
+[[file]]
+name = "01-decisions"
+trigger = "always_on"
+fragments = ["statements"]
+rules = ["rule:fdd377…"]
+
+[[file]]
+name = "15-tests"
+trigger = "model_decision"
+description = "Read before running, writing or skipping tests or builds."
+fragments = ["tests"]
+```
+
+| Field | Meaning |
+| --- | --- |
+| `file_limit` | The largest file the harness loads whole, in bytes, front matter included. |
+| `always_on_limit` | The most the `always_on` files may total, in bytes: the harness's inline allowance less room for a project's own rules. |
+| `name` | The output is `rules/<name>.md`. Lowercase letters, digits and hyphens. The harness lists files by path, so a numeric prefix orders them. |
+| `trigger` | `always_on` or `model_decision`. |
+| `description` | Required for `model_decision` and refused for `always_on`: the condition under which the agent reads the file. One line that starts with a capital letter and holds no `": "` or `" #"`, so it needs no quoting in the front matter. |
+| `fragments` | Manifest fragment ids. A generated fragment is placed only this way. |
+| `rules` | Rule ids (`rule:<32 hex>`). |
+
+A rule named under `rules` goes to that file. Every other rule goes to the file that names
+its fragment, so a fragment can keep most of its rules in one file while a few are listed
+elsewhere. Each file is the front matter followed by the artifact reduced to that file's
+rules and generated blocks, in artifact order, under the headings above them. A generated
+block closes the section above it.
+
+The render refuses a rule or generated fragment that no file receives; a rule listed twice
+or a fragment named twice; an id that is not in the manifest; a file that receives nothing;
+a file over `file_limit`; `always_on` files over `always_on_limit`; and prose in the
+artifact outside every rule and generated block, which no file could hold. A new rule in a
+fragment that no file names therefore fails `lore context check` until the layout places it.
+
+`lore context homes` writes each file and removes every other entry in `rules/`.
+`lore context check` compares each file with a fresh render and reports an entry the
+layout does not name. A directory under `instructions/homes/` without a layout is a
+problem. Checks read the layout and the files from the same view as the corpus.
+
+A rule that refers to "the rule above" or "below" can point into another file after the
+split. When a project's own rules are large enough, agy can still replace an `always_on`
+global file with its path.

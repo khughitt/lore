@@ -1334,6 +1334,7 @@ to read one of them from anywhere.
 - `autonomy` — autonomy — The envelope and orchestrator of verifiably: what may run unattended
 - `band` — band — Single-agent and multi-agent orchestration across harnesses and domains
 - `beliefs` — beliefs — The epistemic kernel of verifiably: recording scientific belief
+- `crc` — crc — Colorectal cancer cohorts, curation, and exploratory multi-endpoint releases
 - `data` — datasets — Shared dataset preparation: acquisition plans and derive workflows for the world
 - `dots` — dotfiles — The dotfiles: shell, editor, desktop, and terminal configuration
 - `fam` — familiar — Agent pets and the session hook bus
@@ -1368,6 +1369,7 @@ to read one of them from anywhere.
 - `sci` — science — The daily surface of verifiably: the layer people and agents use
 - `spike` — model-spike — Compare typed model kernels on provenance and historical replay
 - `sun` — sun — The heliophysics research program: a workspace over the verifiably stack
+- `synth` — synth — Multi-dataset synthesis, multiscale transforms, and interactive query engine
 - `tasks` — tasks — The file-based task tracker every project here uses
 - `tint` — tint — Paints task ids in their project's colour in terminal programs' output
 - `trans` — transponder — A phone browser inbox for typed questions from agents

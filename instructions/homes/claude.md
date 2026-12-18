@@ -774,7 +774,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 640095bc1fd721ec) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 640095bc1fd721ec. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 640095bc1fd721ec --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation d71698a423b275d0) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation d71698a423b275d0. For any other checkout, or with no matching block, run `lore context checkout-rules --generation d71698a423b275d0 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -1253,6 +1253,7 @@ to read one of them from anywhere.
 - `autonomy` — autonomy — The envelope and orchestrator of verifiably: what may run unattended
 - `band` — band — Single-agent and multi-agent orchestration across harnesses and domains
 - `beliefs` — beliefs — The epistemic kernel of verifiably: recording scientific belief
+- `crc` — crc — Colorectal cancer cohorts, curation, and exploratory multi-endpoint releases
 - `data` — datasets — Shared dataset preparation: acquisition plans and derive workflows for the world
 - `dots` — dotfiles — The dotfiles: shell, editor, desktop, and terminal configuration
 - `fam` — familiar — Agent pets and the session hook bus
@@ -1287,6 +1288,7 @@ to read one of them from anywhere.
 - `sci` — science — The daily surface of verifiably: the layer people and agents use
 - `spike` — model-spike — Compare typed model kernels on provenance and historical replay
 - `sun` — sun — The heliophysics research program: a workspace over the verifiably stack
+- `synth` — synth — Multi-dataset synthesis, multiscale transforms, and interactive query engine
 - `tasks` — tasks — The file-based task tracker every project here uses
 - `tint` — tint — Paints task ids in their project's colour in terminal programs' output
 - `trans` — transponder — A phone browser inbox for typed questions from agents

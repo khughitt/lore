@@ -3,7 +3,7 @@
   "name": "band-worker",
   "assembled": {
     "by": "lore test fixture from band src/adapters/tasks/brief.ts and docs/attempts.md",
-    "at": "2026-11-26"
+    "at": "2026-12-18"
   },
   "facts": {
     "actor.harness": {
@@ -73,6 +73,18 @@
       {
         "duty": "run-reviews",
         "source": "band src/adapters/tasks/brief.ts: \"Only band manages the attempt's lifecycle: … asking the user or running review rounds …\""
+      },
+      {
+        "duty": "dispatch",
+        "source": "band src/adapters/tasks/brief.ts: \"Never launch another agent session (`claude`, `codex`, `pi` or any other harness); this attempt's budget covers only you.\""
+      },
+      {
+        "duty": "host-services",
+        "source": "band src/adapters/tasks/brief.ts: \"Never start a process meant to outlive the command that starts it; band stops the attempt's processes when it ends.\""
+      },
+      {
+        "duty": "desktop",
+        "source": "band src/adapters/tasks/brief.ts: \"Never use the live desktop: open no windows and capture no screen.\""
       }
     ]
   }

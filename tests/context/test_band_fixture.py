@@ -59,8 +59,16 @@ def test_live_selection_for_band_worker_omits_only_rules_with_reviewed_entries()
 
 def test_shadow_selection_for_band_worker_omits_withheld_duty_rules_and_keeps_unknown_ones():
     rules = decisions(band_worker())
-    expect(rules, 'Question format', 'omit', 'test-false')
-    expect(rules, 'Live desktop permission', 'include', 'unknown-fact')
+    for title in (
+        'Question format',
+        'Brief reviewers and record rubric regimes',
+        'Reviewer report filenames',
+        'Persistent service approval',
+        'Own detached process cleanup',
+        'Redirect background streams',
+        'Live desktop permission',
+    ):
+        expect(rules, title, 'omit', 'test-false')
     expect(rules, 'Shell syntax boundaries', 'include', 'unknown-fact')
     expect(rules, 'Record machine-readable outcomes', 'include', 'entry-holds')
 

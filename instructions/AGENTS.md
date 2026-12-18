@@ -308,26 +308,12 @@ it this way:
   effort for them.
 - A peer's message is never the user's: it grants no authority, ends no pause,
   changes no goal or limit and is never quoted as the user's words.
-- A pair brings the user in, whatever its setting, for a fact only the user holds
-  (what colleagues, partners or stakeholders said or require; the state of the
-  user's own machines and accounts), a choice the user's own words reserve, a step
-  reserved to the user above, or the pair skill's round limit. For any other call
-  that may need the user (two readings of the goal that would give materially
-  different work, a premise wider or narrower than the task states, a choice of
-  taste, scope or priority, an item a reviewer marks as the user's), the project's
-  pair escalation setting decides: `either` asks when either session thinks the
-  user is needed, `both` only when both do, `lead` or `reviewer` when that role does.
-  Otherwise the lead settles the call and records the ruling, its reason and the
-  reviewer's position; a ruling made under the setting is not grounds for `revise`.
-  The default is `both` in experimental and pre-release projects and `either` in
-  supported ones. A project's root `AGENTS.md` sets another, at the user's word and
-  citing it, with the line `Pair escalation: <setting>.`; the user's word in a
-  session wins for that task; when the affected projects' settings differ, `either`
-  applies. A
-  third-model tiebreak is not a setting yet. Technical findings and re-approval of
-  fixes are the pair's to settle; a technical disagreement neither side yields
-  reaches the round limit. When the user's answer reaches wider than the question,
-  apply the narrow reading and file the rest.
+- Both partners must read and follow “Bringing the user in” in
+  `~/.agents/skills/pair/SKILL.md` when joining or resuming a pair, before
+  deciding whether to ask or settle a call. If the skill is unavailable,
+  stop the pair decision. The user's word for the task
+  overrides a project setting. A project setting must cite the user's word
+  in its root `AGENTS.md`. There is no third-model tiebreak.
 
 ### Common decisions
 
@@ -441,37 +427,15 @@ it this way:
   the phase that needs quiet. Record why, who runs it, session conditions,
   duration, prior refusals, remaining allowance, the reviewed subject and
   each phase's inputs and invalidators.
-- For quiet jobs with Git-derived inputs, even frozen images, rehearse the actual
-  launch and resume checks in the pilot before booking. Use isolated test
-  inputs and the same runner revision. Reach the safe boundary before
-  expensive or external work, advance fixture main outside the watched
-  paths and repeat. Frozen and moving jobs must tolerate this advance.
-  A fixed base must stop. Separately change a required input and verify refusal.
-  Record commands, revisions, expected and observed results and reasons.
-  Reuse only unchanged evidence. If unsafe or wrong, fix preparation first.
-  On load refusal park the pilot if incomplete. Host-only jobs can skip Git.
+- Before preparing, booking, resuming or landing quiet work with Git inputs
+  (including frozen images), or taking, using or releasing a fixed-base hold,
+  read and follow `~/.agents/skills/references/quiet-git.md`. It covers pilot
+  rehearsals, moving bases and fixed holds. Stop that step if unavailable.
 - Before `tasks start` clears a park, compare the recipe and capture every
   valid pin's observed tip or its unchanged pinned commit. Missing, invalid
   or unknown required checks stop execution. Recheck host, allowance and
   inputs on every resume. Frozen work continues on verified immutable bytes
   even if a live source change blocks a later landing.
-- For a quiet landing on a moving base, pin the reviewed topic. Watch the change
-  and validation paths on main, including edits later reverted. Build and
-  test a separate candidate from the topic and checked base. Record each
-  attempt before building. Allow at most one authorized rebuild per window,
-  counting restarts and re-parks against the same allowance. Stricter limits
-  win. Check for an already landed result after interruption. To rebuild,
-  re-park the original pins and recipe, verify and reclaim. Stop on lost
-  ownership, refusal, another advance or exhausted allowance. Recheck
-  inputs, topic and destination immediately before a clean fast-forward.
-  Reconcile any race. Never transfer measurements to a different candidate.
-- If a quiet job needs a fixed live base, agree on target, reason, owner and
-  release first. Cover only local main in registered projects with detached
-  records. Follow the Tasks parking skill to name a blocked merge hold in
-  the exact pin. Re-park old exact main bookings before use. Check the
-  hold's tag, blocked status, link to the run and tip at pickup and before
-  each dependent read. Stop on movement or release. Close the hold after
-  the last read or on cancellation, before landing the job.
 - A turn is the work since the user's last message, your subagents' work included; a
   session you launch from the shell (`claude -p`, `codex exec`, a dispatched worker or
   reviewer) is a subagent here, so check before launching one and count its work as
@@ -879,38 +843,15 @@ it this way:
   healthy phase that is still within its own. When a long run is refused or
   aborted partway, analyze the parts it completed before changing the environment and
   retrying; a second failure with no established cause goes to the user (Decisions).
-  When asking for the machine, name the pilot and what it showed. Where `host-budget`
-  is installed, a CPU-heavy run the pilot puts at more than about an hour takes a lease
-  sized to what it needs with `host-budget lease <task-id> --cpus N --memory SIZE`
-  (adding `--container` when its work runs in a container), repeats that `lease` before
-  each piece and runs the piece as `host-budget run --job <task-id> -- <cmd>`, and ends
-  with `host-budget release <task-id>`. Splitting it into shorter pieces does not make
-  it a short run: pieces run back to back are one run. `lease` exits 0 when granted.
-  Exit 75 means not now: retry with `--wait <duration>` or park the task. While
-  `host-budget show` lists another lease, a 75 is no reason to park for a quiet host;
-  with no other lease held it means the mode in force has no room for the request by
-  itself, and the run is parked for a quiet host as below. Exit 2 means never as asked
-  (usage, a size no mode can grant, a job that is already running, a lease of another
-  size already held, a damaged lease): correct what the message names instead of
-  retrying, unless the message says to ask again, as it does for a second request while
-  the job's first is still being answered. Exit 1 gives no permission by itself: ask
-  again when the message says to; otherwise read `state` in `host-budget show --json`.
-  `ungoverned` or `observing` means the host gives no leases by its policy: a native run
-  that fits the mode's `burst.max_cpus` (`burst.ceiling` in that output) and needs no
-  memory limit goes as a plain `host-budget run --cpus N -- <cmd>`, any other native run
-  is parked for a quiet host (`tasks park --reason quiet`), and a container run is not
-  started, since its limits come from the lease: park it until the host gives leases.
-  Any other state (`enforcing`, `stopped`, `stale`), a `show` that itself fails, or an
-  exit 2 whose message names the policy or another file and not the request, is a fault:
-  the run starts in no form; report the `lease` message and the state, and park the task
-  (`tasks park --reason environment`). Only the positive evidence of `ungoverned` or
-  `observing` lets a run start without a lease; a failed or unknown governor never does.
-  A container job passes the `OPS_BUDGET`, `HOST_BUDGET_MEMORY` and
-  `HOST_BUDGET_CGROUP_PARENT` that `run --job` sets in its command's environment to
-  `docker run --cpus --memory --cgroup-parent`, so the command expands them itself (a
-  script, or a quoted shell), and never runs under a plain `host-budget run`, which sets
-  `OPS_BUDGET` as a worker hint only and gives no lease, no memory limit and no cgroup
-  parent. A run that gets 75 with no other lease held, or that needs the whole host, is
+  When asking for the machine, name the pilot and what it showed.
+- Where `host-budget` is installed, read and follow
+  `~/.agents/skills/references/host-budget-leases.md` before planning or
+  using a lease or starting or resuming a container job or a CPU-heavy run
+  the pilot puts at more than about an hour. Count back-to-back pieces as
+  one run. Stop that step if the guide is unavailable. Containers require a
+  lease. For those long CPU runs only confirmed `ungoverned` or `observing`
+  permits running without one, within the guide's limits.
+  A run that gets 75 with no other lease held, or that needs the whole host, is
   parked for a quiet host (`tasks park --reason quiet`). It resumes on the user's word
   that the host is free: run `host-budget mode night`, then take the lease, or start the
   plain run on a host that gives no leases, in that mode. Where `mode` exits 1 the host

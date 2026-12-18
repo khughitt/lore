@@ -79,38 +79,15 @@
   healthy phase that is still within its own. When a long run is refused or
   aborted partway, analyze the parts it completed before changing the environment and
   retrying; a second failure with no established cause goes to the user (Decisions).
-  When asking for the machine, name the pilot and what it showed. Where `host-budget`
-  is installed, a CPU-heavy run the pilot puts at more than about an hour takes a lease
-  sized to what it needs with `host-budget lease <task-id> --cpus N --memory SIZE`
-  (adding `--container` when its work runs in a container), repeats that `lease` before
-  each piece and runs the piece as `host-budget run --job <task-id> -- <cmd>`, and ends
-  with `host-budget release <task-id>`. Splitting it into shorter pieces does not make
-  it a short run: pieces run back to back are one run. `lease` exits 0 when granted.
-  Exit 75 means not now: retry with `--wait <duration>` or park the task. While
-  `host-budget show` lists another lease, a 75 is no reason to park for a quiet host;
-  with no other lease held it means the mode in force has no room for the request by
-  itself, and the run is parked for a quiet host as below. Exit 2 means never as asked
-  (usage, a size no mode can grant, a job that is already running, a lease of another
-  size already held, a damaged lease): correct what the message names instead of
-  retrying, unless the message says to ask again, as it does for a second request while
-  the job's first is still being answered. Exit 1 gives no permission by itself: ask
-  again when the message says to; otherwise read `state` in `host-budget show --json`.
-  `ungoverned` or `observing` means the host gives no leases by its policy: a native run
-  that fits the mode's `burst.max_cpus` (`burst.ceiling` in that output) and needs no
-  memory limit goes as a plain `host-budget run --cpus N -- <cmd>`, any other native run
-  is parked for a quiet host (`tasks park --reason quiet`), and a container run is not
-  started, since its limits come from the lease: park it until the host gives leases.
-  Any other state (`enforcing`, `stopped`, `stale`), a `show` that itself fails, or an
-  exit 2 whose message names the policy or another file and not the request, is a fault:
-  the run starts in no form; report the `lease` message and the state, and park the task
-  (`tasks park --reason environment`). Only the positive evidence of `ungoverned` or
-  `observing` lets a run start without a lease; a failed or unknown governor never does.
-  A container job passes the `OPS_BUDGET`, `HOST_BUDGET_MEMORY` and
-  `HOST_BUDGET_CGROUP_PARENT` that `run --job` sets in its command's environment to
-  `docker run --cpus --memory --cgroup-parent`, so the command expands them itself (a
-  script, or a quoted shell), and never runs under a plain `host-budget run`, which sets
-  `OPS_BUDGET` as a worker hint only and gives no lease, no memory limit and no cgroup
-  parent. A run that gets 75 with no other lease held, or that needs the whole host, is
+  When asking for the machine, name the pilot and what it showed.
+- Where `host-budget` is installed, read and follow
+  `~/.agents/skills/references/host-budget-leases.md` before planning or
+  using a lease or starting or resuming a container job or a CPU-heavy run
+  the pilot puts at more than about an hour. Count back-to-back pieces as
+  one run. Stop that step if the guide is unavailable. Containers require a
+  lease. For those long CPU runs only confirmed `ungoverned` or `observing`
+  permits running without one, within the guide's limits.
+  A run that gets 75 with no other lease held, or that needs the whole host, is
   parked for a quiet host (`tasks park --reason quiet`). It resumes on the user's word
   that the host is free: run `host-budget mode night`, then take the lease, or start the
   plain run on a host that gives no leases, in that mode. Where `mode` exits 1 the host

@@ -37,6 +37,10 @@ dropped or added. Keep new skills at this depth.
 - `flow`, `pair` and `session-logs` — served from the flows and hq checkouts, declared the same way.
 - `quarry` and `quarry-biology` — served from the quarry checkout's `skills/`, declared
   the same way.
+- [Quiet runs with Git inputs](references/quiet-git.md) and
+  [CPU leases and container limits](references/host-budget-leases.md) carry
+  procedures required by the global Decisions and Processes rules. The same
+  directory link serves these and the retention guides.
 - [Retained-item card](references/retained-item-card.md) for routine accounting
   and inspection. It links to [the full guide](references/retained-item-records.md)
   for manual procedures and exceptions. The hq directory link serves both

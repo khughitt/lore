@@ -78,18 +78,20 @@ guides are read whole; reference-document sampling is defined below.
   (undeclared)`, and raises criterion 11.
 - **Reference documents and user guides:** files under `docs/`, and tracked top-level
   `*.md` files the root README links, that describe current behaviour and are not dated
-  decision records. A README link is one whose target resolves to that file in this
-  tree: a bare mention does not count, nor does a link to another repository's file of
-  the same name. Judge a root file by what it holds and says of itself, not by the link
-  or its name; a changelog, a history or a licence file does not qualify. Root
-  `README.md`, `AGENTS.md` and `CLAUDE.md` are never in the set, and a root file that is
-  an `authority` path stays under criterion 2 alone. Any other linked root file left out
-  is named under `excluded:` with its reason; a root file the README does not link is
-  out of scope. Excluded by directory or filename, each named in the note with its
+  decision records. A README link is one whose target is that file, by a relative path or
+  by a URL to this repository, with or without an anchor: a bare mention does not count,
+  nor does a link to another repository's file of the same name. Judge a root file by
+  what it holds and says of itself, not by the link or its name; a changelog, a history
+  or a licence file does not qualify. This bullet adds no root `README.md`, `AGENTS.md`
+  or `CLAUDE.md`, no root `authority` path and no root file the README does not link:
+  only the other bullets decide whether and how those are judged. Any other linked root
+  file left out is named under `excluded:` with its reason, unless the type set below
+  covers it. Excluded by directory or filename, each named in the note with its
   reason: `docs/specs/`, `docs/plans/`, `docs/designs/`, `docs/notes/`,
   `docs/archive/`, `docs/superpowers/`, any dated filename (`2026-…`), and vendored
-  trees (`tools/`, `vendor/`, submodules); an exclusion wins over a link from the README. Of what remains, read first the documents the root README links,
-  then the rest by path, with an 800-line reading budget for reference documents.
+  trees (`tools/`, `vendor/`, submodules); an exclusion wins over a link from the README.
+  Of what remains, read first the documents the root README links, then the rest by
+  path, with an 800-line reading budget for reference documents.
   Read documents of at most 300 lines whole when they fit the remaining budget. For
   longer documents, read complete sections in document order while they fit; record
   the headings and line ranges actually read under `covered:` and the remaining

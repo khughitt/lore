@@ -1,11 +1,11 @@
 ---
 name: curate-docs
-description: Use when asked to review, curate or audit a project's documentation (README, AGENTS.md, subsystem guides, docs/ reference documents) for drift, completeness or clarity (`/curate-docs`), or when a documentation-review task names the rubric; never part of the session protocol.
+description: Use when asked to review, curate or audit a project's documentation (README, AGENTS.md, subsystem guides, reference documents, root-level guides) for drift, completeness or clarity (`/curate-docs`), or when a documentation-review task names the rubric; never part of the session protocol.
 ---
 
 # curate-docs
 
-**Rubric version 8.** The note names it, so a later pass can tell which criteria a
+**Rubric version 9.** The note names it, so a later pass can tell which criteria a
 project was last judged against.
 
 One pass judges one project's documents against the rubric below and records what it
@@ -76,12 +76,19 @@ guides are read whole; reference-document sampling is defined below.
   declared subsystem and reads as a guide (a layout, setup or usage section, not a
   pointer to the root guide) is covered under criteria 8 and 9, listed as `<path>
   (undeclared)`, and raises criterion 11.
-- **Reference documents and user guides:** files under `docs/` that describe current
-  behaviour and are not dated decision records. Excluded by directory, each named in
-  the note with its reason: `docs/specs/`, `docs/plans/`, `docs/designs/`,
-  `docs/notes/`, `docs/archive/`, `docs/superpowers/`, any dated filename (`2026-…`),
-  and vendored trees (`tools/`, `vendor/`, submodules); an exclusion wins over a link
-  from the README. Of what remains, read first the documents the root README links,
+- **Reference documents and user guides:** files under `docs/`, and tracked top-level
+  `*.md` files the root README links, that describe current behaviour and are not dated
+  decision records. A README link is one whose target resolves to that file in this
+  tree: a bare mention does not count, nor does a link to another repository's file of
+  the same name. Judge a root file by what it holds and says of itself, not by the link
+  or its name; a changelog, a history or a licence file does not qualify. Root
+  `README.md`, `AGENTS.md` and `CLAUDE.md` are never in the set, and a root file that is
+  an `authority` path stays under criterion 2 alone. Any other linked root file left out
+  is named under `excluded:` with its reason; a root file the README does not link is
+  out of scope. Excluded by directory or filename, each named in the note with its
+  reason: `docs/specs/`, `docs/plans/`, `docs/designs/`, `docs/notes/`,
+  `docs/archive/`, `docs/superpowers/`, any dated filename (`2026-…`), and vendored
+  trees (`tools/`, `vendor/`, submodules); an exclusion wins over a link from the README. Of what remains, read first the documents the root README links,
   then the rest by path, with an 800-line reading budget for reference documents.
   Read documents of at most 300 lines whole when they fit the remaining budget. For
   longer documents, read complete sections in document order while they fit; record
@@ -91,10 +98,11 @@ guides are read whole; reference-document sampling is defined below.
   material before resuming the README-first order. A section over 800 lines stays
   unread and is named under questions as needing a separately scoped read. For every covered
   document over 300 lines, name the sections read, even when all were read.
-  Root and subsystem guides count against no budget. Criteria 8–10 judge only read
-  sections; an unread portion receives only criterion 10's self-date check (last
-  content change against its own `updated` or status line), not a behaviour judgment.
-  A partial read never establishes that the whole document is complete or current.
+  The root guides and subsystem guides above count against no budget; a linked root
+  file counts against this one. Criteria 8–10 judge only read sections; an unread
+  portion receives only criterion 10's self-date check (last content change against its
+  own `updated` or status line), not a behaviour judgment. A partial read
+  never establishes that the whole document is complete or current.
 - **Type set (adopted projects):** when the root `identity.toml` carries a
   `[documents]` table, criterion 12's set is exactly the standard's: every tracked,
   top-level, undated `docs/*.md`, plus each path the table declares under
@@ -431,8 +439,8 @@ closeout, and check `tasks -C <checkout> show <review-id>` confirms the claim wa
 released. Never take over another session's claim. Leave its priority and body to
 ops, which owns its lifecycle. Write exactly one final review note, one line,
 segments in this order. When attempting an edit phase, first preserve a snapshot
-using the same template with the prefix `curate-docs: snapshot; rubric v8` instead
-of `curate-docs: rubric v8`. List pending edits as `proposed`, counted in
+using the same template with the prefix `curate-docs: snapshot; rubric v9` instead
+of `curate-docs: rubric v9`. List pending edits as `proposed`, counted in
 `unresolved`, never as already `refined`. This snapshot ends judging and permits
 §4's edit phase; it is not the final review note. After edit outcomes are known,
 write the final review note with the original judged commit and coverage, landed
@@ -446,7 +454,7 @@ from the preceding criterion numbers, even when every rule was kept; write 5 onc
 `unresolved` counts the `stale`, `proposed` and mechanical findings; decisions wait on
 the human and are not counted.
 
-    tasks -C <checkout> note <review-id> "curate-docs: rubric v8; standard: document types <N>|not adopted; commit <sha>[ dirty: <covered paths|none covered>]; mechanical: ops-docs <rc>, ops-check <rc>[: <finding>, …]; covered: <path>[ (undeclared|authority|typed <N|none>|type set, typed <N|none>)][ sections: <headings and line ranges>], …; excluded: <dir>: <reason>, …[, unread: <paths>]; provenance: <subject IDs/hashes, evidence/search refs reused, access or binding gaps, additional search scope>; keep: <criterion numbers, omitting 5 when its list follows>[ 5 (no incident recorded, origin <value>: <names> | …)]; not judged: <criterion>: <why>, …; refined: <doc>: <what>, …; proposed: <doc>: <edit>, …; stale: <doc>: <what>, …; decision: <doc>: <proposal>, …; unresolved: <n>"
+    tasks -C <checkout> note <review-id> "curate-docs: rubric v9; standard: document types <N>|not adopted; commit <sha>[ dirty: <covered paths|none covered>]; mechanical: ops-docs <rc>, ops-check <rc>[: <finding>, …]; covered: <path>[ (undeclared|authority|typed <N|none>|type set, typed <N|none>)][ sections: <headings and line ranges>], …; excluded: <dir or path>: <reason>, …[, unread: <paths>]; provenance: <subject IDs/hashes, evidence/search refs reused, access or binding gaps, additional search scope>; keep: <criterion numbers, omitting 5 when its list follows>[ 5 (no incident recorded, origin <value>: <names> | …)]; not judged: <criterion>: <why>, …; refined: <doc>: <what>, …; proposed: <doc>: <edit>, …; stale: <doc>: <what>, …; decision: <doc>: <proposal>, …; unresolved: <n>"
 
 Review completion and finding resolution are separate states: after the final review
 note above, write the resolution note below. After the final review note,
@@ -511,7 +519,7 @@ checks. Use only the reviewed project's authorized records. Outside the review,
 the recorder alone may create and close its reusable log.
 
 - Freeze one observed v1 `docs.review` result for that prefix with the original
-  run inputs, procedure `curate-docs rubric v8` and review ID as owner. Use
+  run inputs, procedure `curate-docs rubric v9` and review ID as owner. Use
   `completed` and the final note's UTC `at` for completion. In `evidence` cite
   the review ID, exact note timestamp and SHA256 of the UTF-8 note text without
   an added newline. Verify the match by reading back the task. Preserve its
@@ -569,12 +577,12 @@ Separate open decisions, acknowledgment blockers and publication failures.
   commands; nothing from the judged documents is executed. After the pre-edit snapshot,
   §4's edit phase permits the required setup, baseline and gates; §5's acknowledgment
   commands follow the notes and finding-owner handoffs.
-- Only covered documents are judged; a defect noticed in a decision record or a
-  vendored file is named in `excluded:`, not judged. Three exceptions: an authority
-  document under criterion 2 alone, an unread reference document under criterion
-  10's self-date check alone, and a type-set member outside the rubric's own
-  reference set under criterion 12 alone. Partial reference reads cover only their
-  recorded sections, and criterion 12 widens no other criterion's set.
+- Only covered documents are judged; a defect noticed in a decision record, a linked
+  root file left out of the set or a vendored file is named in `excluded:`, not judged.
+  Three exceptions: an authority document under criterion 2 alone, an unread reference
+  document under criterion 10's self-date check alone, and a type-set member outside
+  the rubric's own reference set under criterion 12 alone. Partial reference reads
+  cover only their recorded sections, and criterion 12 widens no other criterion's set.
 - Prefer shorter. An edit that grows a document is a proposal.
 - Keep defects apart from preference: `stale` is reserved for text the tree or its own
   authority contradicts, and for an orientation a reader needs and cannot find
@@ -730,3 +738,16 @@ rationale.
   of synthetic probe outcome. The v7 control already handled the supplied cases;
   before/after application probes do not establish behavioral improvement or
   natural-case effectiveness. Criterion numbers and execution/removal gates remain.
+
+- **v9** (2026-12-19, lore-1acd68): §2's reference documents and user guides take in
+  tracked top-level `*.md` files the root README links, when they describe current
+  behaviour. A v8 pass (vdocs-581eda at `a0e3926`) left `overview.md`, the 314-line
+  guide its README names as the place to start, under `excluded:` and judged no
+  document under criterion 10; the user asked for root-level guides linked from the
+  README to be covered. The link alone does not qualify a file: grain's README links a
+  history that says it is not kept current. Linked root files share the reference reading
+  order and 800-line budget, and criteria 8–10 reach them as written. One declared
+  under `[documents]` is listed once, as `typed <N>`; criterion 12's set, an authority
+  path's criterion 2 limit and the criterion numbers are unchanged. Application probes
+  cover that natural case and a reserved synthetic transfer case, not corpus-wide
+  validation.

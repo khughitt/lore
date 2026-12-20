@@ -738,7 +738,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation b35b87ea007c0ca3) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation b35b87ea007c0ca3. For any other checkout, or with no matching block, run `lore context checkout-rules --generation b35b87ea007c0ca3 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation ab35586d0892d60a) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation ab35586d0892d60a. For any other checkout, or with no matching block, run `lore context checkout-rules --generation ab35586d0892d60a --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -1197,6 +1197,7 @@ to read one of them from anywhere.
 - `crc` — crc — Colorectal cancer cohorts, curation, and exploratory multi-endpoint releases
 - `data` — datasets — Shared dataset preparation: acquisition plans and derive workflows for the world
 - `dots` — dotfiles — The dotfiles: shell, editor, desktop, and terminal configuration
+- `dpkg` — datapackage — Upstream maintenance of the Data Package standard: issues, pull requests and specs
 - `fam` — familiar — Agent pets and the session hook bus
 - `flows` — flows — Agent flows: task states, gates, evidence, and the tools that judge them
 - `forge` — forge — Make familiar pet themes by picking images; the forgemaster fills in the rest

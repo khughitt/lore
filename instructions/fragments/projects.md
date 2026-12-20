@@ -13,6 +13,7 @@ to read one of them from anywhere.
 - `crc` — crc — Colorectal cancer cohorts, curation, and exploratory multi-endpoint releases
 - `data` — datasets — Shared dataset preparation: acquisition plans and derive workflows for the world
 - `dots` — dotfiles — The dotfiles: shell, editor, desktop, and terminal configuration
+- `dpkg` — datapackage — Upstream maintenance of the Data Package standard: issues, pull requests and specs
 - `fam` — familiar — Agent pets and the session hook bus
 - `flows` — flows — Agent flows: task states, gates, evidence, and the tools that judge them
 - `forge` — forge — Make familiar pet themes by picking images; the forgemaster fills in the rest

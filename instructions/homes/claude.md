@@ -738,7 +738,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 0edc28802894ce7a) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 0edc28802894ce7a. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 0edc28802894ce7a --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation b35b87ea007c0ca3) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation b35b87ea007c0ca3. For any other checkout, or with no matching block, run `lore context checkout-rules --generation b35b87ea007c0ca3 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -1211,7 +1211,7 @@ to read one of them from anywhere.
 - `material` — niri-material (niri) — One glass material across niri, terminals, editor, and shell
 - `mind6` — mindful v6 (mindful) — Headless thought, mindmap, and journal store; the current mindful
 - `mm` — multiple-myeloma — The multiple myeloma research program: a workspace over the verifiably stack
-- `mm30` — mm30 — The MM30 meta-analysis pipeline (v7 line) that feeds the MM30 Shiny app
+- `mm30` — mm30 — Meta-analysis of multiple myeloma transcriptomes, served by the MM30 web app
 - `model` — model — Shared typed data model: a proved Lean kernel and the experiments judging it
 - `mtorc3` — nguyen23 (mtorc3) — RNA-seq, phosphoproteomics and literature analyses for the Nguyen et al. mTORC3 CRISPR multiomics manuscript
 - `nodes` — nodes — A problem-agnostic knowledge substrate: typed markdown nodes

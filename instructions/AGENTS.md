@@ -1292,7 +1292,7 @@ to read one of them from anywhere.
 - `material` — niri-material (niri) — One glass material across niri, terminals, editor, and shell
 - `mind6` — mindful v6 (mindful) — Headless thought, mindmap, and journal store; the current mindful
 - `mm` — multiple-myeloma — The multiple myeloma research program: a workspace over the verifiably stack
-- `mm30` — mm30 — The MM30 meta-analysis pipeline (v7 line) that feeds the MM30 Shiny app
+- `mm30` — mm30 — Meta-analysis of multiple myeloma transcriptomes, served by the MM30 web app
 - `model` — model — Shared typed data model: a proved Lean kernel and the experiments judging it
 - `mtorc3` — nguyen23 (mtorc3) — RNA-seq, phosphoproteomics and literature analyses for the Nguyen et al. mTORC3 CRISPR multiomics manuscript
 - `nodes` — nodes — A problem-agnostic knowledge substrate: typed markdown nodes

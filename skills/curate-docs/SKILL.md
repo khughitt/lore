@@ -75,9 +75,9 @@ guides are read whole; reference-document sampling is defined below.
   the excluded directories below. Place each by what the tree records about that one
   file, never by a directory name other than `vendor/` or by a copied file beside it.
   A README this repository's own history added is **maintained here**, unless its text
-  or a commit (one that syncs or vendors it, or the files beside it) says it came from
-  elsewhere. One that says so is still maintained here when tracked code, a test or
-  another guide refers to it as this project's; otherwise its ownership is unsettled.
+  or a commit (one that syncs or vendors it) says it came from elsewhere. One that says
+  so is still maintained here when tracked code, a test or another guide refers to it as
+  this project's; otherwise its ownership is unsettled.
   The first that applies:
   1. **Copy.** A submodule, a `vendor/` tree, or a tracked list that names this
      path as adopted from elsewhere, such as a vendoring manifest (a commit message is
@@ -408,8 +408,8 @@ set, the root's and each declared subsystem's own `identity.toml`, `README.md` a
    caller or reader is no finding. When the text that would answer is unread, or the
    intended reader is unclear, it is a question, not a gap. In a linked file too long to
    read, search for the command, its input and the workflow's subject, then read the
-   passages found within the reading budget and record their ranges; they serve this
-   trace only, not 9 or 10. Passages that name
+   passages found within the reading budget and name their ranges in `traced:`; they
+   serve this trace only and stay unread for 9, 10 and later passes. Passages that name
    the input without saying how to get it, or a file that is plainly about something else,
    leave the gap standing. A miss in an unread file that could hold the instructions does
    not.
@@ -534,7 +534,7 @@ from the preceding criterion numbers, even when every rule was kept; write 5 onc
 `unresolved` counts the `stale`, `proposed` and mechanical findings; decisions wait on
 the human and are not counted.
 
-    tasks -C <checkout> note <review-id> "curate-docs: rubric v10; standard: document types <N>|not adopted; commit <sha>[ dirty: <covered paths|none covered>]; mechanical: ops-docs <rc>, ops-check <rc>[: <finding>, …]; covered: <path>[ (<labels from §2, joined by commas>)][ sections: <headings and line ranges>], …; excluded: <dir or path>: <reason>, …[, unread: <paths>]; provenance: <subject IDs/hashes, evidence/search refs reused, access or binding gaps, additional search scope>; traced: <workflow, …>; keep: <criterion numbers, omitting 5 when its list follows>[ 5 (no incident recorded, origin <value>: <names> | …)]; not judged: <criterion>: <why>, …; refined: <doc>: <what>, …; proposed: <doc>: <edit>, …; stale: <doc>: <what>, …; decision: <doc>: <proposal>, …; unresolved: <n>"
+    tasks -C <checkout> note <review-id> "curate-docs: rubric v10; standard: document types <N>|not adopted; commit <sha>[ dirty: <covered paths|none covered>]; mechanical: ops-docs <rc>, ops-check <rc>[: <finding>, …]; covered: <path>[ (<labels from §2, joined by commas>)][ sections: <headings and line ranges>], …; excluded: <dir or path>: <reason>, …[, unread: <paths>]; provenance: <subject IDs/hashes, evidence/search refs reused, access or binding gaps, additional search scope>; traced: <workflow>[ (passages <path ranges>)], …; keep: <criterion numbers, omitting 5 when its list follows>[ 5 (no incident recorded, origin <value>: <names> | …)]; not judged: <criterion>: <why>, …; refined: <doc>: <what>, …; proposed: <doc>: <edit>, …; stale: <doc>: <what>, …; decision: <doc>: <proposal>, …; unresolved: <n>"
 
 Review completion and finding resolution are separate states: after the final review
 note above, write the resolution note below. After the final review note,

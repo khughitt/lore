@@ -73,34 +73,37 @@ guides are read whole; reference-document sampling is defined below.
   `subsystems`, its `identity.toml`, `README.md` and `AGENTS.md`.
 - **Other READMEs:** `git ls-files '*/README.md'`, less the declared subsystems and
   the excluded directories below. Place each by what the tree records about that one
-  file. Who maintains it is never settled by a directory name other than `vendor/`, a
-  copied file beside it, its own prose or a missing record. A README is **maintained here** when tracked code, a test or another
-  guide refers to it or its component as this project's, or a commit here changed it
-  or the files beside it after the commit that added them. With neither, it is still
-  maintained here unless its text or history says it came from elsewhere; then its
-  ownership is unsettled. The first that applies:
+  file, never by a directory name other than `vendor/` or by a copied file beside it.
+  A README this repository's own history added is **maintained here**, unless its text
+  or a commit (one that syncs or vendors it, or the files beside it) says it came from
+  elsewhere. One that says so is still maintained here when tracked code, a test or
+  another guide refers to it as this project's; otherwise its ownership is unsettled.
+  The first that applies:
   1. **Copy.** A submodule, a `vendor/` tree, or a record that names this path as
-     published or adopted from elsewhere (a vendoring manifest, a publisher's list, an
-     identical file at the recorded source). For the files ops publishes into every
-     project, `tools/README.md` among them, the list is `SOURCES` and `BROADCAST` in the
-     ops checkout's `src/ops/vendored.py`; a copy behind that source is still a copy.
+     adopted from elsewhere. For the files ops publishes into every project,
+     `tools/README.md` among them, the list is `SOURCES` and `BROADCAST` in the ops
+     checkout's `src/ops/vendored.py`, and the file is a copy when it matches that source
+     at any commit, current or older (`git -C <ops> log --oneline --find-object=<its
+     blob> -- <source>` prints one). A project's own file under a listed name is not.
      Not covered; name the record under `excluded:`.
   2. **Payload.** A tracked publishing source in this tree names this exact path as a
      file it copies unchanged into other projects. Covered under criteria 8 and 9 for
      its reader, the consuming project, and never under 11. Listed
      `<path> (payload, <mapping file>)`.
   3. **Pointer.** It only sends the reader to another guide. Not covered.
-  4. **Local procedure.** Maintained here, and it tells a maintainer how to look after
-     the files beside it, such as a fixture. Covered under 8 and 9 for that maintainer, and never under
-     11, even when those files are copies. Listed `<path> (local procedure)`.
+  4. **Local notes.** Maintained here, and it describes the files beside it or says how
+     to look after them (fixtures, samples, recorded data), rather than a component
+     people run or build on. Covered under 8 and 9 for whoever uses or maintains those
+     files, and never under 11, even when the files are copies. Listed
+     `<path> (local notes)`.
   5. **Undeclared guide.** Maintained here, and it describes a component with its own
      layout, setup or usage. Covered under 8 and 9, and raises 11. Listed
      `<path> (undeclared)`.
 
-  One that none of these settles is not covered: name it under `excluded:` with what
-  is missing, and ask who maintains it under questions. When the record's other side
-  is outside this checkout, judge what the tree shows and record parity with that
-  source as unverified.
+  One that fits none is not covered: name it under `excluded:` with the reason. When
+  the reason is unsettled ownership, ask who maintains it under questions. When the
+  record's other side is outside this checkout, judge what the tree shows and record
+  parity with that source as unverified.
 - **Reference documents and user guides:** files under `docs/`, and tracked top-level
   `*.md` files the root README links, that describe current behaviour and are not dated
   decision records. A README link is one whose target is that file, by a relative path or
@@ -114,24 +117,24 @@ guides are read whole; reference-document sampling is defined below.
   covers it. Excluded by directory or filename, each named in the note with its
   reason: `docs/specs/`, `docs/plans/`, `docs/designs/`, `docs/notes/`,
   `docs/archive/`, `docs/superpowers/`, any dated filename (`2026-…`), `vendor/`,
-  submodules, and any file the README bullet's copy test finds is a copy; an exclusion wins over a link from the README.
-  Of what remains, read first the documents the root README links, then the rest by
-  path, with an 800-line reading budget for reference documents.
-  Read documents of at most 300 lines whole when they fit the remaining budget. For
-  longer documents, read complete sections in document order while they fit; record
-  the headings and line ranges actually read under `covered:` and the remaining
-  ranges under `excluded: unread`. If the next document or section cannot fit, stop
-  reference reading and leave the rest unread. The next pass reads previously unread
-  material before resuming the README-first order. Carry unread ranges forward across
-  reviews, not only from the latest note, until each has been read once. A section over 800 lines stays
-  unread and is named under questions as needing a separately scoped read. For every covered
-  document over 300 lines, name the sections read, even when all were read.
-  The root guides and subsystem guides above count against no budget; a linked root
-  file counts against this one. Criteria 8–10 judge only read sections; an unread
-  portion receives only criterion 10's self-date check (last content change against its
-  own freshness marker, §3), not a behaviour judgment; one without a marker is
-  `not judged: unread`. A partial read
-  never establishes that the whole document is complete or current.
+  submodules, and any file the README bullet's copy test finds is a copy; an exclusion
+  wins over a link from the README. Of what remains, read first the documents the root
+  README links, then the rest by path, with an 800-line reading budget for reference
+  documents. Read documents of at most 300 lines whole when they fit the remaining budget.
+  For longer documents, read complete sections in document order while they fit; record
+  the headings and line ranges actually read under `covered:` and the remaining ranges
+  under `excluded: unread`. If the next document or section cannot fit, stop reference
+  reading and leave the rest unread. The next pass reads previously unread material before
+  resuming the README-first order. Carry unread ranges forward across reviews, not only
+  from the latest note, until each has been read once. A section over 800 lines stays
+  unread and is named under questions as needing a separately scoped read. For every
+  covered document over 300 lines, name the sections read, even when all were read. The
+  root guides and subsystem guides above count against no budget; a linked root file
+  counts against this one. Criteria 8–10 judge only read sections; an unread portion
+  receives only criterion 10's self-date check (last content change against its own
+  freshness marker, §3), not a behaviour judgment; one without a marker is `not judged:
+  unread`. A partial read never establishes that the whole document is complete or
+  current.
 - **Type set (adopted projects):** when the root `identity.toml` carries a
   `[documents]` table, criterion 12's set is exactly the standard's: every tracked,
   top-level, undated `docs/*.md`, plus each path the table declares under
@@ -293,7 +296,11 @@ reason and searches in §6's questions; do not file a finding task before the ru
 - a date whose kind the wording does not settle, such as a bare `Status: <date>`: record
   `not judged: <2 or 10>: <document> date kind unclear (<the line>)`.
 
-Only a freshness marker enters criterion 2's comparison or criterion 10's self-date check.
+Only a freshness marker enters criterion 2's comparison or criterion 10's self-date
+check, and it speaks only for the text it covers. One for the whole document (front
+matter, or a line of its own at the head) is compared with the document's last content
+change. One for a passage (a dated section heading, a table or count given "as of" a
+date) is compared only with later changes to that passage.
 
 **Root and declared subsystem guides (ops `docs/project-guides.md`), judged once per guide
 set, the root's and each declared subsystem's own `identity.toml`, `README.md` and
@@ -304,15 +311,15 @@ set, the root's and each declared subsystem's own `identity.toml`, `README.md` a
    `identity.toml`. `refined` with the rewrite, or `keep`.
 2. **Authority is named and current.** Each `authority` path is the document that decides
    what is built, and its status line is not older than the last landed goal. The status
-   line is the document's newest freshness marker of its own; a document with none, or
-   with only event dates, is `not judged` here. The last landed goal is the newest `done` task whose record
-   names the document (`tasks -C <checkout> list --status done --sort updated --plan
-   <path>`, then `--ref <path>`; a spec link has no list filter, so `grep -l '<path>'
-   <records>/tasks/*.md`
-   finds those records, read with `tasks show`); when none names it, the newest `done`
-   task, and the verdict says so. `stale` naming the goal and the newer entry, `keep`, or
-   `not judged` when the pass cannot tell whether the document was meant to record that
-   goal.
+   line is the document's newest freshness marker for the whole document or its
+   current-state section; a document with none, or with only event dates, is
+   `not judged` here. The last landed goal is the newest `done`
+   task whose record names the document (`tasks -C <checkout> list --status done --sort
+   updated --plan <path>`, then `--ref <path>`; a spec link has no list filter, so `grep
+   -l '<path>' <records>/tasks/*.md` finds those records, read with `tasks show`); when
+   none names it, the newest `done` task, and the verdict says so. `stale` naming the goal
+   and the newer entry, `keep`, or `not judged` when the pass cannot tell whether the
+   document was meant to record that goal.
 3. **Intent and capability stay distinct from progress.** When a passage describes an
    initial slice, provisional limit or future direction, read its linked authority and
    relevant task/source records for intended scope before proposing a rewrite. Keep the
@@ -392,14 +399,17 @@ set, the root's and each declared subsystem's own `identity.toml`, `README.md` a
    cannot run without, then follow the starting guide and its links to the text that
    tells the reader both. Prefer a workflow the guide does not mention, if there is one.
    Instructions under another name count. Name the workflow in the note's `traced:`
-   segment, whatever the verdict. A gap is `stale` on the starting guide and names the reader,
-   the step they cannot do, the evidence and that guide; propose the step or link there
-   and leave a new document as an option. Text that contradicts the source is 9, not a
-   gap. A name no guide mentions proves nothing by itself: a helper with no current
+   segment, whatever the verdict. A gap is `stale` on the starting guide and names the
+   reader, the step they cannot do, the evidence and that guide; propose the step or link
+   there and leave a new document as an option. Text that contradicts the source is 9, not
+   a gap. A name no guide mentions proves nothing by itself: a helper with no current
    caller or reader is no finding. When the text that would answer is unread, or the
-   intended reader is unclear, it is a question, not a gap; searching a linked file
-   whole for the command and the input can show they are absent, and the note says it
-   was searched, not read.
+   intended reader is unclear, it is a question, not a gap. In a linked file too long to
+   read, search for the command, its input and the workflow's subject, then read the
+   passages found within the reading budget and record their ranges. Passages that name
+   the input without saying how to get it, or a file that is plainly about something else,
+   leave the gap standing. A miss in an unread file that could hold the instructions does
+   not.
 9. **Facts match the tree.** Every named path, command, recipe, module, package name
    and primary-implementation claim exists or holds in the tree. Evidence: `ls`,
    `git ls-files`, the justfile, the manifest. Compare documented tables and command
@@ -419,9 +429,9 @@ set, the root's and each declared subsystem's own `identity.toml`, `README.md` a
     touch the paths, commands or modules the document names (`git -C <checkout> log
     <that>..HEAD --stat -- <paths>`). Read each such diff. `stale` naming the
     commit when behaviour the document describes changed. A document whose own
-    freshness marker is older than its last content change is `stale` under
-    its own rule, and an event date never is; an edit that only retargets a link or anchor is not a content
-    change. `keep` otherwise.
+    freshness marker is older than the last content change to the text it covers is
+    `stale` under its own rule, and an event date never is; an edit that only retargets
+    a link or anchor is not a content change. `keep` otherwise.
 
 **Coverage:**
 
@@ -429,7 +439,7 @@ set, the root's and each declared subsystem's own `identity.toml`, `README.md` a
     mechanical checks never read it; that is how a stale subsystem README passes every
     gate. Evidence: `identity.toml` `subsystems` against the undeclared guides found.
     `decision`: declare the subsystem (its own `identity.toml`, `README.md`,
-    `AGENTS.md`) or reduce the file to a pointer. A payload, a local procedure and a
+    `AGENTS.md`) or reduce the file to a pointer. A payload, local notes and a
     README of unsettled ownership (§2) raise no decision here: neither option fits them.
 
 **Document types, every read member of the type set (§2), in a project that
@@ -635,7 +645,7 @@ omitting empty groups:
   reused, access/binding gaps and additional search scope (§2) in the review task
   note (§5);
 - **declarations** (criterion 11): the directory, and the two options (never a payload
-  or a local procedure);
+  or local notes);
 - **scope decisions** (criterion 3): the passage, recorded intent, proposed scope
   change and evidence; present it for the human's ruling before filing a finding task;
 - **stale text** (criteria 2, 3, 7, 8, 9, 10, 12): the document, the claim, the
@@ -846,9 +856,9 @@ rationale.
     `Status: active since 2026-09-13` as stale because the text was edited later
     (dots-245e25); the controller rejected it, since the date says when something began.
   - READMEs (lore-d7c912, lore-906827): §2 places each README by what the tree records
-    about that file. Excluding all of `tools/` hid a fixture's refresh procedure whose
+    about that file. Excluding all of `tools/` hid a fixture's refresh notes whose
     test command verifies nothing by default (hq at `1f821c4`), and criterion 11 offered
-    two options that fit neither that procedure nor a README ops publishes unchanged
+    two options that fit neither those notes nor a README ops publishes unchanged
     into other projects (ops-2fe949).
   - Missing guidance (lore-bc7890): criterion 8 traces a main workflow back from its
     command to the guide. The user asked whether the sweep notices documentation that
@@ -867,6 +877,8 @@ rationale.
     commands §3 always required.
 
   Criterion numbers, the reading order and the 800-line budget are unchanged.
-  Application probes cover the natural cases above and two reserved synthetic projects.
+  Application probes cover the natural cases above and three synthetic projects. The
+  natural cases are the ones that prompted the changes, so only the synthetic projects
+  test them independently.
   A workflow missing from every guide was tested only on a synthetic project, and no
   rate or corpus-wide improvement is claimed.

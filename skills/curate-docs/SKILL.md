@@ -79,8 +79,9 @@ guides are read whole; reference-document sampling is defined below.
   elsewhere. One that says so is still maintained here when tracked code, a test or
   another guide refers to it as this project's; otherwise its ownership is unsettled.
   The first that applies:
-  1. **Copy.** A submodule, a `vendor/` tree, or a record that names this path as
-     adopted from elsewhere. For the files ops publishes into every project,
+  1. **Copy.** A submodule, a `vendor/` tree, or a tracked list that names this
+     path as adopted from elsewhere, such as a vendoring manifest (a commit message is
+     not one). For the files ops publishes into every project,
      `tools/README.md` among them, the list is `SOURCES` and `BROADCAST` in the ops
      checkout's `src/ops/vendored.py`, and the file is a copy when it matches that source
      at any commit, current or older (`git -C <ops> log --oneline --find-object=<its
@@ -126,8 +127,9 @@ guides are read whole; reference-document sampling is defined below.
   under `excluded: unread`. If the next document or section cannot fit, stop reference
   reading and leave the rest unread. The next pass reads previously unread material before
   resuming the README-first order. Carry unread ranges forward across reviews, not only
-  from the latest note, until each has been read once. A section over 800 lines stays
-  unread and is named under questions as needing a separately scoped read. For every
+  from the latest note, until each has been read once. A section over 800 lines
+  never fits: pass over it and go on, leave it unread apart from any passage criterion 8
+  sends you to, and name it under questions as needing a separately scoped read. For every
   covered document over 300 lines, name the sections read, even when all were read. The
   root guides and subsystem guides above count against no budget; a linked root file
   counts against this one. Criteria 8–10 judge only read sections; an unread portion
@@ -406,7 +408,8 @@ set, the root's and each declared subsystem's own `identity.toml`, `README.md` a
    caller or reader is no finding. When the text that would answer is unread, or the
    intended reader is unclear, it is a question, not a gap. In a linked file too long to
    read, search for the command, its input and the workflow's subject, then read the
-   passages found within the reading budget and record their ranges. Passages that name
+   passages found within the reading budget and record their ranges; they serve this
+   trace only, not 9 or 10. Passages that name
    the input without saying how to get it, or a file that is plainly about something else,
    leave the gap standing. A miss in an unread file that could hold the instructions does
    not.
@@ -872,12 +875,14 @@ rationale.
     obs-a8326c owns reading the new note; obs reports it as unrecognized until then.
   - Unread text (lore-60599b): unread ranges carry forward across reviews. Taken from
     the latest note alone, a replay on hq never reached 2,943 of 4,493 lines in eight
-    passes. The same study (lore-5eafcc) compared a change-aware order and kept v9's.
+    passes. A section too long to fit is passed over, so it no longer blocks the
+    documents after it. The same study (lore-5eafcc) compared a change-aware order and
+    kept v9's.
   - Execution bounds (lore-a8fe3a): the review phase names the read-only Git and lookup
     commands §3 always required.
 
-  Criterion numbers, the reading order and the 800-line budget are unchanged.
-  Application probes cover the natural cases above and three synthetic projects. The
+  Criterion numbers, the order references are read in and the 800-line budget are
+  unchanged. Application probes cover the natural cases above and three synthetic projects. The
   natural cases are the ones that prompted the changes, so only the synthetic projects
   test them independently.
   A workflow missing from every guide was tested only on a synthetic project, and no

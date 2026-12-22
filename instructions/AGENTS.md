@@ -640,10 +640,15 @@ it this way:
   a reviewable approval or activation request — read-only preflights, candidate revision
   pins, commit-hook inspection, exact steps and shared rollback) is never reported as
   waiting on the user: finish it before parking at the human gate, or `tasks park` the
-  task with that step as the next action and resume
-  it; hand it over only explicitly (`--waiting-on user --reason review` linked to or
+  task with that step as the next action and `tasks start` it again to take the step;
+  hand it over only explicitly (`--waiting-on user --reason review` linked to or
   inline-opening a named decision, pinning any review or approval artifact by repo,
-  path and commit or path and sha256 at request time). A park's next
+  path and commit or path and sha256 at request time). A user's reply to a parked task
+  does not by itself call for `tasks start`: discuss it and append evidence notes while
+  the task stays parked. An answer that makes the next action yours (it approves agent
+  work, or is the last one awaited) does: save it, start the task and do that work in the
+  same turn, unless the user says to stop, wait or only answer. For several items or
+  questions, follow "Parked discussion" in the tasks skill's `parking.md`. A park's next
   step is an action and who takes it ("rerun `just gate` in .worktrees/x, then dispatch
   the Task 6 review"), never a state ("waiting for next steps"). An unblocked task you
   hold is not parked between increments: continue until a blocker, a gate that needs a

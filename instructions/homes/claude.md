@@ -639,16 +639,17 @@ it this way:
   (a review you dispatch, a check you rerun, a child you have not started, or preparing
   a reviewable approval or activation request — read-only preflights, candidate revision
   pins, commit-hook inspection, exact steps and shared rollback) is never reported as
-  waiting on the user: finish it before parking at the human gate, or `tasks park` the
-  task with that step as the next action and `tasks start` it again to take the step;
-  hand it over only explicitly (`--waiting-on user --reason review` linked to or
-  inline-opening a named decision, pinning any review or approval artifact by repo,
-  path and commit or path and sha256 at request time). A user's reply to a parked task
-  does not by itself call for `tasks start`: discuss it and append evidence notes while
-  the task stays parked. An answer that makes the next action yours (it approves agent
-  work, or is the last one awaited) does: save it, start the task and do that work in the
-  same turn, unless the user says to stop, wait or only answer. For several items or
-  questions, follow "Parked discussion" in the tasks skill's `parking.md`. A park's next
+  waiting on the user: finish it before parking at the human gate, or, when you must
+  stop first, `tasks park` the task with that step as the next action and `tasks start`
+  it when you take the step; hand it over only explicitly (`--waiting-on user --reason
+  review` linked to or inline-opening a named decision, pinning any review or approval
+  artifact by repo, path and commit or path and sha256 at request time). A user's reply
+  to a parked task does not by itself call for `tasks start`: discuss it and append
+  evidence notes while the task stays parked. An answer that makes the next action yours
+  (it approves agent work, or is the last one awaited) does: save it, start the task and
+  do that work in the same turn, unless the user says to stop, wait or only answer. For
+  several items or questions, follow "Parked discussion" in the tasks skill's
+  `parking.md`. A park's next
   step is an action and who takes it ("rerun `just gate` in .worktrees/x, then dispatch
   the Task 6 review"), never a state ("waiting for next steps"). An unblocked task you
   hold is not parked between increments: continue until a blocker, a gate that needs a
@@ -743,7 +744,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation a66ac490edf0ff90) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation a66ac490edf0ff90. For any other checkout, or with no matching block, run `lore context checkout-rules --generation a66ac490edf0ff90 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation ebb6eb635c80d070) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation ebb6eb635c80d070. For any other checkout, or with no matching block, run `lore context checkout-rules --generation ebb6eb635c80d070 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 

@@ -21,7 +21,7 @@ to read one of them from anywhere.
 - `glean` — glean — Finds and retrieves the Google Photos a local photo collection is missing
 - `grain` — grain — An audio granular synthesis VST plugin
 - `gso` — gene-set-opt — Collapse redundant gene sets into weighted, non-redundant representations
-- `hostkit` — hostkit — Host primitives: storage, process budgets, links, and Git index recovery
+- `hostkit` — hostkit — Host primitives: storage, jobs, links, and Git index recovery
 - `hq` — hq — Harness homes, declared links, settings, and session-state hygiene
 - `lit` — lit — Science literature as a world model, a personal corpus, and a walk over both
 - `look` — lookout — A read-only glance at live agents, task state and obs signals in a niri dropdown

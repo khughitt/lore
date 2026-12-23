@@ -101,7 +101,7 @@ any = [
   { governs = ["run-reviews", "dispatch"] },
 ]
 note = "\"Every brief\" may be read as every dispatch brief, not only a reviewer's, so dispatch is governed too; the reviewer writes the regime into its review document, and the controller adds a missing companion note."
-rule_sha256 = "90e4597dea5a124c896f12220e33ac1795824a4f6a6fc0e044fe157085c37267"
+rule_sha256 = "c275192bdd373a1c06defe86a3ba0d874deca3a2d1917f173ac37436e2c8d456"
 
 [rule.046dfb8c365f454a86390b6b4167e487]  # Read-only reviewers and saved reports
 reviewed = "e3590c3483713cf634ce777b8f87b4e3392d6384302e6b4c7d317e8e694c008e"

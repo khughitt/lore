@@ -744,7 +744,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation df0e05744e5fd20f) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation df0e05744e5fd20f. For any other checkout, or with no matching block, run `lore context checkout-rules --generation df0e05744e5fd20f --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation b5ee0291b009e093) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation b5ee0291b009e093. For any other checkout, or with no matching block, run `lore context checkout-rules --generation b5ee0291b009e093 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -1112,11 +1112,9 @@ review grades each affected part using that project's obligations.
 Copy the marker from the applicable grading text into the brief. Bump its
 number only when the corresponding grading criteria change.
 
-If these rubrics are active before the reviewer-effort trial begins on
-2026-11-30 UTC, apply them starting with the first eligible review. If activated
-after the trial begins, keep the same rubric in both arms, preserve assignments,
-and give each applicable review document a `regime` (stages, process, rubric), from
-which `~/.agents/bin/review record` writes one matching companion beside the round's
+Keep the same rubric in both reviewer-effort arms and preserve assignments. Give
+each applicable review document a `regime` (stages, process, rubric), from which
+`~/.agents/bin/review record` writes one matching companion beside the round's
 `review:` note:
 
 ```text
@@ -1211,7 +1209,7 @@ to read one of them from anywhere.
 - `glean` — glean — Finds and retrieves the Google Photos a local photo collection is missing
 - `grain` — grain — An audio granular synthesis VST plugin
 - `gso` — gene-set-opt — Collapse redundant gene sets into weighted, non-redundant representations
-- `hostkit` — hostkit — Host primitives: storage, process budgets, links, and Git index recovery
+- `hostkit` — hostkit — Host primitives: storage, jobs, links, and Git index recovery
 - `hq` — hq — Harness homes, declared links, settings, and session-state hygiene
 - `lit` — lit — Science literature as a world model, a personal corpus, and a walk over both
 - `look` — lookout — A read-only glance at live agents, task state and obs signals in a niri dropdown

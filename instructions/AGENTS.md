@@ -1193,11 +1193,9 @@ review grades each affected part using that project's obligations.
 Copy the marker from the applicable grading text into the brief. Bump its
 number only when the corresponding grading criteria change.
 
-If these rubrics are active before the reviewer-effort trial begins on
-2026-11-30 UTC, apply them starting with the first eligible review. If activated
-after the trial begins, keep the same rubric in both arms, preserve assignments,
-and give each applicable review document a `regime` (stages, process, rubric), from
-which `~/.agents/bin/review record` writes one matching companion beside the round's
+Keep the same rubric in both reviewer-effort arms and preserve assignments. Give
+each applicable review document a `regime` (stages, process, rubric), from which
+`~/.agents/bin/review record` writes one matching companion beside the round's
 `review:` note:
 
 ```text
@@ -1292,7 +1290,7 @@ to read one of them from anywhere.
 - `glean` — glean — Finds and retrieves the Google Photos a local photo collection is missing
 - `grain` — grain — An audio granular synthesis VST plugin
 - `gso` — gene-set-opt — Collapse redundant gene sets into weighted, non-redundant representations
-- `hostkit` — hostkit — Host primitives: storage, process budgets, links, and Git index recovery
+- `hostkit` — hostkit — Host primitives: storage, jobs, links, and Git index recovery
 - `hq` — hq — Harness homes, declared links, settings, and session-state hygiene
 - `lit` — lit — Science literature as a world model, a personal corpus, and a walk over both
 - `look` — lookout — A read-only glance at live agents, task state and obs signals in a niri dropdown

@@ -223,11 +223,9 @@ review grades each affected part using that project's obligations.
 Copy the marker from the applicable grading text into the brief. Bump its
 number only when the corresponding grading criteria change.
 
-If these rubrics are active before the reviewer-effort trial begins on
-2026-11-30 UTC, apply them starting with the first eligible review. If activated
-after the trial begins, keep the same rubric in both arms, preserve assignments,
-and give each applicable review document a `regime` (stages, process, rubric), from
-which `~/.agents/bin/review record` writes one matching companion beside the round's
+Keep the same rubric in both reviewer-effort arms and preserve assignments. Give
+each applicable review document a `regime` (stages, process, rubric), from which
+`~/.agents/bin/review record` writes one matching companion beside the round's
 `review:` note:
 
 ```text

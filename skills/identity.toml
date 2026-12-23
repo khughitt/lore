@@ -1,0 +1,11 @@
+# What this subsystem is. `just docs` at the repository root renders it into
+# skills/README.md and skills/AGENTS.md, and into the root guides' subsystem list.
+# Reference: ops docs/project-guides.md (Identity records).
+name = "skills"
+purpose = "The skill corpus and the map of every skill served into a harness home"
+abstract = """
+Holds the skills with no other home and the reference documents the global instructions
+cite, for agents in any harness. hq links them into each harness home beside skills from
+sibling checkouts and the two pinned submodules. The README maps every served skill to
+the checkout that owns it.
+"""

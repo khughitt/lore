@@ -95,7 +95,7 @@ note = "Drawing effort, launching reviewers and keeping assignments: running rev
 rule_sha256 = "71ef391cee22f02915ffdeeacadb4743e5cea36219e7b36168686ccc11f0230d"
 
 [rule.6e47fe41e61e4fa4a39e084d05e7a8a1]  # Brief reviewers and record rubric regimes
-reviewed = "a8f8d67096cee0081d9e5d1208dc72168f8a3e8a3ed8fd26e3b10f354de00c0c"
+reviewed = "039bdba714544e169478ddf252091c31f139dac4049ff4c8d647d387f6e20166"
 any = [
   { when = [{ fact = "actor.role", in = ["reviewer"] }] },
   { governs = ["run-reviews", "dispatch"] },

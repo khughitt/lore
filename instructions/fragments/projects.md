@@ -6,6 +6,7 @@ that project, not an ordinary word. `tasks projects` prints their paths and stat
 and `list`, `ready`, `next`, `prime`, `tree`, `tags`, and `sample` each take `--project <prefix>`
 to read one of them from anywhere.
 
+- `animals` — animals — The animals research program: a workspace over the verifiably stack
 - `atoms` — atoms — A recoverable filesystem effect engine: the crash-safe substrate
 - `autonomy` — autonomy — The envelope and orchestrator of verifiably: what may run unattended
 - `band` — band — Single-agent and multi-agent orchestration across harnesses and domains

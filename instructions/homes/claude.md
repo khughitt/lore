@@ -738,7 +738,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation ab35586d0892d60a) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation ab35586d0892d60a. For any other checkout, or with no matching block, run `lore context checkout-rules --generation ab35586d0892d60a --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation d8ec9ceeefff95fb) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation d8ec9ceeefff95fb. For any other checkout, or with no matching block, run `lore context checkout-rules --generation d8ec9ceeefff95fb --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -1190,6 +1190,7 @@ that project, not an ordinary word. `tasks projects` prints their paths and stat
 and `list`, `ready`, `next`, `prime`, `tree`, `tags`, and `sample` each take `--project <prefix>`
 to read one of them from anywhere.
 
+- `animals` — animals — The animals research program: a workspace over the verifiably stack
 - `atoms` — atoms — A recoverable filesystem effect engine: the crash-safe substrate
 - `autonomy` — autonomy — The envelope and orchestrator of verifiably: what may run unattended
 - `band` — band — Single-agent and multi-agent orchestration across harnesses and domains

@@ -94,7 +94,7 @@ identifies its configured harness home before environment hints. The hook reads
 5. Print the prepared text only after both rendering and export succeed.
 
 The package exposes `resolve(path, env, payload=None)` and `session_text(result)`,
-plus `ProfileError`. Ordinary results retain checkout/path/worktree/project, records,
+plus `ProfileError`. Ordinary results retain checkout/path/worktree/project, stage, records,
 layout, notes, profiles, home, keys, fragments, private_projects and warnings.
 `kind` is `checkout` or `records-store`; `records_store` is the store root or null.
 Each effective key has a value and source. JSON omits internal otherwise explanations.

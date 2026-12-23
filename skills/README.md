@@ -50,7 +50,7 @@ dropped or added. Keep new skills at this depth.
   `frontend-ui-engineering`, `observability-and-instrumentation`,
   `performance-optimization`, `security-and-hardening`, `source-driven-development`) —
   served from `vendor/agent-skills/skills/` here, a git submodule of
-  addyosmani/agent-skills pinned at a release tag (`0.6.15`), by one hq `links.toml`
+  addyosmani/agent-skills pinned at a release tag (`0.6.15`), by one hq `local/links.toml`
   declaration per skill in `[required]` (`~/.agents/skills/<name>`) and in
   `[harness.claude.links]` (`skills/<name>`), so every harness sees the same set.
   Upstream skills cite their shared checklists as `../../references/<file>.md`; hq

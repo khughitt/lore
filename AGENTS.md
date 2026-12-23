@@ -57,7 +57,7 @@ is a warning, while broken bindings or uncovered obligations are fatal.
 
 - `src/lore/packs/` checks domain packs and delivers pinned specialists. The two specialist skills use the contracts in `docs/specialist-packs.md`.
 - `instructions/AGENTS.md` and its manifest hold global instructions and provenance.
-  hq `./links.toml` serves the instructions. Root `AGENTS.md` guides this repository.
+  hq `local/links.toml` serves the instructions. Root `AGENTS.md` guides this repository.
 - `instructions/homes/` holds home contexts and the outputs refreshed by `just assemble`;
   `instructions/homes/agy/` is agy's plugin: its rule-file layout and files (`docs/context-selection.md`).
 - `instructions/assembly.toml` and `instructions/fragments/`: editable catalog and
@@ -76,7 +76,7 @@ is a warning, while broken bindings or uncovered obligations are fatal.
   2026-10-27 rewrite maps first through combined-map.json on lore-72153d (to its
   rewritten commit, records-archive commit, or both), then that map. `tasks show <task>`
   prints each attachment's path.
-- `src/lore/context/`, `instructions/applicability.toml` (proposed entries) and
+- `src/lore/context/`, `instructions/applicability.toml` and
   `instructions/selection-context.json` (context schema): context selection for Band change workers and shadow analysis.
 - `hooks/claude-profile`: the SessionStart hook every Claude Code and Codex session runs,
   wired from hq's hook files; it loads lore's package and reads assignments through tasks.
@@ -114,7 +114,7 @@ is a warning, while broken bindings or uncovered obligations are fatal.
   input and require the registered repository identity.
 - Keep `vendor/superpowers` at the release Claude Code's installed plugin runs
   (`~/.claude/plugins/installed_plugins.json`). A bump that adds or removes a skill
-  needs a commit here and a declaration in hq `./links.toml`, or harnesses run
+  needs a commit here and a declaration in hq `local/links.toml`, or harnesses run
   different skills.
 - Keep `vendor/agent-skills` at an upstream release tag. A bump that changes the
   selected skills needs the hq declarations, on both surfaces, in the same change set.

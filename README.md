@@ -88,7 +88,7 @@ the normal checks ([instruction assembly](docs/instruction-assembly.md)).
 ## Configuration
 
 - **Harness home links ([hq](https://github.com/khughitt/hq)):**
-  hq's links.toml links `instructions/AGENTS.md` into each harness home, serves
+  hq `local/links.toml` links `instructions/AGENTS.md` into each harness home, serves
   `skills/curate-docs`, the retained-item references under `skills/references/`, and the selected
   skills from `vendor/superpowers` and `vendor/agent-skills` under `~/.agents/skills/`
   and `~/.claude/skills/`, and wires `hooks/claude-profile` into Claude Code and Codex

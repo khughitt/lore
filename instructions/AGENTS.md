@@ -352,6 +352,16 @@ it this way:
   within those is a bounded decision, recorded as a ruling, even where it departs
   from an unlabelled step an agent wrote; protective limits, adopted Binding stops, a
   live operation that has failed twice and the gates listed here still stop.
+- For unattended host work, follow the tasks skill to park a `quiet-job.v1`
+  declaration. Run `quiet-window check <task>` and resolve failed or unknown
+  checks. Only the operator runs `quiet-window open --until HH:MM` in a
+  terminal, answers all questions for the queue together and confirms the
+  window ID. While open, use
+  `quiet-window status` and leave jobs to the loop. It checks the grant before
+  each launch, preserves blocked jobs' progress and advances others without
+  questions. Afterwards read `quiet-window report` for every offered job,
+  blockers and restoration. See `~/.agents/skills/references/host-budget-leases.md`
+  for recovery.
 - A live or external operation (a download, an acquisition, a deploy, a remote job; not
   a local test or build, which debugging covers) that has failed twice with no
   established cause is the user's decision, not a reason to gather more evidence: stop
@@ -390,13 +400,12 @@ it this way:
   an established cause counts toward the twice-failed rule above. The run stops and
   asks on a correction that changes an approved value, ceiling, isolation or measured
   treatment; a one-use slot already consumed; new spend or a new resource; live
-  activation or publication; or the end of the allowance. A refused host-load check
-  stops it too: park `--reason quiet`; that does not use up the allowance, and the
-  user's word that the host is free resumes it without a new approval. When the user
-  hands over a host window for local work that incurs no charge, read it as such an
-  allowance for in-scope attempts until the window ends, unless their words limit
-  it; a prepared run whose request said one invocation asks once, at launch, to
-  extend it to the window. Taking the live desktop still asks each time (Processes).
+  activation or publication; or the end of the allowance. On host-load refusal,
+  park `--reason quiet` without spending the allowance. For attended work, resume
+  on the user's all-clear. While the user stays reachable, handing over the
+  host covers in-scope, no-charge local attempts within stated limits until
+  the agreed end. Ask once at launch to extend single-invocation approval.
+  Taking the live desktop still asks each time (Processes).
 - Ask once for a prepared sequence of external or host steps (an install, a first
   run, verification of what it made, enabling a timer or service) whose parameters a
   read-only preflight has settled: just before the first step, name every step, its
@@ -410,32 +419,24 @@ it this way:
   sequence unless a retry allowance covers it; a retry the twice-failed rule above
   allows that then succeeds continues it under the same approval. A plan or task does not
   split such a sequence into separate approvals as each step is reached.
-- A prepared sequence or a step queued for a later window (a quiet-host landing, an
-  overnight run) pins what was reviewed, not the base it was reviewed on: the reviewed
-  change (a branch tip, merged onto the base as it stands at run time) and the
-  conditions that invalidate it (a merge conflict, a failing focused check, base
-  commits since review that touch the paths the change touches or its validation
-  depends on, which the request names). Any of these stops the run under the rule above
-  until the change is reviewed again or the user decides; a checked clean-descendant
-  merge whose base commits meet none of them is not a parameter that differs, and the
-  run records its refreshed pin on the task and proceeds. Only when the run needs a fixed base
-  does its request say so, and its park names the work that must not land meanwhile.
-  The park's next step says who runs it: an agent unattended, or a person who must
-  run or attend it; and whether it needs no other agent sessions open on the host.
-- Before asking for quiet time, consider existing evidence, an authorized share of
-  capacity, a snapshot or brief exclusive access to records. Reserve only
-  the phase that needs quiet. Record why, who runs it, session conditions,
-  duration, prior refusals, remaining allowance, the reviewed subject and
-  each phase's inputs and invalidators.
+- For prepared sequences and queued steps, pin the reviewed tip. Name changed
+  and validation paths in the request. Conflicts, failed focused checks or
+  intervening base commits touching those paths stop execution pending renewed
+  review or user decision. Otherwise existing approval covers a checked
+  merge onto a descendant base. Record the refreshed pin on the task.
+  Request a fixed base only when needed. Name blocked changes in the park.
+- Before requesting quiet time, consider existing evidence, authorized shared
+  capacity, a snapshot or brief exclusive records access. Reserve only necessary
+  phases. Record reasons, runner, session conditions, duration, refusals,
+  remaining allowance, inputs and invalidators with the declaration or attended park.
 - Before preparing, booking, resuming or landing quiet work with Git inputs
   (including frozen images), or taking, using or releasing a fixed-base hold,
   read and follow `~/.agents/skills/references/quiet-git.md`. It covers pilot
   rehearsals, moving bases and fixed holds. Stop that step if unavailable.
-- Before `tasks start` clears a park, compare the recipe and capture every
-  valid pin's observed tip or its unchanged pinned commit. Missing, invalid
-  or unknown required checks stop execution. Recheck host, allowance and
-  inputs on every resume. Frozen work continues on verified immutable bytes
-  even if a live source change blocks a later landing.
+- Outside the loop, compare recipes and capture observed tips before
+  `tasks start`. Recheck host, allowance and inputs on resume. Missing,
+  invalid or unknown required checks stop execution.
+  Verified frozen inputs remain usable despite later landing conflicts.
 - A turn is the work since the user's last message, your subagents' work included; a
   session you launch from the shell (`claude -p`, `codex exec`, a dispatched worker or
   reviewer) is a subagent here, so check before launching one and count its work as
@@ -793,8 +794,10 @@ it this way:
   shell tool, `ssh host cmd`, a hook) redirects all three of that process's standard
   streams (`</dev/null >log 2>&1`): a child that inherits stdout or stderr holds the
   call open after the launcher returns, and `&`, `nohup` and `setsid` close nothing.
-- A process meant to outlive the session needs the user's approval at that moment (a
-  persistent service is a host change), then starts as a transient user service:
+- Opening a quiet window approves its loop and grant-covered launches,
+  including services lasting over two hours. Otherwise a process outliving
+  the session needs the user's approval at that moment. Launch it as a
+  transient user service with
   `systemd-run --user --unit=<name> --service-type=exec --working-directory=<dir>
   [-E VAR=value] <cmd>`, once `systemctl --user` answers and, for a launch over ssh,
   lingering is on (`loginctl show-user <user> -p Linger`; enabling it is the user's
@@ -857,12 +860,12 @@ it this way:
   one run. Stop that step if the guide is unavailable. Containers require a
   lease. For those long CPU runs only confirmed `ungoverned` or `observing`
   permits running without one, within the guide's limits.
-  A run that gets 75 with no other lease held, or that needs the whole host, is
-  parked for a quiet host (`tasks park --reason quiet`). It resumes on the user's word
-  that the host is free: run `host-budget mode night`, then take the lease, or start the
-  plain run on a host that gives no leases, in that mode. Where `mode` exits 1 the host
-  has no governor to hold a mode, and the run waits for the night mode by the clock. A
-  plain `host-budget run` is never refused for lack of capacity, though it can refuse
+  Outside a window, park for quiet (`tasks park --reason quiet`) on lease
+  exit 75 with no other lease held or when the whole host is needed.
+  Use a quiet window for unattended work. For attended work, once the
+  user confirms availability, run `host-budget mode night`, then take the lease
+  or use the permitted plain run. If `mode` exits 1, wait for night mode by the clock.
+  A plain `host-budget run` is never refused for lack of capacity, though it can refuse
   for a missing prerequisite; its worker count can differ between launches, and running
   work can slow when capacity shrinks. Runs one session launches together are wrapped in
   a single `host-budget run`, each run's worker count set to its part of `$OPS_WORKERS`

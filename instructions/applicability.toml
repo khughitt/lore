@@ -165,7 +165,7 @@ rule_sha256 = "2414256015586fa85b15e2c0cbf2257c6db0e1a3406ce808fa1d5104f9cf17de"
 [rule.c7901a4e3f4f4928be74629fa3ac5f1c]  # Persistent service approval
 governs = ["host-services"]
 note = "A process meant to outlive the session."
-rule_sha256 = "6c9d14f84537eece31cf5f94502ef31e7e2efc38e3ae63d5032ad7d1ad1c4ec1"
+rule_sha256 = "1dd53532a8fa796b7a7c13cd94ddd9f00c4eb302a3160757ebd34140a7b5c35e"
 
 [rule.0c5fc9cf30154db6b11fb7f73662249a]  # Live desktop permission
 governs = ["desktop"]

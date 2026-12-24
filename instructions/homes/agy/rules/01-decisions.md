@@ -88,6 +88,16 @@ trigger: always_on
   within those is a bounded decision, recorded as a ruling, even where it departs
   from an unlabelled step an agent wrote; protective limits, adopted Binding stops, a
   live operation that has failed twice and the gates listed here still stop.
+- For unattended host work, follow the tasks skill to park a `quiet-job.v1`
+  declaration. Run `quiet-window check <task>` and resolve failed or unknown
+  checks. Only the operator runs `quiet-window open --until HH:MM` in a
+  terminal, answers all questions for the queue together and confirms the
+  window ID. While open, use
+  `quiet-window status` and leave jobs to the loop. It checks the grant before
+  each launch, preserves blocked jobs' progress and advances others without
+  questions. Afterwards read `quiet-window report` for every offered job,
+  blockers and restoration. See `~/.agents/skills/references/host-budget-leases.md`
+  for recovery.
 - A live or external operation (a download, an acquisition, a deploy, a remote job; not
   a local test or build, which debugging covers) that has failed twice with no
   established cause is the user's decision, not a reason to gather more evidence: stop

@@ -1,8 +1,11 @@
 """Rule marker scanning, exclusion blocks, and JSON schema/record validation."""
 import hashlib
 import json
+import re
 
 import pytest
+
+from lore.context._corpus import load
 
 from ._world import CLAUSE_A, ROOT, RULE_A, RULE_B, git, load_assembler, marked
 
@@ -117,3 +120,51 @@ def test_record_schema_historical_and_duplicate_events(world):
     record['assessments'] = [{'id': 'a1', 'kind': 'applicability', 'subject': record['events'][0]['subject']}]
     with pytest.raises(ValueError):
         module.validate_rule(record)
+
+
+def test_window_route():
+    """Each home delivers one handover. Only the loop acts after confirmation."""
+    corpus = load(ROOT, view='working')
+    rules = [corpus.artifact[r.offset:r.offset + r.length].decode() for r in corpus.rules]
+    routes = [text for text in rules if 'quiet-window check' in text]
+    assert len(routes) == 1
+    route = routes[0]
+    assert len(route.split()) <= 90
+    homes = ROOT / 'instructions/homes'
+    assert (homes / 'claude.md').read_text().count(route) == 1
+    agy = (homes / 'agy/rules/01-decisions.md').read_text()
+    assert 'trigger: always_on' in agy and agy.count(route) == 1
+
+    steps = ' '.join(route.split())
+    assert re.findall(r'`quiet-window ([^`]+)`', steps) == [
+        'check <task>', 'open --until HH:MM', 'status', 'report',
+    ]
+    preparation, operation = steps.split('`quiet-window status`')
+    assert 'quiet-job.v1' in preparation and 'operator' in preparation
+    assert 'loop' in operation and 'grant' in operation and 'without questions' in operation
+    assert 'host-budget-leases.md' in steps
+
+    service, = [' '.join(text.split()) for text in rules if 'systemd-run --user' in text]
+    assert 'Opening a quiet window approves its loop and grant-covered launches' in service
+    assert 'services lasting over two hours' in service
+    assert "Otherwise a process outliving the session needs the user's approval at that moment" in service
+    capacity, = [' '.join(text.split()) for text in rules if 'host-budget mode night' in text]
+    assert 'Use a quiet window for unattended work' in capacity
+    assert 'For attended work, once the user confirms availability' in capacity
+
+    guide = (ROOT / 'skills/references/host-budget-leases.md').read_text()
+    unattended, attended = guide.split('## Attended work')
+    assert 'host-budget lease' in attended
+    advice = ' '.join(unattended.split()).lower()
+    for passage in (steps, service, capacity, advice):
+        assert not re.search(
+            r'\b(sudo|ask|prompt|consult|host-timers)\b|(second|another) (timer )?hold|host-budget lease',
+            passage, re.IGNORECASE,
+        )
+    assert 'user timers' in advice and 'system timers' in advice and 'gap' in advice
+    assert 'holds to the loop' in advice and 'only `host-launch`' in advice
+    assert all(answer in advice for answer in ('`covered`', '`needs-decision`', '`forbidden`'))
+    assert 'disturbance evidence' in advice and 'void' in advice
+    assert 'undisturbed failure stands' in advice
+    assert 'deferred' in advice and 'refusals' in advice and 'quiet-window report' in advice
+    assert 'quiet-window close' in advice

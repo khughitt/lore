@@ -33,6 +33,7 @@ rules = [
     "rule:7f9ad06128c04030bb3c6b0a3d51d320",  # decisions: Apply the target project's maturity and safeguards
     "rule:fdd377a3c264435296d1792c8f74c68b",  # decisions: Act on bounded recommendations
     "rule:8d52bc64e99b42d78f4219f73c3b375c",  # decisions: Human-only decision gates
+    "rule:ffbb9f020f8c41818c1399a2261d2e02",  # decisions: Leave unattended host work to the quiet window
     "rule:052f6da8885c4d2f81b11c0602eb6e92",  # decisions: Repeated live failure goes to the user
     "rule:2c5785f136ca4ee590e1c69406276623",  # decisions: Question format
     "rule:c165eee5aa0a4b819061b34386c78c23",  # decisions: Recover recorded intent before designs, continuations and questions

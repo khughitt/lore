@@ -18,8 +18,10 @@ description: Read before starting a background, detached, long-running or persis
   shell tool, `ssh host cmd`, a hook) redirects all three of that process's standard
   streams (`</dev/null >log 2>&1`): a child that inherits stdout or stderr holds the
   call open after the launcher returns, and `&`, `nohup` and `setsid` close nothing.
-- A process meant to outlive the session needs the user's approval at that moment (a
-  persistent service is a host change), then starts as a transient user service:
+- Opening a quiet window approves its loop and grant-covered launches,
+  including services lasting over two hours. Otherwise a process outliving
+  the session needs the user's approval at that moment. Launch it as a
+  transient user service with
   `systemd-run --user --unit=<name> --service-type=exec --working-directory=<dir>
   [-E VAR=value] <cmd>`, once `systemctl --user` answers and, for a launch over ssh,
   lingering is on (`loginctl show-user <user> -p Linger`; enabling it is the user's
@@ -82,12 +84,12 @@ description: Read before starting a background, detached, long-running or persis
   one run. Stop that step if the guide is unavailable. Containers require a
   lease. For those long CPU runs only confirmed `ungoverned` or `observing`
   permits running without one, within the guide's limits.
-  A run that gets 75 with no other lease held, or that needs the whole host, is
-  parked for a quiet host (`tasks park --reason quiet`). It resumes on the user's word
-  that the host is free: run `host-budget mode night`, then take the lease, or start the
-  plain run on a host that gives no leases, in that mode. Where `mode` exits 1 the host
-  has no governor to hold a mode, and the run waits for the night mode by the clock. A
-  plain `host-budget run` is never refused for lack of capacity, though it can refuse
+  Outside a window, park for quiet (`tasks park --reason quiet`) on lease
+  exit 75 with no other lease held or when the whole host is needed.
+  Use a quiet window for unattended work. For attended work, once the
+  user confirms availability, run `host-budget mode night`, then take the lease
+  or use the permitted plain run. If `mode` exits 1, wait for night mode by the clock.
+  A plain `host-budget run` is never refused for lack of capacity, though it can refuse
   for a missing prerequisite; its worker count can differ between launches, and running
   work can slow when capacity shrinks. Runs one session launches together are wrapped in
   a single `host-budget run`, each run's worker count set to its part of `$OPS_WORKERS`

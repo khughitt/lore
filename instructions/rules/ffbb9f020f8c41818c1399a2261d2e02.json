@@ -1,0 +1,30 @@
+{
+  "assessments": [],
+  "events": [],
+  "id": "rule:ffbb9f020f8c41818c1399a2261d2e02",
+  "impact": {
+    "categories": [],
+    "reason": "Classification not yet reviewed.",
+    "tier": "unknown"
+  },
+  "incidents": [],
+  "purpose": {
+    "basis": "unknown",
+    "sources": [],
+    "text": "Purpose not yet recorded."
+  },
+  "relations": [],
+  "revisions": [
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "8ff015de0d476bb98678f716ab00a43a2e045e0180c962e1d213df2d7f119c52",
+      "text": "- For unattended host work, follow the tasks skill to park a `quiet-job.v1`\n  declaration. Run `quiet-window check <task>` and resolve failed or unknown\n  checks. Only the operator runs `quiet-window open --until HH:MM` in a\n  terminal, answers all questions for the queue together and confirms the\n  window ID. While open, use\n  `quiet-window status` and leave jobs to the loop. It checks the grant before\n  each launch, preserves blocked jobs' progress and advances others without\n  questions. Afterwards read `quiet-window report` for every offered job,\n  blockers and restoration. See `~/.agents/skills/references/host-budget-leases.md`\n  for recovery.\n"
+    }
+  ],
+  "schema": 1,
+  "searches": [],
+  "sources": [],
+  "state": "active",
+  "title": "Route unattended host work through the quiet window"
+}

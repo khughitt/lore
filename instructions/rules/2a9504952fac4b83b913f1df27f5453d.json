@@ -32,6 +32,12 @@
       "locator": null,
       "sha256": "c5f576923d66b4cffda58c33624fa2dd5ee896ed783d31283a8d6ed2cc8b37ef",
       "text": "- A prepared sequence or a step queued for a later window (a quiet-host landing, an\n  overnight run) pins what was reviewed, not the base it was reviewed on: the reviewed\n  change (a branch tip, merged onto the base as it stands at run time) and the\n  conditions that invalidate it (a merge conflict, a failing focused check, base\n  commits since review that touch the paths the change touches or its validation\n  depends on, which the request names). Any of these stops the run under the rule above\n  until the change is reviewed again or the user decides; a checked clean-descendant\n  merge whose base commits meet none of them is not a parameter that differs, and the\n  run records its refreshed pin on the task and proceeds. Only when the run needs a fixed base\n  does its request say so, and its park names the work that must not land meanwhile.\n  The park's next step says who runs it: an agent unattended, or a person who must\n  run or attend it; and whether it needs no other agent sessions open on the host.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "6eaab89fec63a8ba16ec7cb120b789285bc6ebe626540ae0ea8510d984ccfc0e",
+      "text": "- For prepared sequences and queued steps, pin the reviewed tip. Name changed\n  and validation paths in the request. Conflicts, failed focused checks or\n  intervening base commits touching those paths stop execution pending renewed\n  review or user decision. Otherwise existing approval covers a checked\n  merge onto a descendant base. Record the refreshed pin on the task.\n  Request a fixed base only when needed. Name blocked changes in the park.\n"
     }
   ],
   "schema": 1,

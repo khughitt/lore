@@ -27,13 +27,12 @@ description: Read before asking for or running a live, host, external, quiet-win
   an established cause counts toward the twice-failed rule above. The run stops and
   asks on a correction that changes an approved value, ceiling, isolation or measured
   treatment; a one-use slot already consumed; new spend or a new resource; live
-  activation or publication; or the end of the allowance. A refused host-load check
-  stops it too: park `--reason quiet`; that does not use up the allowance, and the
-  user's word that the host is free resumes it without a new approval. When the user
-  hands over a host window for local work that incurs no charge, read it as such an
-  allowance for in-scope attempts until the window ends, unless their words limit
-  it; a prepared run whose request said one invocation asks once, at launch, to
-  extend it to the window. Taking the live desktop still asks each time (Processes).
+  activation or publication; or the end of the allowance. On host-load refusal,
+  park `--reason quiet` without spending the allowance. For attended work, resume
+  on the user's all-clear. While the user stays reachable, handing over the
+  host covers in-scope, no-charge local attempts within stated limits until
+  the agreed end. Ask once at launch to extend single-invocation approval.
+  Taking the live desktop still asks each time (Processes).
 - Ask once for a prepared sequence of external or host steps (an install, a first
   run, verification of what it made, enabling a timer or service) whose parameters a
   read-only preflight has settled: just before the first step, name every step, its
@@ -47,32 +46,24 @@ description: Read before asking for or running a live, host, external, quiet-win
   sequence unless a retry allowance covers it; a retry the twice-failed rule above
   allows that then succeeds continues it under the same approval. A plan or task does not
   split such a sequence into separate approvals as each step is reached.
-- A prepared sequence or a step queued for a later window (a quiet-host landing, an
-  overnight run) pins what was reviewed, not the base it was reviewed on: the reviewed
-  change (a branch tip, merged onto the base as it stands at run time) and the
-  conditions that invalidate it (a merge conflict, a failing focused check, base
-  commits since review that touch the paths the change touches or its validation
-  depends on, which the request names). Any of these stops the run under the rule above
-  until the change is reviewed again or the user decides; a checked clean-descendant
-  merge whose base commits meet none of them is not a parameter that differs, and the
-  run records its refreshed pin on the task and proceeds. Only when the run needs a fixed base
-  does its request say so, and its park names the work that must not land meanwhile.
-  The park's next step says who runs it: an agent unattended, or a person who must
-  run or attend it; and whether it needs no other agent sessions open on the host.
-- Before asking for quiet time, consider existing evidence, an authorized share of
-  capacity, a snapshot or brief exclusive access to records. Reserve only
-  the phase that needs quiet. Record why, who runs it, session conditions,
-  duration, prior refusals, remaining allowance, the reviewed subject and
-  each phase's inputs and invalidators.
+- For prepared sequences and queued steps, pin the reviewed tip. Name changed
+  and validation paths in the request. Conflicts, failed focused checks or
+  intervening base commits touching those paths stop execution pending renewed
+  review or user decision. Otherwise existing approval covers a checked
+  merge onto a descendant base. Record the refreshed pin on the task.
+  Request a fixed base only when needed. Name blocked changes in the park.
+- Before requesting quiet time, consider existing evidence, authorized shared
+  capacity, a snapshot or brief exclusive records access. Reserve only necessary
+  phases. Record reasons, runner, session conditions, duration, refusals,
+  remaining allowance, inputs and invalidators with the declaration or attended park.
 - Before preparing, booking, resuming or landing quiet work with Git inputs
   (including frozen images), or taking, using or releasing a fixed-base hold,
   read and follow `~/.agents/skills/references/quiet-git.md`. It covers pilot
   rehearsals, moving bases and fixed holds. Stop that step if unavailable.
-- Before `tasks start` clears a park, compare the recipe and capture every
-  valid pin's observed tip or its unchanged pinned commit. Missing, invalid
-  or unknown required checks stop execution. Recheck host, allowance and
-  inputs on every resume. Frozen work continues on verified immutable bytes
-  even if a live source change blocks a later landing.
+- Outside the loop, compare recipes and capture observed tips before
+  `tasks start`. Recheck host, allowance and inputs on resume. Missing,
+  invalid or unknown required checks stop execution.
+  Verified frozen inputs remain usable despite later landing conflicts.
 - For an experiment, pipeline, batch or dedicated supporting infrastructure whose
   intended run incurs additional metered model or external-service charges,
   including an optional paid path, establish cost and proportionality upfront.

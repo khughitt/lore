@@ -32,6 +32,12 @@
       "locator": null,
       "sha256": "e5cab92dba23ad58fbd2ac2d6d9304183fa7da005764393629cf9b2b72e81e45",
       "text": "- Before asking for quiet time, consider existing evidence, an authorized share of\n  capacity, a snapshot or brief exclusive access to records. Reserve only\n  the phase that needs quiet. Record why, who runs it, session conditions,\n  duration, prior refusals, remaining allowance, the reviewed subject and\n  each phase's inputs and invalidators.\n- Before preparing, booking, resuming or landing quiet work with Git inputs\n  (including frozen images), or taking, using or releasing a fixed-base hold,\n  read and follow `~/.agents/skills/references/quiet-git.md`. It covers pilot\n  rehearsals, moving bases and fixed holds. Stop that step if unavailable.\n- Before `tasks start` clears a park, compare the recipe and capture every\n  valid pin's observed tip or its unchanged pinned commit. Missing, invalid\n  or unknown required checks stop execution. Recheck host, allowance and\n  inputs on every resume. Frozen work continues on verified immutable bytes\n  even if a live source change blocks a later landing.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "b3e35fe69dae45f5d8bc4cde2906c3111805b59d497cbe3f7e2db289d6c27fcc",
+      "text": "- Before requesting quiet time, consider existing evidence, authorized shared\n  capacity, a snapshot or brief exclusive records access. Reserve only necessary\n  phases. Record reasons, runner, session conditions, duration, refusals,\n  remaining allowance, inputs and invalidators with the declaration or attended park.\n- Before preparing, booking, resuming or landing quiet work with Git inputs\n  (including frozen images), or taking, using or releasing a fixed-base hold,\n  read and follow `~/.agents/skills/references/quiet-git.md`. It covers pilot\n  rehearsals, moving bases and fixed holds. Stop that step if unavailable.\n- Outside the loop, compare recipes and capture observed tips before\n  `tasks start`. Recheck host, allowance and inputs on resume. Missing,\n  invalid or unknown required checks stop execution.\n  Verified frozen inputs remain usable despite later landing conflicts.\n"
     }
   ],
   "schema": 1,

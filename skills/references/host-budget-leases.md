@@ -1,13 +1,45 @@
 # CPU leases and container limits
 
-- Where `host-budget`
-  is installed, a CPU-heavy run the pilot puts at more than about an hour takes a lease
-  sized to what it needs with `host-budget lease <task-id> --cpus N --memory SIZE`
+## Quiet windows
+
+Follow the unattended route in Decisions. A declaration and a successful
+check grant no authority. In the capacity preview, `fits` means there is room,
+`contended` means wait and `impossible` under the proposed window policy
+means revise the request. Window jobs can share all online CPUs within
+memory limits. Outside a window the usual limits apply.
+
+The loop alone arranges isolation for each exclusive attempt. It holds
+only authorized user timers. It leaves system timers running and waits
+for a gap clear of interfering services. Leave all holds to the loop.
+Recipes that need proof of isolation verify the outer receipt before
+work. Only `host-launch` takes the lease for each pilot, pass, resume
+or rerun. Leave mode changes and recovery to the window.
+
+- Only a `covered` grant check permits the action. For `needs-decision`
+  or `forbidden`, leave the blocked action for the report. Other eligible
+  work can continue while the grant remains valid. Revocation ends the window.
+- Keep the original result and disturbance evidence. A proven disturbance
+  voids a pass or a failure. Only the loop may retry, within the declared
+  allowance. An undisturbed failure stands.
+- After close, check `quiet-window report` for deferred jobs, refusals,
+  next steps and failed restoration. Count every offer, even authorized
+  work never reached. Find refreshed pins in
+  `$WORK_ROOT/ops/quiet-window/<window>/journal.jsonl`. After interruption,
+  use the reported recovery commands. The operator can repeat
+  `quiet-window close` and verify restoration in the report.
+
+## Attended work
+
+- Where `host-budget` is installed, a CPU-heavy run the pilot puts at more
+  than about an hour takes a lease sized to what it needs with
+  `host-budget lease <task-id> --cpus N --memory SIZE`
   (adding `--container` when its work runs in a container), repeats that `lease` before
   each piece and runs the piece as `host-budget run --job <task-id> -- <cmd>`, and ends
   with `host-budget release <task-id>`. Splitting it into shorter pieces does not make
   it a short run: pieces run back to back are one run. `lease` exits 0 when granted.
-  Exit 75 means not now: retry with `--wait <duration>` or park the task. While
+  An open or yielded window also blocks outside leases and renewals until
+  it ends. Check `host-budget window show` before interpreting exit 75.
+  Outside a window, retry a 75 with `--wait <duration>` or park the task. While
   `host-budget show` lists another lease, a 75 is no reason to park for a quiet host;
   with no other lease held it means the mode in force has no room for the request by
   itself, and the run is parked for a quiet host as described in the global

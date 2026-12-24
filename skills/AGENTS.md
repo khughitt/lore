@@ -22,7 +22,9 @@ with the user's go-ahead.
 - After editing a `references/retention-v1-*.schema.json` file, run
   `just test-one tests/test_retention_contract.py` from the root; after editing
   `references/supported-workflow.md`, `just test-one tests/test_profile_delivery.py`.
-  No other file here is read by a test.
+  After editing `references/host-budget-leases.md`, run
+  `just test-one tests/assembly/test_rules.py -k window_route` to check the
+  unattended instructions alongside the assembled rules.
 
 ## Layout
 

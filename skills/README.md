@@ -71,6 +71,9 @@ dropped or added. Keep new skills at this depth.
   [CPU leases and container limits](references/host-budget-leases.md) carry
   procedures required by the global Decisions and Processes rules. The same
   directory link serves these and the retention guides.
+- [Research pickup](references/research-pickup.md) carries the steps the global
+  Decisions rule on research visits requires: look up the stage, record it once and
+  follow that stage's guidance. Science owns the stages and flows the lookup.
 - [Retained-item card](references/retained-item-card.md) for routine accounting
   and inspection. It links to [the full guide](references/retained-item-records.md)
   for manual procedures and exceptions. The hq directory link serves both

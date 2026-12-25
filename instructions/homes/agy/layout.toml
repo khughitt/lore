@@ -31,6 +31,7 @@ name = "01-decisions"
 trigger = "always_on"
 rules = [
     "rule:7f9ad06128c04030bb3c6b0a3d51d320",  # decisions: Apply the target project's maturity and safeguards
+    "rule:79b240b5eb014916b02cf912e6df1003",  # decisions: Pick up research work through its stage
     "rule:fdd377a3c264435296d1792c8f74c68b",  # decisions: Act on bounded recommendations
     "rule:8d52bc64e99b42d78f4219f73c3b375c",  # decisions: Human-only decision gates
     "rule:ffbb9f020f8c41818c1399a2261d2e02",  # decisions: Leave unattended host work to the quiet window

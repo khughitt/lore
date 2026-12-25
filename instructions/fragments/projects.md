@@ -11,6 +11,7 @@ to read one of them from anywhere.
 - `autonomy` — autonomy — The envelope and orchestrator of verifiably: what may run unattended
 - `band` — band — Single-agent and multi-agent orchestration across harnesses and domains
 - `beliefs` — beliefs — The epistemic kernel of verifiably: recording scientific belief
+- `bm` — bone-marrow — Study how evolving cell populations interact with marrow niches and the host
 - `crc` — crc — Colorectal cancer cohorts, curation, and exploratory multi-endpoint releases
 - `data` — datasets — Shared dataset preparation: acquisition plans and derive workflows for the world
 - `dots` — dotfiles — The dotfiles: shell, editor, desktop, and terminal configuration

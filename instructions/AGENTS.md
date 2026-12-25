@@ -1307,6 +1307,7 @@ to read one of them from anywhere.
 - `gso` — gene-set-opt — Collapse redundant gene sets into weighted, non-redundant representations
 - `hostkit` — hostkit — Host primitives: storage, jobs, links, and Git index recovery
 - `hq` — hq — Harness homes, declared links, settings, and session-state hygiene
+- `latent` — latent (latent-bio) — Which biological units recur across datasets, modalities and model embeddings
 - `lit` — lit — Science literature as a world model, a personal corpus, and a walk over both
 - `look` — lookout — A read-only glance at live agents, task state and obs signals in a niri dropdown
 - `lore` — lore — Agent context: the instruction corpus, profiles, skills, and traceable assembly

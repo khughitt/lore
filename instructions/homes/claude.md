@@ -756,7 +756,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation c7a0081f0bd30cf0) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation c7a0081f0bd30cf0. For any other checkout, or with no matching block, run `lore context checkout-rules --generation c7a0081f0bd30cf0 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation b770f88a49851636) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation b770f88a49851636. For any other checkout, or with no matching block, run `lore context checkout-rules --generation b770f88a49851636 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -1226,6 +1226,7 @@ to read one of them from anywhere.
 - `gso` — gene-set-opt — Collapse redundant gene sets into weighted, non-redundant representations
 - `hostkit` — hostkit — Host primitives: storage, jobs, links, and Git index recovery
 - `hq` — hq — Harness homes, declared links, settings, and session-state hygiene
+- `latent` — latent (latent-bio) — Which biological units recur across datasets, modalities and model embeddings
 - `lit` — lit — Science literature as a world model, a personal corpus, and a walk over both
 - `look` — lookout — A read-only glance at live agents, task state and obs signals in a niri dropdown
 - `lore` — lore — Agent context: the instruction corpus, profiles, skills, and traceable assembly

@@ -315,6 +315,17 @@ it this way:
   overrides a project setting. A project setting must cite the user's word
   in its root `AGENTS.md`. There is no third-model tiebreak.
 
+### Research visits
+
+- Before work that reads scientific data, sets a cutoff, eligibility rule or method for
+  it, or maps a scientific question, read and follow
+  `~/.agents/skills/references/research-pickup.md`, even when the request names no stage
+  or asks only for a plan, code or a rule another task will use. Do the same when
+  resuming such work, when writing or following a brief or review for it, and for
+  tooling in a project that studies data. It applies with or without a flow. It looks up
+  the research stage, records it once and names the guidance for that stage. A stage
+  grants no permission. Stop the research step if the reference is unavailable.
+
 ### Common decisions
 
 - When you hold a recommendation for a bounded decision, state it with one clause of
@@ -1283,6 +1294,7 @@ to read one of them from anywhere.
 - `autonomy` — autonomy — The envelope and orchestrator of verifiably: what may run unattended
 - `band` — band — Single-agent and multi-agent orchestration across harnesses and domains
 - `beliefs` — beliefs — The epistemic kernel of verifiably: recording scientific belief
+- `bm` — bone-marrow — Study how evolving cell populations interact with marrow niches and the host
 - `crc` — crc — Colorectal cancer cohorts, curation, and exploratory multi-endpoint releases
 - `data` — datasets — Shared dataset preparation: acquisition plans and derive workflows for the world
 - `dots` — dotfiles — The dotfiles: shell, editor, desktop, and terminal configuration

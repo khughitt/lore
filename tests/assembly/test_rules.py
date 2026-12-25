@@ -168,3 +168,70 @@ def test_window_route():
     assert 'undisturbed failure stands' in advice
     assert 'deferred' in advice and 'refusals' in advice and 'quiet-window report' in advice
     assert 'quiet-window close' in advice
+
+
+def test_research_pickup_route():
+    """Every home sends research work to one pickup procedure, whether or not a flow runs."""
+    corpus = load(ROOT, view='working')
+    rules = [corpus.artifact[r.offset:r.offset + r.length].decode() for r in corpus.rules]
+    route, = [text for text in rules if 'research-pickup.md' in text]
+    assert len(route.split()) <= 130
+    homes = ROOT / 'instructions/homes'
+    assert (homes / 'claude.md').read_text().count(route) == 1
+    agy = (homes / 'agy/rules/01-decisions.md').read_text()
+    assert 'trigger: always_on' in agy and agy.count(route) == 1
+
+    steps = ' '.join(route.split()).lower()
+    # The trigger has to name rule-setting: a cutoff is empirical before any table is opened.
+    assert 'cutoff' in steps and 'before' in steps and 'even when' in steps
+    assert 'with or without a flow' in steps and 'brief' in steps and 'resum' in steps
+    assert 'grants no permission' in steps
+    assert 'scientific question' in steps and 'research question' not in steps
+
+
+def test_research_pickup_procedure():
+    guide = (ROOT / 'skills/references/research-pickup.md').read_text()
+    flat = ' '.join(guide.split())
+    # A continuing study is ruled out before either default, and the visit is reread once stamped.
+    order = ['~/.agents/bin/research-stage <task-id>', 'Continuing work', 'project-default',
+             '--stamp', 'Run the lookup again', '## Follow the visit', '## Brief']
+    positions = [guide.index(step) for step in order]
+    assert positions == sorted(positions)
+
+    notes = re.findall(r'"research stage: ([^"]*)"', guide)
+    assert notes and all(re.fullmatch(r'(Sketch|Explore|Probe|Confirm|none) — \S.*', n) for n in notes)
+    assert guide.count('tasks note <task-id> "research stage:') == guide.count('" --stamp')
+    assert 'Never stamp `undeclared`' in flat
+
+    stages = dict(re.findall(r'^### (Sketch|Explore|Probe|Confirm|none)\n(.*?)(?=^##)', guide, re.M | re.S))
+    assert list(stages) == ['Sketch', 'Explore', 'Probe', 'Confirm', 'none']
+    for stage in ('Probe', 'Confirm'):
+        assert 'Explore basis' in stages[stage] and 'approv' in stages[stage]
+    for stage in ('Sketch', 'Explore'):
+        assert 'Explore basis' not in stages[stage]
+    assert 'no freeze' in ' '.join(stages['Explore'].split())
+    assert 'read list' in stages['Explore']
+
+
+def test_research_pickup_choice():
+    """Which visit an unrecorded task gets, in the order the procedure applies."""
+    guide = (ROOT / 'skills/references/research-pickup.md').read_text()
+    choose = guide[guide.index('## Choose the visit'):guide.index('Record the choice once')]
+    steps = {name: ' '.join(text.split()) for name, text in
+             re.findall(r'^\d\. \*\*(.+?)\.\*\*(.*?)(?=^\d\. |\Z)', choose, re.M | re.S)}
+    # Tooling and maps under a study's goal are not that study, so they are settled first.
+    assert list(steps) == ['Tooling alone', 'A map without measured values', 'Continuing work',
+                           'A declared stage that covers this work', 'Any other empirical work']
+    # A new pilot under an established program is not a continuing study.
+    assert 'the same study' in steps['Continuing work']
+    assert 'new pilot in an established program is not continuing' in steps['Continuing work']
+    # Neither an ancestor's stage nor a default is taken without checking coverage.
+    declared = steps['A declared stage that covers this work']
+    assert '`ancestor`' in declared and '`project-default`' in declared
+    assert '`none` and Sketch never cover empirical work' in declared
+    assert 'Without the [Explore basis]' in declared
+    assert steps['Any other empirical work'].startswith('Explore')
+    # Real data opened by a tool trial is still a look, for the worker and the reviewer.
+    review = ' '.join(guide[guide.index('## Brief'):].split())
+    for text in (steps['Tooling alone'], review[review.index('For `none`'):]):
+        assert 'real scientific data' in text and 'reserv' in text and 'log' in text

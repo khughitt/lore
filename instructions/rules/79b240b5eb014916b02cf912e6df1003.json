@@ -1,0 +1,36 @@
+{
+  "assessments": [],
+  "events": [],
+  "id": "rule:79b240b5eb014916b02cf912e6df1003",
+  "impact": {
+    "categories": [],
+    "reason": "Classification not yet reviewed.",
+    "tier": "unknown"
+  },
+  "incidents": [],
+  "purpose": {
+    "basis": "unknown",
+    "sources": [],
+    "text": "Purpose not yet recorded."
+  },
+  "relations": [],
+  "revisions": [
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "e5d22013211fdec0ef9eaece9898b87c9aa5f1c94f717d35c5ce11b2d42548dd",
+      "text": "- Before work that reads scientific data, sets a cutoff, eligibility rule or method for\n  it, or maps a research question, read and follow\n  `~/.agents/skills/references/research-pickup.md`, even when the request names no stage\n  or asks only for a plan, code or a rule another task will use. Do the same when\n  resuming such work, when writing or following a brief or review for it, and for\n  tooling in a project that studies data. It applies with or without a flow. It looks up\n  the research stage, records it once and names the guidance for that stage. A stage\n  grants no permission. Stop the research step if the reference is unavailable.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "176373b231f69a49dc08848c69e24b92190da3fa2b7c1802b82f252a50ab94ed",
+      "text": "- Before work that reads scientific data, sets a cutoff, eligibility rule or method for\n  it, or maps a scientific question, read and follow\n  `~/.agents/skills/references/research-pickup.md`, even when the request names no stage\n  or asks only for a plan, code or a rule another task will use. Do the same when\n  resuming such work, when writing or following a brief or review for it, and for\n  tooling in a project that studies data. It applies with or without a flow. It looks up\n  the research stage, records it once and names the guidance for that stage. A stage\n  grants no permission. Stop the research step if the reference is unavailable.\n"
+    }
+  ],
+  "schema": 1,
+  "searches": [],
+  "sources": [],
+  "state": "active",
+  "title": "Pick up research work through its stage"
+}

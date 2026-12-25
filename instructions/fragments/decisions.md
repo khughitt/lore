@@ -74,6 +74,19 @@
   in its root `AGENTS.md`. There is no third-model tiebreak.
 <!-- rule:f261417fd1e34bf596f041a7437bf023 end -->
 
+### Research visits
+
+<!-- rule:79b240b5eb014916b02cf912e6df1003 begin -->
+- Before work that reads scientific data, sets a cutoff, eligibility rule or method for
+  it, or maps a scientific question, read and follow
+  `~/.agents/skills/references/research-pickup.md`, even when the request names no stage
+  or asks only for a plan, code or a rule another task will use. Do the same when
+  resuming such work, when writing or following a brief or review for it, and for
+  tooling in a project that studies data. It applies with or without a flow. It looks up
+  the research stage, records it once and names the guidance for that stage. A stage
+  grants no permission. Stop the research step if the reference is unavailable.
+<!-- rule:79b240b5eb014916b02cf912e6df1003 end -->
+
 ### Common decisions
 
 <!-- rule:fdd377a3c264435296d1792c8f74c68b begin -->

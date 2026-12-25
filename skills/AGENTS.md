@@ -25,6 +25,8 @@ with the user's go-ahead.
   After editing `references/host-budget-leases.md`, run
   `just test-one tests/assembly/test_rules.py -k window_route` to check the
   unattended instructions alongside the assembled rules.
+  After editing `references/research-pickup.md`, run
+  `just test-one tests/assembly/test_rules.py -k research_pickup`.
 
 ## Layout
 

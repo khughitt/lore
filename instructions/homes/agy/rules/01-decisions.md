@@ -51,6 +51,17 @@ trigger: always_on
   follow the raw and portable fallback in the retained-item reference. The
   common protective and authorization rules still apply.
 
+### Research visits
+
+- Before work that reads scientific data, sets a cutoff, eligibility rule or method for
+  it, or maps a scientific question, read and follow
+  `~/.agents/skills/references/research-pickup.md`, even when the request names no stage
+  or asks only for a plan, code or a rule another task will use. Do the same when
+  resuming such work, when writing or following a brief or review for it, and for
+  tooling in a project that studies data. It applies with or without a flow. It looks up
+  the research stage, records it once and names the guidance for that stage. A stage
+  grants no permission. Stop the research step if the reference is unavailable.
+
 ### Common decisions
 
 - When you hold a recommendation for a bounded decision, state it with one clause of

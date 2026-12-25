@@ -15,13 +15,13 @@ stage grants no permission to read, write or spend.
 | --- | --- |
 | Reads scientific measurements, or sets eligibility rules, cutoffs or methods for them. Planning, coding or writing the rule for another task's read counts. | Follow every step. |
 | Maps a scientific question, its literature or its data sources without measured values | Follow every step. |
-| Tooling alone in a research workspace: benchmarks, tool trials, tests on invented rows, operational metrics | Follow the steps and record `none`. |
+| Tooling alone in a research workspace: benchmarks, tool trials, tests on invented rows, operational metrics | Follow the steps and record `none`. Opening real scientific data still counts as a look. |
 | Writing or records upkeep in a research workspace | No note. Respect a declaration already on the task. |
 | Anything in an unrelated project | Stop here. No lookup and no note. |
 
-A research workspace is a project that studies data: its guide sets a default
-research stage or points to the stage guide, or its tasks carry
-`research stage:` notes. Work that changes software and does research follows
+A research workspace is any project that studies scientific data. Often its guide
+sets a default research stage or points to the stage guide, or its tasks carry
+`research stage:` notes, but some have none of these yet. Work that changes software and does research follows
 every step and keeps the software rules too. If the purpose is unclear, read the
 brief. If it still is, ask once what the task will do, suggesting Explore for a
 data pilot, and do no empirical work until you know.
@@ -48,21 +48,27 @@ Run `~/.agents/bin/research-stage <task-id>` before any research work.
 
 Check these in order and take the first that fits.
 
-1. **Continuing work.** The lookup cannot see that a study is already under way.
+1. **Tooling alone.** Record `none`, even under a research parent or an Explore
+   default. If the tool will open real scientific data, first do the unit check in
+   Science's `skills/research-handoffs/SKILL.md`, leave reserved units alone and
+   log the look with the task.
+2. **A map without measured values.** Sketch, even where the default is Explore.
+3. **Continuing work.** The lookup cannot see that a study is already under way.
    Read the task, its parent chain and its sources for an approved protocol or
-   earlier looks. If there are any, the protocol or the documented work names the
-   stage, and its limits stand. Settle an unclear or conflicting mapping before
-   the affected look. The project default and the new pilot rule do not apply.
-2. **Tooling alone.** Record `none`, even under a research parent or an Explore
-   default.
-3. **A map without measured values.** Sketch, even where the default is Explore.
-4. **`source.kind` is `ancestor`.** Take the inherited stage when it covers this
-   work. An inherited Probe or Confirm still needs its own handoff. Without the
-   evidence in [Probe](#probe) or [Confirm](#confirm), record Explore and name
-   the inherited stage as the destination.
-   An inherited `none` does not cover empirical work.
-5. **`source.kind` is `project-default`.** Take it for new research.
-6. **`undeclared`.** New empirical work starts in Explore. Say so to the user.
+   earlier looks that this task carries on. When it continues the same study, the
+   protocol or the documented work names the stage, and its limits stand. The
+   project default and the new pilot rule do not apply. Settle an unclear or
+   conflicting mapping before the affected look. A new pilot in an established
+   program is not continuing work: go on to the next step and keep the program's
+   standing controls.
+4. **A declared stage that covers this work.** Take the stage from an `ancestor`,
+   or from a `project-default` for new research. `none` and Sketch never cover
+   empirical work. Without the [Explore basis](#probe) neither does Probe or
+   Confirm: record Explore and name the declared stage as the destination. With it,
+   take the declared stage, which still needs its own handoff and approval.
+5. **Any other empirical work.** Explore, whether the lookup said `undeclared` or
+   named a stage that does not cover the work. Say so to the user. If an inherited
+   `none` restricted this work on purpose, it still binds: ask the owner first.
 
 Record the choice once, before the work, with its source in the reason: the task
 and note, the guide and its `commit` or `sha256`, the protocol, or the purpose and
@@ -140,4 +146,5 @@ code. The visit grades the research.
   overclaims. If a draft proposes a freeze, ask first whether it belongs here.
 - In Probe and Confirm, check the Explore basis before the details of the freeze.
   An inherited stage does not supply it.
-- For `none`, review it as ordinary tooling.
+- For `none`, review it as ordinary tooling. If it opened real scientific data, also
+  check that no reserved unit was read and that the look was logged.

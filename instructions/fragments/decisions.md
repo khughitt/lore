@@ -78,7 +78,7 @@
 
 <!-- rule:79b240b5eb014916b02cf912e6df1003 begin -->
 - Before work that reads scientific data, sets a cutoff, eligibility rule or method for
-  it, or maps a research question, read and follow
+  it, or maps a scientific question, read and follow
   `~/.agents/skills/references/research-pickup.md`, even when the request names no stage
   or asks only for a plan, code or a rule another task will use. Do the same when
   resuming such work, when writing or following a brief or review for it, and for

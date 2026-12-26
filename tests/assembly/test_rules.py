@@ -189,6 +189,35 @@ def test_research_pickup_route():
     assert 'scientific question' in steps and 'research question' not in steps
 
 
+def test_open_data_rule():
+    """Every home carries the data tiers and the author-contact ban inline, with no selection entry."""
+    corpus = load(ROOT, view='working')
+    rule, = [r for r in corpus.rules
+             if b'never contact authors' in corpus.artifact[r.offset:r.offset + r.length]]
+    delivered = corpus.artifact[rule.offset:rule.offset + rule.length].decode()
+    assert len(delivered.split()) <= 190
+    homes = ROOT / 'instructions/homes'
+    assert (homes / 'claude.md').read_text().count(delivered) == 1
+    agy = (homes / 'agy/rules/01-decisions.md').read_text()
+    assert 'trigger: always_on' in agy and agy.count(delivered) == 1
+    assert rule.id.removeprefix('rule:') not in (ROOT / 'instructions/applicability.toml').read_text()
+
+    text = ' '.join(delivered.split())
+    # The scope comes first: homes without selection apply the rule from its own words.
+    assert text.startswith('- In research that uses or maps published data or literature')
+    open_tier, gated, never, anyone = (text.index(t) for t in (
+        'Public and open data comes first', 'Public but gated data',
+        'Data that a paper or record describes but that was never shared publicly',
+        'A source anyone can obtain'))
+    assert open_tier < gated < never < anyone
+    assert 'is supported' in text[gated:never] and "user's approval" in text[gated:never]
+    assert 'on request from its authors' in text[never:anyone]
+    assert 'permanently blocked, not pending' in text[never:anyone]
+    # Applying to a repository and talking to collaborators stay allowed; nothing else is exempt.
+    assert 'for data, metadata or clarification, or propose to' in text
+    assert "applications and talking to a project's own collaborators are not author contact" in text
+
+
 def test_research_pickup_procedure():
     guide = (ROOT / 'skills/references/research-pickup.md').read_text()
     flat = ' '.join(guide.split())

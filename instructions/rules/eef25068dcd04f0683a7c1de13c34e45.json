@@ -1,0 +1,36 @@
+{
+  "assessments": [],
+  "events": [],
+  "id": "rule:eef25068dcd04f0683a7c1de13c34e45",
+  "impact": {
+    "categories": [],
+    "reason": "Classification not yet reviewed.",
+    "tier": "unknown"
+  },
+  "incidents": [],
+  "purpose": {
+    "basis": "unknown",
+    "sources": [],
+    "text": "Purpose not yet recorded."
+  },
+  "relations": [],
+  "revisions": [
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "d76aaa8e3c82a92521c86176d860df3585b3792758afe1632dbb6033e3cbbf9e",
+      "text": "- In research that uses or maps published data or literature, sort each source by how\n  anyone can obtain it. Public and open data comes first and carries most of the work.\n  Public but gated data (dbGaP, EGA and the like) is supported: expect an access request\n  to add significant friction and delay, run it as its own task apart from work open data\n  can carry, and get the user's approval before submitting it. Data never shared\n  publicly, including data offered only on request from its authors, is not an option:\n  record it as permanently blocked, not pending. A source anyone can obtain counts even\n  when your tools cannot fetch it: ask the user for a copy and keep that file private.\n  What the public record lacks stays missing: never contact authors or depositors for\n  data, metadata or clarification, or propose to. Repository access applications and\n  talking to a project's own collaborators are not author contact. Find and curate about\n  twice the cohorts an analysis needs beforehand, since half may fail on metadata or\n  quality.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "c2fef00270348245094d1daf3966e7a83f86e98e6bcd3ce916bffbf156045fa8",
+      "text": "- In research that uses or maps published data or literature, sort each source by how\n  anyone can obtain it. Public and open data comes first and carries most of the work.\n  Public but gated data (dbGaP, EGA and the like) is supported: expect an access request\n  to add significant friction and delay, run it as its own task apart from work open data\n  can carry, and get the user's approval before submitting it. Data that a paper or\n  record describes but that was never shared publicly, including data offered only on\n  request from its authors, is not an option: record it as permanently blocked, not\n  pending. A source anyone can obtain counts even when your tools cannot fetch it: ask\n  the user for a copy and keep that file private. What the public record lacks stays\n  missing: never contact authors or depositors for data, metadata or clarification, or\n  propose to. Repository access applications and talking to a project's own collaborators\n  are not author contact. Find and curate about twice the cohorts an analysis needs\n  beforehand, since half may fail on metadata or quality.\n"
+    }
+  ],
+  "schema": 1,
+  "searches": [],
+  "sources": [],
+  "state": "active",
+  "title": "Build on open data and never contact authors"
+}

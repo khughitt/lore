@@ -336,10 +336,14 @@ it this way:
   record describes but that was never shared publicly, including data offered only on
   request from its authors, is not an option: record it as permanently blocked, not
   pending. A source anyone can obtain counts even when your tools cannot fetch it: ask
-  the user for a copy and keep that file private. What the public record lacks stays
-  missing: never contact authors or depositors for data, metadata or clarification, or
-  propose to. Repository access applications and talking to a project's own collaborators
-  are not author contact. Find and curate about twice the cohorts an analysis needs
+  the user for a copy and keep that file private. Before calling public information
+  missing or unavailable, account for sources using the research pickup search
+  checklist; if any plausible source remains unchecked, say "not found in the sources
+  read" and name the gaps. After a complete check, what the public record lacks stays
+  missing: state what it prevents, and reserve permanently blocked for never-shared data
+  (not a missing field, cohort or dependent work). In all cases, never contact authors
+  or depositors for data, metadata or clarification, or propose to. Repository access
+  applications and talking to a project's own collaborators are not author contact. Find and curate about twice the cohorts an analysis needs
   beforehand, since half may fail on metadata or quality.
 
 ### Common decisions

@@ -190,12 +190,13 @@ def test_research_pickup_route():
 
 
 def test_open_data_rule():
-    """Every home carries the data tiers and the author-contact ban inline, with no selection entry."""
+    """Every home carries the data tiers, search-checklist trigger and author-contact ban inline."""
     corpus = load(ROOT, view='working')
     rule, = [r for r in corpus.rules
              if b'never contact authors' in corpus.artifact[r.offset:r.offset + r.length]]
     delivered = corpus.artifact[rule.offset:rule.offset + rule.length].decode()
-    assert len(delivered.split()) <= 190
+    assert len(delivered.split()) <= 250
+    assert (ROOT / 'instructions/AGENTS.md').read_text().count(delivered) == 1
     homes = ROOT / 'instructions/homes'
     assert (homes / 'claude.md').read_text().count(delivered) == 1
     agy = (homes / 'agy/rules/01-decisions.md').read_text()
@@ -213,8 +214,14 @@ def test_open_data_rule():
     assert 'is supported' in text[gated:never] and "user's approval" in text[gated:never]
     assert 'on request from its authors' in text[never:anyone]
     assert 'permanently blocked, not pending' in text[never:anyone]
+    # Single pickup route stays in Research visits; Open data triggers its checklist by name.
+    assert 'research-pickup.md' not in text
+    assert 'research pickup search checklist' in text
+    assert '"not found in the sources read"' in text and 'name the gaps' in text
+    assert 'reserve permanently blocked for never-shared data' in text
+    assert 'not a missing field, cohort or dependent work' in text
     # Applying to a repository and talking to collaborators stay allowed; nothing else is exempt.
-    assert 'for data, metadata or clarification, or propose to' in text
+    assert 'In all cases, never contact authors or depositors for data, metadata or clarification, or propose to.' in text
     assert "applications and talking to a project's own collaborators are not author contact" in text
 
 
@@ -264,3 +271,63 @@ def test_research_pickup_choice():
     review = ' '.join(guide[guide.index('## Brief'):].split())
     for text in (steps['Tooling alone'], review[review.index('For `none`'):]):
         assert 'real scientific data' in text and 'reserv' in text and 'log' in text
+
+
+def test_research_pickup_missing_data_checklist():
+    """Calling public information missing requires accounting for all nine source categories."""
+    guide = (ROOT / 'skills/references/research-pickup.md').read_text()
+    section = guide[
+        guide.index('## Search checklist before calling data missing'):
+        guide.index('## Brief or review the work')
+    ]
+    categories = re.findall(r'^\d\. \*\*([^:*]+):\*\*', section, re.M)
+    assert categories == [
+        'Article',
+        'Publisher supplements',
+        'Repository record and repository supplements',
+        'Raw and processed files',
+        'Code and packages named by the paper',
+        'Other deposits of the same samples',
+        'Related papers',
+        'Curated copies',
+        'Local holdings',
+    ]
+
+    flat = ' '.join(section.split())
+    assert 'compact list or table suffices' in flat
+    assert 'enumerated separately from publisher supplements' in flat
+    assert 'items **listed** (enumerated) from contents **actually searched**' in flat
+    assert all(word in flat for word in ('sheets', 'fields', 'headers'))
+    assert 'what does not apply and why' in flat and 'what remains unchecked and why' in flat
+
+    reporting = section[section.index('### Reporting rules and examples'):]
+    bullets = dict(re.findall(r'^- \*\*([^:*]+):\*\*(.*?)(?=^- \*\*|\Z)', reporting, re.M | re.S))
+    assert list(bullets) == [
+        'Incomplete search or limited access',
+        'Complete search',
+        'Fetch failure and gated sources',
+    ]
+
+    incomplete = ' '.join(bullets['Incomplete search or limited access'].split())
+    assert '"not found in the sources read"' in incomplete
+    assert 'name the unchecked gaps in the first report' in incomplete
+    assert 'Reuse permitted listings' in incomplete
+    assert 'Stop at the existing read boundary' in incomplete
+    assert 'grants no access' in incomplete and 'requires no extra read' in incomplete
+    assert 'Table S1 (sheet 1 of 2' in incomplete and 'Table S1 sheet 2' in incomplete
+    assert 'Table S2' in incomplete and 'Appendix S1' in incomplete
+
+    complete = ' '.join(bullets['Complete search'].split())
+    assert 'state what the missing field prevents' in complete or 'stating what the missing field prevents' in complete
+    assert 'cannot establish that a dataset was never shared or disqualify an entire cohort' in complete
+    assert 'Reserve `"permanently blocked"` for data established as never publicly shared' in complete
+    assert 'never for a missing field, cohort or dependent work' in complete
+    assert 'not "permanently blocked"' in complete
+
+    fetch = ' '.join(bullets['Fetch failure and gated sources'].split())
+    assert 'ask the user for a copy and keep that file private' in fetch
+    assert 'Public but gated repositories' in fetch and 'separate access-request task' in fetch
+    assert 'Never contact authors or depositors' in fetch and 'propose doing so' in fetch
+
+    review = ' '.join(guide[guide.index('## Brief or review the work'):].split())
+    assert 'search checklist' in review and '"permanently blocked"' in review

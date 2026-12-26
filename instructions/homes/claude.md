@@ -332,15 +332,15 @@ it this way:
   anyone can obtain it. Public and open data comes first and carries most of the work.
   Public but gated data (dbGaP, EGA and the like) is supported: expect an access request
   to add significant friction and delay, run it as its own task apart from work open data
-  can carry, and get the user's approval before submitting it. Data never shared
-  publicly, including data offered only on request from its authors, is not an option:
-  record it as permanently blocked, not pending. A source anyone can obtain counts even
-  when your tools cannot fetch it: ask the user for a copy and keep that file private.
-  What the public record lacks stays missing: never contact authors or depositors for
-  data, metadata or clarification, or propose to. Repository access applications and
-  talking to a project's own collaborators are not author contact. Find and curate about
-  twice the cohorts an analysis needs beforehand, since half may fail on metadata or
-  quality.
+  can carry, and get the user's approval before submitting it. Data that a paper or
+  record describes but that was never shared publicly, including data offered only on
+  request from its authors, is not an option: record it as permanently blocked, not
+  pending. A source anyone can obtain counts even when your tools cannot fetch it: ask
+  the user for a copy and keep that file private. What the public record lacks stays
+  missing: never contact authors or depositors for data, metadata or clarification, or
+  propose to. Repository access applications and talking to a project's own collaborators
+  are not author contact. Find and curate about twice the cohorts an analysis needs
+  beforehand, since half may fail on metadata or quality.
 
 ### Common decisions
 
@@ -772,7 +772,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 827933e4e13e746c) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 827933e4e13e746c. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 827933e4e13e746c --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 10894e67cada9d74) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 10894e67cada9d74. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 10894e67cada9d74 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 

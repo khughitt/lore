@@ -332,15 +332,15 @@ it this way:
   anyone can obtain it. Public and open data comes first and carries most of the work.
   Public but gated data (dbGaP, EGA and the like) is supported: expect an access request
   to add significant friction and delay, run it as its own task apart from work open data
-  can carry, and get the user's approval before submitting it. Data never shared
-  publicly, including data offered only on request from its authors, is not an option:
-  record it as permanently blocked, not pending. A source anyone can obtain counts even
-  when your tools cannot fetch it: ask the user for a copy and keep that file private.
-  What the public record lacks stays missing: never contact authors or depositors for
-  data, metadata or clarification, or propose to. Repository access applications and
-  talking to a project's own collaborators are not author contact. Find and curate about
-  twice the cohorts an analysis needs beforehand, since half may fail on metadata or
-  quality.
+  can carry, and get the user's approval before submitting it. Data that a paper or
+  record describes but that was never shared publicly, including data offered only on
+  request from its authors, is not an option: record it as permanently blocked, not
+  pending. A source anyone can obtain counts even when your tools cannot fetch it: ask
+  the user for a copy and keep that file private. What the public record lacks stays
+  missing: never contact authors or depositors for data, metadata or clarification, or
+  propose to. Repository access applications and talking to a project's own collaborators
+  are not author contact. Find and curate about twice the cohorts an analysis needs
+  beforehand, since half may fail on metadata or quality.
 
 ### Common decisions
 

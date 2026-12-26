@@ -200,14 +200,15 @@ def test_open_data_rule():
     assert (homes / 'claude.md').read_text().count(delivered) == 1
     agy = (homes / 'agy/rules/01-decisions.md').read_text()
     assert 'trigger: always_on' in agy and agy.count(delivered) == 1
-    assert rule.id not in (ROOT / 'instructions/applicability.toml').read_text()
+    assert rule.id.removeprefix('rule:') not in (ROOT / 'instructions/applicability.toml').read_text()
 
     text = ' '.join(delivered.split())
     # The scope comes first: homes without selection apply the rule from its own words.
     assert text.startswith('- In research that uses or maps published data or literature')
     open_tier, gated, never, anyone = (text.index(t) for t in (
         'Public and open data comes first', 'Public but gated data',
-        'Data never shared publicly', 'A source anyone can obtain'))
+        'Data that a paper or record describes but that was never shared publicly',
+        'A source anyone can obtain'))
     assert open_tier < gated < never < anyone
     assert 'is supported' in text[gated:never] and "user's approval" in text[gated:never]
     assert 'on request from its authors' in text[never:anyone]

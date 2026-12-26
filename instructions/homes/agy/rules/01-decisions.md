@@ -62,6 +62,22 @@ trigger: always_on
   the research stage, records it once and names the guidance for that stage. A stage
   grants no permission. Stop the research step if the reference is unavailable.
 
+### Open data
+
+- In research that uses or maps published data or literature, sort each source by how
+  anyone can obtain it. Public and open data comes first and carries most of the work.
+  Public but gated data (dbGaP, EGA and the like) is supported: expect an access request
+  to add significant friction and delay, run it as its own task apart from work open data
+  can carry, and get the user's approval before submitting it. Data never shared
+  publicly, including data offered only on request from its authors, is not an option:
+  record it as permanently blocked, not pending. A source anyone can obtain counts even
+  when your tools cannot fetch it: ask the user for a copy and keep that file private.
+  What the public record lacks stays missing: never contact authors or depositors for
+  data, metadata or clarification, or propose to. Repository access applications and
+  talking to a project's own collaborators are not author contact. Find and curate about
+  twice the cohorts an analysis needs beforehand, since half may fail on metadata or
+  quality.
+
 ### Common decisions
 
 - When you hold a recommendation for a bounded decision, state it with one clause of

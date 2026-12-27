@@ -89,13 +89,13 @@ rule_sha256 = "8b278d29640abdeef040b6272c02b3c9935cf2eec9a12c8ad5691c6cdc5509f9"
 # --- Review rounds
 
 [rule.00bc708d91bf4a1b80ce498d206479e4]  # Assign independent reviewer effort through native settings
-reviewed = "f1c0aaecd924fb9f610e388b324b76d31d9186b03c2985fb320d6aa9974dd92b"
+reviewed = "a6c7a36bc9607b9b9f006c8110aa55210f591422c9967bd7a0cbf4ff3c91aaf6"
 governs = ["run-reviews"]
 note = "Looking up a recorded effort level and launching reviewers with it: running review rounds."
 rule_sha256 = "28603980dbe605edde35c37fcddda814928716fbdab4294067e8b1f225af3f6c"
 
 [rule.6e47fe41e61e4fa4a39e084d05e7a8a1]  # Brief reviewers and record rubric regimes
-reviewed = "039bdba714544e169478ddf252091c31f139dac4049ff4c8d647d387f6e20166"
+reviewed = "7902abfff1155b041e341dd3b2809f3fc3679a4159e58290611af9cf8fddbd3c"
 any = [
   { when = [{ fact = "actor.role", in = ["reviewer"] }] },
   { governs = ["run-reviews", "dispatch"] },
@@ -104,7 +104,7 @@ note = "\"Every brief\" may be read as every dispatch brief, not only a reviewer
 rule_sha256 = "53b6803ad3cdbe46fb123a86d2deb7c65701f470c48bdd8000afb5c7c41bfc2b"
 
 [rule.046dfb8c365f454a86390b6b4167e487]  # Read-only reviewers and saved reports
-reviewed = "e3590c3483713cf634ce777b8f87b4e3392d6384302e6b4c7d317e8e694c008e"
+reviewed = "ae932a9ff25b0ab740cb6c92f8fefb2e983187db47dce7634bd861079ec9090e"
 any = [
   { when = [{ fact = "actor.role", in = ["reviewer"] }] },
   { governs = ["run-reviews"] },

@@ -76,7 +76,7 @@ fragments = ["processes"]
 [[file]]
 name = "12-live-runs-spend"
 trigger = "model_decision"
-description = "Read before asking for or running a live, host, external, quiet-window or metered (paid) operation, and before retrying one that failed."
+description = "Read before planning, requesting or using approval for isolated test runs, before asking for or running a live, host, external, quiet-window or metered (paid) operation, and before retrying one that failed."
 rules = [
     "rule:656c6752932246e7a7089a214e7f98f6",  # decisions: Retry allowance for foreseeable run failures
     "rule:e6d33b7f0a9f4c52a5f34f745ea2dc19",  # decisions: Ask once for a prepared external or host sequence

@@ -26,6 +26,30 @@
       "locator": null,
       "sha256": "71ef391cee22f02915ffdeeacadb4743e5cea36219e7b36168686ccc11f0230d",
       "text": "Reviewer effort is a separate policy, applied equally to flow-on and flow-off work.\nFor an independent model review, choose the harness/model and rubric before drawing.\nRun the stable installed flows helper\n`~/.agents/bin/review-effort <task-id> --harness H --model M` for the reviewed task,\nrequire exit 0 and parse its JSON. With `status: assigned`, set its `assigned`\nmedium/high through the native child setting before launch: Codex's explicit `model`\nand `reasoning_effort` with an isolated fork, or Claude Code Agent's per-child\n`effort` on a supporting non-fork interface (Claude forks ignore it).\nPrompt wording and shared host settings do not\ndeliver the assignment. Keep other routing, rubrics and review-count rules.\n`inactive`, `excluded` and `unsupported` retain the ordinary review policy;\nexit 1 or 2, a missing helper or invalid JSON is an error to resolve, never permission\nto choose an arm. Human, human-relayed and builder checks are not randomized.\n\nKeep the original task assignment across spec, plan, implementation and corrective\nreviews, retries and reopening, including moves/renames; never overwrite its note.\nOnly exceptions or overrides need an ordinary explanatory note identifying the\naffected review and reason. Ask for the reviewer's own observed identity/effort;\nmissing observation stays unknown and does not by itself exclude supported delivery.\n\nobs identifies eligible supported reviews independently of assignment-note compliance,\napplies the same exclusion for any `review:` note timestamped before activation,\nand recomputes arms with `~/.agents/bin/review-effort compute <original-task-id>`.\nMatching assignment duplicates count once; contradictory identity/hash/history is\nan error. A late synchronized earlier review note excludes without deleting the\nold assignment; a note timestamped after activation does not prove a later dispatch.\nControllers need no dispatch-timestamp archaeology.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "cf0572e350eee2a3d4ce4b2dce4182dc98fa1d829caccc3a877009d4908fd593",
+      "text": "The reviewer effort trial is closed and draws no new assignments. A review of a task\nwithout an `effort: reviewer-effort-1` note needs no lookup. Neither does a headless\ncross-harness reviewer, or a paired, human, relayed or builder review, on any task.\n\nFor a task that has the note, before dispatching an independent native model review, run\n`~/.agents/bin/review-effort <task-id> --harness H --model M` and parse its JSON. With\n`status: assigned`, set the `assigned` level through the native child setting: Codex's\n`model` and `reasoning_effort` in an isolated fork, or Claude Code Agent's `effort` on a\nnon-fork child. Any other status keeps the ordinary review policy. A nonzero exit, a\nmissing helper or invalid JSON is an error to resolve, never read as a level.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "839f94c17d163554d937537ffbec32bde84eb217f8b93f0017e568e9f58bcb7b",
+      "text": "The reviewer effort trial is closed and draws no new assignments. A review of a task\nwithout an `effort: reviewer-effort-1` note needs no lookup. On any task, neither does a\nheadless cross-harness review, or a paired, human, relayed or builder review.\n\nFor a task that has the note, before dispatching an independent native model review, run\n`~/.agents/bin/review-effort <task-id> --harness H --model M` and parse its JSON. With\n`status: assigned`, set the `assigned` level through the native child setting: Codex's\n`model` and `reasoning_effort` in an isolated fork, or Claude Code Agent's `effort` on a\nnon-fork child. Any other status keeps the ordinary review policy. A nonzero exit, a\nmissing helper or invalid JSON is an error to resolve, never read as a level.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "0df9f765322b49fb4f89af33e6e763a06071f2407904522525c9e310d24a5447",
+      "text": "The reviewer effort trial is closed and draws no new assignments. A review of a task\nwithout an `effort: reviewer-effort-1` note needs no lookup. On any task, neither does a\nheadless review process of any harness, or a paired, human, relayed or\nbuilder review.\n\nFor a task that has the note, before dispatching an independent native model review, run\n`~/.agents/bin/review-effort <task-id> --harness H --model M` and parse its JSON. With\n`status: assigned`, set the `assigned` level through the native child setting: Codex's\n`model` and `reasoning_effort` in an isolated fork, or Claude Code Agent's `effort` on a\nnon-fork child. If the level cannot be set, resolve that before launching; prompt wording\ndoes not set it. Any other status keeps the ordinary review policy. A nonzero exit, a\nmissing helper or invalid JSON is an error to resolve, never read as a level.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "28603980dbe605edde35c37fcddda814928716fbdab4294067e8b1f225af3f6c",
+      "text": "The reviewer effort trial is closed and draws no new assignments. A review of a task\nwithout an `effort: reviewer-effort-1` note needs no lookup. On any task, neither does a\nheadless review process of any harness, or a paired, human, relayed or builder review.\n\nFor a task that has the note, before dispatching an independent native model review, run\n`~/.agents/bin/review-effort <task-id> --harness H --model M` and parse its JSON. With\n`status: assigned`, set the `assigned` level through the native child setting: Codex's\n`model` and `reasoning_effort` in an isolated fork, or Claude Code Agent's `effort` on a\nnon-fork child. If the level cannot be set, resolve that before launching; prompt wording\ndoes not set it. Any other status keeps the ordinary review policy. A nonzero exit, a\nmissing helper or invalid JSON is an error to resolve, never read as a level.\n"
     }
   ],
   "schema": 1,

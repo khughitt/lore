@@ -17,33 +17,17 @@ If it exits non-zero, show the user its error and do not choose flow on or off u
 <!-- rule:b2d5d7b434c74989a11e2b7a88dcd829 end -->
 
 <!-- rule:00bc708d91bf4a1b80ce498d206479e4 begin -->
-Reviewer effort is a separate policy, applied equally to flow-on and flow-off work.
-For an independent model review, choose the harness/model and rubric before drawing.
-Run the stable installed flows helper
-`~/.agents/bin/review-effort <task-id> --harness H --model M` for the reviewed task,
-require exit 0 and parse its JSON. With `status: assigned`, set its `assigned`
-medium/high through the native child setting before launch: Codex's explicit `model`
-and `reasoning_effort` with an isolated fork, or Claude Code Agent's per-child
-`effort` on a supporting non-fork interface (Claude forks ignore it).
-Prompt wording and shared host settings do not
-deliver the assignment. Keep other routing, rubrics and review-count rules.
-`inactive`, `excluded` and `unsupported` retain the ordinary review policy;
-exit 1 or 2, a missing helper or invalid JSON is an error to resolve, never permission
-to choose an arm. Human, human-relayed and builder checks are not randomized.
+The reviewer effort trial is closed and draws no new assignments. A review of a task
+without an `effort: reviewer-effort-1` note needs no lookup. On any task, neither does a
+headless review process of any harness, or a paired, human, relayed or builder review.
 
-Keep the original task assignment across spec, plan, implementation and corrective
-reviews, retries and reopening, including moves/renames; never overwrite its note.
-Only exceptions or overrides need an ordinary explanatory note identifying the
-affected review and reason. Ask for the reviewer's own observed identity/effort;
-missing observation stays unknown and does not by itself exclude supported delivery.
-
-obs identifies eligible supported reviews independently of assignment-note compliance,
-applies the same exclusion for any `review:` note timestamped before activation,
-and recomputes arms with `~/.agents/bin/review-effort compute <original-task-id>`.
-Matching assignment duplicates count once; contradictory identity/hash/history is
-an error. A late synchronized earlier review note excludes without deleting the
-old assignment; a note timestamped after activation does not prove a later dispatch.
-Controllers need no dispatch-timestamp archaeology.
+For a task that has the note, before dispatching an independent native model review, run
+`~/.agents/bin/review-effort <task-id> --harness H --model M` and parse its JSON. With
+`status: assigned`, set the `assigned` level through the native child setting: Codex's
+`model` and `reasoning_effort` in an isolated fork, or Claude Code Agent's `effort` on a
+non-fork child. If the level cannot be set, resolve that before launching; prompt wording
+does not set it. Any other status keeps the ordinary review policy. A nonzero exit, a
+missing helper or invalid JSON is an error to resolve, never read as a level.
 <!-- rule:00bc708d91bf4a1b80ce498d206479e4 end -->
 
 ### Review briefs and regime
@@ -51,8 +35,12 @@ Controllers need no dispatch-timestamp archaeology.
 <!-- rule:6e47fe41e61e4fa4a39e084d05e7a8a1 begin -->
 Every brief includes the affected projects' stages, the effective process,
 the applicable safeguards and the named consumer obligations. Confirm the
-review is needed and choose the rubric before the effort draw. A cross-project
+review is needed and choose the rubric before dispatching it. A cross-project
 review grades each affected part using that project's obligations.
+
+Prefer an independent reviewer that runs a different model from the author's, ideally of
+another model family, where one is available and its launch is authorized. This preference
+authorizes no launch.
 
 - `rubric: early-1`. Grade a defect or a missed explicit obligation. In
   experimental work, missing compatibility code, a speculative migration or
@@ -68,8 +56,7 @@ review grades each affected part using that project's obligations.
 Copy the marker from the applicable grading text into the brief. Bump its
 number only when the corresponding grading criteria change.
 
-Keep the same rubric in both reviewer-effort arms and preserve assignments. Give
-each applicable review document a `regime` (stages, process, rubric), from which
+Give each applicable review document a `regime` (stages, process, rubric), from which
 `~/.agents/bin/review record` writes one matching companion beside the round's
 `review:` note:
 
@@ -80,6 +67,5 @@ review regime: <spec|plan|impl> round <n> — stages: <prefix>=<stage>[,<prefix>
 Use the effective process and the marker copied into the brief. List distinct
 prefixes in sorted order. When a recorded round still lacks its companion, the
 controller adds that one note by hand, matching the task, artifact and round of the
-existing `review:` note. Preserve
-original eligibility, assignments and review counts.
+existing `review:` note.
 <!-- rule:6e47fe41e61e4fa4a39e084d05e7a8a1 end -->

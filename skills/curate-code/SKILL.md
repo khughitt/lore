@@ -86,8 +86,8 @@ Then dispatch **one independent read-only critic pass** against the frozen draft
 cited code and records revisions, and this protocol. The critic checks provenance,
 caller exhaustiveness, required guards, retention conditions, convergence premises,
 counts and scan conditions. It returns actionable findings with locations, severity,
-reviewed revisions and verified reviewer identity. Preserve its full review using
-the applicable reviewer-report convention; a designated report write, where required
+reviewed revisions and reviewer identity (found only as the global instructions allow).
+Preserve its full review using the applicable reviewer-report convention; a designated report write, where required
 by project instructions, is its sole write exception.
 
 If independent review is unavailable, stop short of owner handoff and record the

@@ -4,7 +4,7 @@ from lore.context._corpus import load
 
 from .conftest import ROOT
 
-REVIEW_FALLBACK = b'  When the reviewer could not run the command'
+REVIEW_FALLBACK = b"  The command observes the reviewer's identity"
 OFF = b'- When the effective policy disables routine broad runs'
 BROAD = b'- Under effective broad policy, while changing code'
 REVIEW_TAIL = b'  `n` counts from 1'

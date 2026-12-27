@@ -23,16 +23,17 @@
   the other rules here already require; it adds no gate, checkpoint or stop.
 <!-- rule:5c8d229190784485899c1de67104e492 end -->
 <!-- rule:ef4624ba160b4114bb19269201b38724 begin -->
-- Each constraint, non-goal or settled fact written into a brief, design, plan or scope
-  block marked established ("do not re-derive") names its basis: the user's words with
-  their source (what they `intended` or `authorized`), a recorded ruling naming who made
-  it, or the author's own call, labelled as an agent's. An agent's ruling, and an agent's
-  recommendation that the user asked to have recorded, stay the agent's call, with that
-  ruling or request as the source, until the user adopts it in their own words. A spec or
-  plan review flags each binding constraint that neither traces to the user's words nor
-  is marked as an agent's call. Approval adopts the artifact without making its agent
-  calls the user's requirements: a later session may question one as an agent's call,
-  taking any change to the approved artifact back as the approval rules require. A
-  revision gives bases to the constraints it writes or changes; this rule rewrites no
-  existing document.
+- Give each constraint, non-goal or settled fact a basis in a brief, design, plan,
+  scope block marked established ("do not re-derive") or task body at filing or
+  scoping (including `Why`, `Done` and a research task's `Bound`). Cite the user's
+  words and source (what they `intended` or `authorized`), cite a recorded ruling
+  naming who made it, or label your own call as an agent's, including any
+  scope or authority limit you add. An agent's ruling or
+  recommendation, even one the user asked to record, stays the agent's call
+  until the user adopts it in their own words. Cite the ruling or request.
+  Spec and plan reviews flag each binding constraint that neither traces to
+  the user's words nor is marked as an agent's call. Approval adopts the
+  artifact without making agent calls user requirements. Later sessions may
+  question those calls and must follow approval rules for changes. Give bases
+  only for what you write or change. No retroactive edits are required.
 <!-- rule:ef4624ba160b4114bb19269201b38724 end -->

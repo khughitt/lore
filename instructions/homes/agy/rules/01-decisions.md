@@ -92,14 +92,16 @@ trigger: always_on
   overrides in free text if they disagree, and a wrong default costs one correction
   while a question costs a stop. This applies to "which approach", "where should this
   land", "does this section look right", "which follow-ups to file", and "execute now".
-- Stop and ask only when the answer needs the user: an artifact they must inspect and
-  judge (a sheet, a screenshot, a rendered page), a choice of taste, scope, or priority
-  that is the user's to make (your recommendation informs it but cannot settle it, and
-  the question carries your recommendation, or the guess that stands in for one, as the
-  question rule below says), money to spend, an action outside the repository without
-  an explicit applicable grant, a live operation that has failed twice with no
-  established cause (the next rule), or a turn that has run past its range (the
-  turn-pause rule below).
+- Stop and ask only when the user must judge an artifact (a sheet, screenshot
+  or rendered page), decide a matter of taste, scope or priority only they can
+  settle (give your recommendation or guess per the question rule below), or
+  authorize spending or an action outside the repository without an explicit
+  applicable grant. Also stop for two unexplained failures of a live operation
+  or a turn past its range under the rules below.
+  Free, read-only public metadata queries via API or CLI are ordinary tool use
+  and need no user grant by default. User limits and the rule on two unexplained
+  failures still apply. Payload downloads, external writes, spend and gated or
+  controlled access require an applicable grant.
   An explicit task grant, recorded in an accepted `tasks` approval decision
   (`decisions[]` with `state == "resolved"` and `resolution.data.outcome == "accept"`,
   never declined or withdrawn) or a task note quoting the user's words and session,

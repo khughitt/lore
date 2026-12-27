@@ -26,6 +26,12 @@
       "locator": null,
       "sha256": "0736a63484cecc31e2dd8d352b205cd266f0a4bc42df408f0d32a38141d95f58",
       "text": "- Each constraint, non-goal or settled fact written into a brief, design, plan or scope\n  block marked established (\"do not re-derive\") names its basis: the user's words with\n  their source (what they `intended` or `authorized`), a recorded ruling naming who made\n  it, or the author's own call, labelled as an agent's. An agent's ruling, and an agent's\n  recommendation that the user asked to have recorded, stay the agent's call, with that\n  ruling or request as the source, until the user adopts it in their own words. A spec or\n  plan review flags each binding constraint that neither traces to the user's words nor\n  is marked as an agent's call. Approval adopts the artifact without making its agent\n  calls the user's requirements: a later session may question one as an agent's call,\n  taking any change to the approved artifact back as the approval rules require. A\n  revision gives bases to the constraints it writes or changes; this rule rewrites no\n  existing document.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "aeaca1975c5513249b301a1064c64d82d7c0aa6ee6c5d14cad21c74b6b3f1fc0",
+      "text": "- Give each constraint, non-goal or settled fact a basis in a brief, design, plan,\n  scope block marked established (\"do not re-derive\") or task body at filing or\n  scoping (including `Why`, `Done` and a research task's `Bound`). Cite the user's\n  words and source (what they `intended` or `authorized`), cite a recorded ruling\n  naming who made it, or label your own call as an agent's, including any\n  scope or authority limit you add. An agent's ruling or\n  recommendation, even one the user asked to record, stays the agent's call\n  until the user adopts it in their own words. Cite the ruling or request.\n  Spec and plan reviews flag each binding constraint that neither traces to\n  the user's words nor is marked as an agent's call. Approval adopts the\n  artifact without making agent calls user requirements. Later sessions may\n  question those calls and must follow approval rules for changes. Give bases\n  only for what you write or change. No retroactive edits are required.\n"
     }
   ],
   "schema": 1,

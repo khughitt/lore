@@ -776,7 +776,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation d1d96a0a0da6782e) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation d1d96a0a0da6782e. For any other checkout, or with no matching block, run `lore context checkout-rules --generation d1d96a0a0da6782e --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 8ea9d4a338d33622) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 8ea9d4a338d33622. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 8ea9d4a338d33622 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -1250,6 +1250,7 @@ to read one of them from anywhere.
 - `forge` — forge — Make familiar pet themes by picking images; the forgemaster fills in the rest
 - `glean` — glean — Finds and retrieves the Google Photos a local photo collection is missing
 - `grain` — grain — An audio granular synthesis VST plugin
+- `grainweb` — grain-web (grain-website) — The Grain website: browser demo, sales pages, and the licence-key service
 - `gso` — gene-set-opt — Collapse redundant gene sets into weighted, non-redundant representations
 - `hostkit` — hostkit — Host primitives: storage, jobs, links, and Git index recovery
 - `hq` — hq — Harness homes, declared links, settings, and session-state hygiene

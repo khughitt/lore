@@ -25,6 +25,7 @@ to read one of them from anywhere.
 - `forge` — forge — Make familiar pet themes by picking images; the forgemaster fills in the rest
 - `glean` — glean — Finds and retrieves the Google Photos a local photo collection is missing
 - `grain` — grain — An audio granular synthesis VST plugin
+- `grainweb` — grain-web (grain-website) — The Grain website: browser demo, sales pages, and the licence-key service
 - `gso` — gene-set-opt — Collapse redundant gene sets into weighted, non-redundant representations
 - `hostkit` — hostkit — Host primitives: storage, jobs, links, and Git index recovery
 - `hq` — hq — Harness homes, declared links, settings, and session-state hygiene

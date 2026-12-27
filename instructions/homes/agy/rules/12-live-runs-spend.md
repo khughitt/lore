@@ -47,18 +47,20 @@ description: Read before planning, requesting or using approval for isolated tes
   Settle parameters by read-only preflight. Just before the first step, name
   each step and its scope, the shared rollback and any retry allowance above.
   Include foreseeable alternatives with explicit triggers, access and limits
-  under one total cap. A network destination or extra location needs its own
-  explicit coverage even as a fallback. Leave unknown targets out.
+  under one total cap. A network destination or extra location that needs a
+  grant needs its own explicit coverage, even as a fallback. Leave unknown
+  targets out.
   For inputs allowed to move, propose selection at launch with a precise
   selection rule and allowed changes. Only if approved, revalidate and pin
   the selection before use. Never substitute for a fixed subject or reviewed tip.
   Name any predictable, deterministic file a target repo's commit hook
   regenerates (consumer, path and hook). Disclosure in the request brings
   it within scope. Undisclosed, non-deterministic or unrelated outgoing
-  changes still stop. Approval covers each named service at that moment
-  (Processes). Live desktop use still asks at its moment.
+  changes still stop. That approval is Processes' at-that-moment approval
+  for each service it names; use of the live desktop still asks at its moment.
   Stop on any parameter outside the grant. A failed step or check stops
-  the sequence unless the retry allowance covers it. A retry permitted
+  the sequence unless the retry allowance or the test-goal grant above
+  covers it. A retry permitted
   under the twice-failed rule that succeeds continues the sequence under
   the same approval. Plan or task boundaries do not split the grant.
   Plan for independent results before collecting data. When one check hits

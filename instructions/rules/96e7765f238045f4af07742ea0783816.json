@@ -249,6 +249,12 @@
       "locator": null,
       "sha256": "023208eafa8c6e721f00a33695cd712bd3003a6fe2e2dff1a9641aadd28102aa",
       "text": "- In assessments and reviews, read goals, authority and task/source records\n  before stating intent. Separate recorded goals and provisional limits from\n  verified code behaviour. Never guess intent. Name unknowns and missing\n  or conflicting evidence. Users decide scope changes.\n  For cross-project designs or conventions, current forms show what each does.\n  Seek the simplest form serving shared needs. Pilots test it, never its fit\n  to old forms. Keep user requirements and binding contracts. Experimental\n  and pre-release projects may break and rebuild. State feature loss as a\n  trade-off, never an automatic veto.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "b7d1f78e98cef539ce8a222e7da70ea231819c8ebd7f2845aa751d19e71ab78c",
+      "text": "- In assessments and reviews, distinguish tree-verified current capability from\n  recorded intended direction. Before characterising intended scope, read the relevant\n  goals, authority and task/source records. Code establishes current behaviour, not\n  eventual scope: preserve the recorded goal and any limit's provisional meaning\n  beside what works today. When intent is missing or records conflict, state what is\n  unknown and which evidence is missing or conflicting; neither invent intent nor\n  replace it with implemented behaviour. A proposed change to intended scope remains\n  a human decision.\n  When proposing a design or convention that several projects will adopt, read\n  each project's current form (format, declaration, layout) as evidence of what\n  it does, never as an acceptance test or pilot criterion. Seek the simplest form\n  that serves the needs they share; a pilot tests that form. Recorded user\n  requirements and binding contracts still bind. In experimental and pre-release\n  projects, adoption may break and rebuild the current form; state lost\n  functionality as a trade-off, never a veto.\n"
     }
   ],
   "schema": 1,

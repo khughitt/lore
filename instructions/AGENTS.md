@@ -379,8 +379,8 @@ it this way:
   or a turn past its range under the rules below.
   Free, read-only public metadata queries via API or CLI are ordinary tool use
   and need no user grant by default. User limits and the rule on two unexplained
-  failures still apply. Payload downloads, external writes, spend and gated or
-  controlled access require an applicable grant.
+  failures still apply. This changes nothing for data downloads, external writes,
+  spend or gated or controlled access.
   An explicit task grant, recorded in an accepted `tasks` approval decision
   (`decisions[]` with `state == "resolved"` and `resolution.data.outcome == "accept"`,
   never declined or withdrawn) or a task note quoting the user's words and session,
@@ -407,9 +407,9 @@ it this way:
   from an unlabelled step an agent wrote; protective limits, adopted Binding stops, a
   live operation that has failed twice and the gates listed here still stop.
   When resolving a review finding, compare the proposed fix with the user's
-  opening request and any section they approved during brainstorming playback.
-  Account for the user's later explicit decisions. If the fix would reverse
-  or narrow either commitment, say what would change and why it matters.
+  opening request, any section they approved during brainstorming playback
+  and their later explicit decisions; where these conflict, the latest governs.
+  If the fix would reverse or narrow any of them, say what would change and why.
   Get the user's decision on that change before applying the fix, even
   before spec approval and on pair tasks. General approval of a revision
   does not settle a change left unstated.
@@ -481,18 +481,20 @@ it this way:
   Settle parameters by read-only preflight. Just before the first step, name
   each step and its scope, the shared rollback and any retry allowance above.
   Include foreseeable alternatives with explicit triggers, access and limits
-  under one total cap. A network destination or extra location needs its own
-  explicit coverage even as a fallback. Leave unknown targets out.
+  under one total cap. A network destination or extra location that needs a
+  grant needs its own explicit coverage, even as a fallback. Leave unknown
+  targets out.
   For inputs allowed to move, propose selection at launch with a precise
   selection rule and allowed changes. Only if approved, revalidate and pin
   the selection before use. Never substitute for a fixed subject or reviewed tip.
   Name any predictable, deterministic file a target repo's commit hook
   regenerates (consumer, path and hook). Disclosure in the request brings
   it within scope. Undisclosed, non-deterministic or unrelated outgoing
-  changes still stop. Approval covers each named service at that moment
-  (Processes). Live desktop use still asks at its moment.
+  changes still stop. That approval is Processes' at-that-moment approval
+  for each service it names; use of the live desktop still asks at its moment.
   Stop on any parameter outside the grant. A failed step or check stops
-  the sequence unless the retry allowance covers it. A retry permitted
+  the sequence unless the retry allowance or the test-goal grant above
+  covers it. A retry permitted
   under the twice-failed rule that succeeds continues the sequence under
   the same approval. Plan or task boundaries do not split the grant.
   Plan for independent results before collecting data. When one check hits
@@ -714,15 +716,21 @@ it this way:
   authority. Free CI retains bounded timeouts, backoff and unexplained-failure stops;
   avoid redundant overlapping retries. Paid options stay gated. A tool that launches
   a metered experimental run remains within this rule.
-- In assessments and reviews, read goals, authority and task/source records
-  before stating intent. Separate recorded goals and provisional limits from
-  verified code behaviour. Never guess intent. Name unknowns and missing
-  or conflicting evidence. Users decide scope changes.
-  For cross-project designs or conventions, current forms show what each does.
-  Seek the simplest form serving shared needs. Pilots test it, never its fit
-  to old forms. Keep user requirements and binding contracts. Experimental
-  and pre-release projects may break and rebuild. State feature loss as a
-  trade-off, never an automatic veto.
+- In assessments and reviews, distinguish tree-verified current capability from
+  recorded intended direction. Before characterising intended scope, read the relevant
+  goals, authority and task/source records. Code establishes current behaviour, not
+  eventual scope: preserve the recorded goal and any limit's provisional meaning
+  beside what works today. When intent is missing or records conflict, state what is
+  unknown and which evidence is missing or conflicting; neither invent intent nor
+  replace it with implemented behaviour. A proposed change to intended scope remains
+  a human decision.
+  When proposing a design or convention that several projects will adopt, read
+  each project's current form (format, declaration, layout) as evidence of what
+  it does, never as an acceptance test or pilot criterion. Seek the simplest form
+  that serves the needs they share; a pilot tests that form. Recorded user
+  requirements and binding contracts still bind. In experimental and pre-release
+  projects, adoption may break and rebuild the current form; state lost
+  functionality as a trade-off, never a veto.
 - A turn that ends with work still owed reports the observed status, not what the turn
   ending implies: which work has stopped and why, what is still running (a background
   check, a dispatched child) and who owns the next step — never "is underway" for work

@@ -2,6 +2,19 @@
 trigger: model_decision
 description: Read before writing or running a runbook, handing work to another harness, starting a background, detached, long-running or persistent process, a run over a few minutes, or anything on the live desktop, and before tasks done or park.
 ---
+## Decisions
+
+### Common decisions
+
+- When a park or step waits on another task, record the prerequisite with
+  `tasks dep <waiting-task> --on <awaited-task>`. See the tasks skill's
+  "Record gates as prerequisites" section. Next-step prose and `related` links
+  cannot carry the wait. If the tracker refuses the edge as a cycle, split or
+  narrow the dependency before parking so only the step that needs the
+  prerequisite waits, such as the first live change. If you find an existing
+  circular wait, narrow the dependency in records you hold or ask the user to
+  resolve it. A note for a later agent leaves the cycle in place.
+
 ## Processes
 
 - A smoke or live-run script an agent launches detached (`setsid nohup … & disown`, a

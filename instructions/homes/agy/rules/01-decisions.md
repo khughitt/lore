@@ -100,8 +100,8 @@ trigger: always_on
   or a turn past its range under the rules below.
   Free, read-only public metadata queries via API or CLI are ordinary tool use
   and need no user grant by default. User limits and the rule on two unexplained
-  failures still apply. Payload downloads, external writes, spend and gated or
-  controlled access require an applicable grant.
+  failures still apply. This changes nothing for data downloads, external writes,
+  spend or gated or controlled access.
   An explicit task grant, recorded in an accepted `tasks` approval decision
   (`decisions[]` with `state == "resolved"` and `resolution.data.outcome == "accept"`,
   never declined or withdrawn) or a task note quoting the user's words and session,
@@ -128,9 +128,9 @@ trigger: always_on
   from an unlabelled step an agent wrote; protective limits, adopted Binding stops, a
   live operation that has failed twice and the gates listed here still stop.
   When resolving a review finding, compare the proposed fix with the user's
-  opening request and any section they approved during brainstorming playback.
-  Account for the user's later explicit decisions. If the fix would reverse
-  or narrow either commitment, say what would change and why it matters.
+  opening request, any section they approved during brainstorming playback
+  and their later explicit decisions; where these conflict, the latest governs.
+  If the fix would reverse or narrow any of them, say what would change and why.
   Get the user's decision on that change before applying the fix, even
   before spec approval and on pair tasks. General approval of a revision
   does not settle a change left unstated.
@@ -222,15 +222,21 @@ trigger: always_on
   in Project maturity approves, where that rule also decides which of these questions
   reach the user. This outranks brainstorming's first
   message and its offer to go look.
-- In assessments and reviews, read goals, authority and task/source records
-  before stating intent. Separate recorded goals and provisional limits from
-  verified code behaviour. Never guess intent. Name unknowns and missing
-  or conflicting evidence. Users decide scope changes.
-  For cross-project designs or conventions, current forms show what each does.
-  Seek the simplest form serving shared needs. Pilots test it, never its fit
-  to old forms. Keep user requirements and binding contracts. Experimental
-  and pre-release projects may break and rebuild. State feature loss as a
-  trade-off, never an automatic veto.
+- In assessments and reviews, distinguish tree-verified current capability from
+  recorded intended direction. Before characterising intended scope, read the relevant
+  goals, authority and task/source records. Code establishes current behaviour, not
+  eventual scope: preserve the recorded goal and any limit's provisional meaning
+  beside what works today. When intent is missing or records conflict, state what is
+  unknown and which evidence is missing or conflicting; neither invent intent nor
+  replace it with implemented behaviour. A proposed change to intended scope remains
+  a human decision.
+  When proposing a design or convention that several projects will adopt, read
+  each project's current form (format, declaration, layout) as evidence of what
+  it does, never as an acceptance test or pilot criterion. Seek the simplest form
+  that serves the needs they share; a pilot tests that form. Recorded user
+  requirements and binding contracts still bind. In experimental and pre-release
+  projects, adoption may break and rebuild the current form; state lost
+  functionality as a trade-off, never a veto.
 - A turn that ends with work still owed reports the observed status, not what the turn
   ending implies: which work has stopped and why, what is still running (a background
   check, a dispatched child) and who owns the next step — never "is underway" for work
@@ -263,14 +269,6 @@ trigger: always_on
   request time) and recording the question `id` when available (and `context.taskId`
   on the question when known). Non-request handoffs (`session`, `dependency`,
   `environment`, `quiet`) need no linked decision.
-- When a park or step waits on another task, record the prerequisite with
-  `tasks dep <waiting-task> --on <awaited-task>`. See the tasks skill's
-  "Record gates as prerequisites" section. Next-step prose and `related` links
-  cannot carry the wait. If the tracker refuses the edge as a cycle, split or
-  narrow the dependency before parking so only the step that needs the
-  prerequisite waits, such as the first live change. If you find an existing
-  circular wait, narrow the dependency in records you hold or ask the user to
-  resolve it. A note for a later agent leaves the cycle in place.
 - A skill's scripted question or stop (an integration menu, a "surface residual
   findings" step) is a bounded decision under this rule unless it falls in the stop
   list above; this rule outranks the skill's "exactly as written".

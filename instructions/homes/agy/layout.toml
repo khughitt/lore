@@ -41,7 +41,6 @@ rules = [
     "rule:c165eee5aa0a4b819061b34386c78c23",  # decisions: Recover recorded intent before designs, continuations and questions
     "rule:96e7765f238045f4af07742ea0783816",  # decisions: Separate current capability from intended scope
     "rule:4fd096e0dfb040c7b5f77277569bbabd",  # decisions: Report stopped work and next ownership
-    "rule:6883dfc38858408a81e638f94cb6441a",  # decisions: Record task waits and resolve cycles
     "rule:717a50b29e794e72b327bf60820479bf",  # decisions: Scripted stops versus human gates
     "rule:5a5808d0572f49e49afe103d7569231e",  # decisions: Local integration and external actions
     "rule:1f7b9a1a3dcf42288e0ab04721500766",  # decisions: Check for open merge holds before landing on local main
@@ -72,6 +71,9 @@ name = "11-processes"
 trigger = "model_decision"
 description = "Read before writing or running a runbook, handing work to another harness, starting a background, detached, long-running or persistent process, a run over a few minutes, or anything on the live desktop, and before tasks done or park."
 fragments = ["processes"]
+rules = [
+    "rule:6883dfc38858408a81e638f94cb6441a",  # decisions: Record task waits and resolve cycles
+]
 
 [[file]]
 name = "12-live-runs-spend"

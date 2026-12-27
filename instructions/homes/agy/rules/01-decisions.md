@@ -92,14 +92,16 @@ trigger: always_on
   overrides in free text if they disagree, and a wrong default costs one correction
   while a question costs a stop. This applies to "which approach", "where should this
   land", "does this section look right", "which follow-ups to file", and "execute now".
-- Stop and ask only when the answer needs the user: an artifact they must inspect and
-  judge (a sheet, a screenshot, a rendered page), a choice of taste, scope, or priority
-  that is the user's to make (your recommendation informs it but cannot settle it, and
-  the question carries your recommendation, or the guess that stands in for one, as the
-  question rule below says), money to spend, an action outside the repository without
-  an explicit applicable grant, a live operation that has failed twice with no
-  established cause (the next rule), or a turn that has run past its range (the
-  turn-pause rule below).
+- Stop and ask only when the user must judge an artifact (a sheet, screenshot
+  or rendered page), decide a matter of taste, scope or priority only they can
+  settle (give your recommendation or guess per the question rule below), or
+  authorize spending or an action outside the repository without an explicit
+  applicable grant. Also stop for two unexplained failures of a live operation
+  or a turn past its range under the rules below.
+  Free, read-only public metadata queries via API or CLI are ordinary tool use
+  and need no user grant by default. User limits and the rule on two unexplained
+  failures still apply. This changes nothing for data downloads, external writes,
+  spend or gated or controlled access.
   An explicit task grant, recorded in an accepted `tasks` approval decision
   (`decisions[]` with `state == "resolved"` and `resolution.data.outcome == "accept"`,
   never declined or withdrawn) or a task note quoting the user's words and session,
@@ -111,6 +113,12 @@ trigger: always_on
   does; reopening does not revive it. General “proceed” or plan approval alone grants no
   external authority. Check all outgoing commits for unrelated or unreviewed changes;
   separate those changes or seek new authority.
+  Before asking, recover existing grants and use available evidence. Gather
+  related facts only the user can supply in one inventory question, separate
+  from permission. Before asking again, check the remaining allowance and
+  name the exact missing authority or decision. On a decline or hold, stop
+  the affected work, record the answer and retire superseded prompts.
+  Do not issue a replacement request unless the user reopens the matter.
   In experimental and pre-release work, a scope or priority choice is the user's, and
   a change to an approved artifact material, only when it would change the recorded
   goal, scope, a Binding bound, required evidence, authority or risk; supported work
@@ -119,6 +127,13 @@ trigger: always_on
   within those is a bounded decision, recorded as a ruling, even where it departs
   from an unlabelled step an agent wrote; protective limits, adopted Binding stops, a
   live operation that has failed twice and the gates listed here still stop.
+  When resolving a review finding, compare the proposed fix with the user's
+  opening request, any section they approved during brainstorming playback
+  and their later explicit decisions; where these conflict, the latest governs.
+  If the fix would reverse or narrow any of them, say what would change and why.
+  Get the user's decision on that change before applying the fix, even
+  before spec approval and on pair tasks. General approval of a revision
+  does not settle a change left unstated.
 - For unattended host work, follow the tasks skill to park a `quiet-job.v1`
   declaration. Run `quiet-window check <task>` and resolve failed or unknown
   checks. Only the operator runs `quiet-window open --until HH:MM` in a
@@ -164,7 +179,15 @@ trigger: always_on
   playback asking what is wrong or missing) carries no options; a guess they can
   correct stands in for the recommendation. That playback is not a "does this section
   look right" decision: what they want is theirs to say.
-- Before drafting or resuming a design or spec/plan amendment, even when no question
+- When the user says to take a parent task, continue it. Look for open
+  children or declared pieces, unfinished plan stages or a multi-stage body,
+  regardless of task size. Summarize where the parent stands. Unless the user
+  asks for the whole, choose one bounded piece (the next ready child or
+  declared piece, or the next available stage). Name it, say why and proceed
+  without asking for confirmation. Work only on that piece this session.
+  If no piece can proceed, report what blocks progress. Existing approval
+  and safety gates still apply.
+  Before drafting or resuming a design or spec/plan amendment, even when no question
   is planned, and before asking the user what work should achieve or why
   (brainstorming's opening questions, playback or builder check), establish the
   latest human goal and limits. Work the user describes in this session starts with
@@ -207,6 +230,13 @@ trigger: always_on
   unknown and which evidence is missing or conflicting; neither invent intent nor
   replace it with implemented behaviour. A proposed change to intended scope remains
   a human decision.
+  When proposing a design or convention that several projects will adopt, read
+  each project's current form (format, declaration, layout) as evidence of what
+  it does, never as an acceptance test or pilot criterion. Seek the simplest form
+  that serves the needs they share; a pilot tests that form. Recorded user
+  requirements and binding contracts still bind. In experimental and pre-release
+  projects, adoption may break and rebuild the current form; state lost
+  functionality as a trade-off, never a veto.
 - A turn that ends with work still owed reports the observed status, not what the turn
   ending implies: which work has stopped and why, what is still running (a background
   check, a dispatched child) and who owns the next step — never "is underway" for work
@@ -239,14 +269,6 @@ trigger: always_on
   request time) and recording the question `id` when available (and `context.taskId`
   on the question when known). Non-request handoffs (`session`, `dependency`,
   `environment`, `quiet`) need no linked decision.
-- When a park or step waits on another task, record the prerequisite with
-  `tasks dep <waiting-task> --on <awaited-task>`. See the tasks skill's
-  "Record gates as prerequisites" section. Next-step prose and `related` links
-  cannot carry the wait. If the tracker refuses the edge as a cycle, split or
-  narrow the dependency before parking so only the step that needs the
-  prerequisite waits, such as the first live change. If you find an existing
-  circular wait, narrow the dependency in records you hold or ask the user to
-  resolve it. A note for a later agent leaves the cycle in place.
 - A skill's scripted question or stop (an integration menu, a "surface residual
   findings" step) is a bounded decision under this rule unless it falls in the stop
   list above; this rule outranks the skill's "exactly as written".

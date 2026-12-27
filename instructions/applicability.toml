@@ -210,7 +210,7 @@ any = [
   { governs = ["task-records"] },
 ]
 note = "Messages to the user, and what goes in task notes and linked records instead; the second alternative keeps it for an unread actor that writes task records."
-rule_sha256 = "6a4f165bf831d9a52aa03b8663845df7959b330092f81427a4a0aa5a154fdd2f"
+rule_sha256 = "527e63e57fb27a083ad415159359cde402df6769b0e5196265b8c2fbfadb2f59"
 
 [rule.19c566200a204b339abf808f84984c7d]  # Retain rulings and integration state
 reviewed = "d0cc24b15fb2d42061f785f945e2438dfcbde8d179c45c6d519169156af5727f"

@@ -26,6 +26,12 @@
       "locator": null,
       "sha256": "976f5aadadd8c1edf9a4a60fc0710254690b2dccfa622ee6e6fb26ccdc1cf062",
       "text": "- Carry what the user wants or permits forward by exact quote with its source, and label\n  a paraphrase or an interpretation as yours. A later instruction supersedes an earlier\n  one only as far as it contradicts or explicitly replaces it. Approval adopts an\n  artifact and grants only what its own words grant. A ceiling such as a provider quota\n  says what can be consumed, never what the user authorized.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "68bf473f0480802bcb366099672a9332b66acb73def79b1e44752d3b0d277d92",
+      "text": "- Quote the user's intent and grants exactly with sources. Label paraphrases\n  and interpretations as yours. Later instructions supersede only what they\n  contradict or explicitly replace. Approval adopts the artifact and grants\n  only what the approval states. A quota or other ceiling limits use but grants nothing.\n  Task origin `user` identifies who asked for the work. It cannot establish\n  who wrote each line. Without a sourced user quote, a constraint's basis in\n  user intent is unknown. Attribute it to the record alone until traced to\n  the user's words (scope skill, \"Find the originating ask\"). Before it limits\n  new work, trace it or treat it as an agent's call.\n  A limit tied to one change or release ends there. Extending it requires\n  a new basis.\n"
     }
   ],
   "schema": 1,

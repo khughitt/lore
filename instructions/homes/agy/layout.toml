@@ -41,7 +41,6 @@ rules = [
     "rule:c165eee5aa0a4b819061b34386c78c23",  # decisions: Recover recorded intent before designs, continuations and questions
     "rule:96e7765f238045f4af07742ea0783816",  # decisions: Separate current capability from intended scope
     "rule:4fd096e0dfb040c7b5f77277569bbabd",  # decisions: Report stopped work and next ownership
-    "rule:6883dfc38858408a81e638f94cb6441a",  # decisions: Record task waits and resolve cycles
     "rule:717a50b29e794e72b327bf60820479bf",  # decisions: Scripted stops versus human gates
     "rule:5a5808d0572f49e49afe103d7569231e",  # decisions: Local integration and external actions
     "rule:1f7b9a1a3dcf42288e0ab04721500766",  # decisions: Check for open merge holds before landing on local main
@@ -70,13 +69,16 @@ rules = [
 [[file]]
 name = "11-processes"
 trigger = "model_decision"
-description = "Read before starting a background, detached, long-running or persistent process, a run over a few minutes, or anything on the live desktop; and before tasks done or park."
+description = "Read before writing or running a runbook, handing work to another harness, starting a background, detached, long-running or persistent process, a run over a few minutes, or anything on the live desktop, and before tasks done or park."
 fragments = ["processes"]
+rules = [
+    "rule:6883dfc38858408a81e638f94cb6441a",  # decisions: Record task waits and resolve cycles
+]
 
 [[file]]
 name = "12-live-runs-spend"
 trigger = "model_decision"
-description = "Read before asking for or running a live, host, external, quiet-window or metered (paid) operation, and before retrying one that failed."
+description = "Read before planning, requesting or using approval for isolated test runs, before asking for or running a live, host, external, quiet-window or metered (paid) operation, and before retrying one that failed."
 rules = [
     "rule:656c6752932246e7a7089a214e7f98f6",  # decisions: Retry allowance for foreseeable run failures
     "rule:e6d33b7f0a9f4c52a5f34f745ea2dc19",  # decisions: Ask once for a prepared external or host sequence
@@ -97,7 +99,7 @@ rules = [
 [[file]]
 name = "14-reviews"
 trigger = "model_decision"
-description = "Read before requesting, running, recording or acting on a review of a spec, plan or implementation, before pairing with another session, and before merging a reviewed branch."
+description = "Read before interpreting relayed agent messages, before requesting, running, recording or acting on a review of a spec, plan or implementation, before pairing with another session, and before merging a reviewed branch."
 fragments = ["outcome-notes"]
 rules = [
     "rule:f261417fd1e34bf596f041a7437bf023",  # decisions: Pair tasks: peer acceptance and escalation setting

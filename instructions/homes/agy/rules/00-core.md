@@ -94,7 +94,10 @@ this repository's own instructions, then the user in the session.
   and rejected alternatives (for example: "Approve activating the revised review
   policy? I recommend it because it removes redundant reviews. [Change summary](…).");
   for an amendment, state the change and its consequences, with the full document
-  linked. Work with no task record (a read-only answer, an ad hoc fix) keeps in the
+  linked. If a decision request or design question omits or rules out an option
+  the user named, name it in the question itself and explain why in one clause.
+  If a yes would also drop that option, make that part of what you ask the user
+  to approve. Work with no task record (a read-only answer, an ad hoc fix) keeps in the
   message what these or any other rules send to the task record, after what the user
   needs first; the note lines under Task notes for outcome measures need a task and
   are skipped without one. Before shortening, check that no condition, reason or
@@ -169,23 +172,28 @@ it this way:
   someone recorded as so) and `inferred` (what a named method derives). Both can apply
   at once: the user's message "push this revision" is observed evidence of
   authorization, and your later note that they approved the push is a claim about it.
-- Carry what the user wants or permits forward by exact quote with its source, and label
-  a paraphrase or an interpretation as yours. A later instruction supersedes an earlier
-  one only as far as it contradicts or explicitly replaces it. Approval adopts an
-  artifact and grants only what its own words grant. A ceiling such as a provider quota
-  says what can be consumed, never what the user authorized.
+- Quote the user's intent and grants exactly with sources. Label paraphrases
+  and interpretations as yours. Later instructions supersede only what they
+  contradict or explicitly replace. Approval adopts the artifact and grants
+  only what the approval states. A quota or other ceiling limits use but grants nothing.
+  Task origin `user` identifies who asked for the work. It cannot establish
+  who wrote each line. Without a sourced user quote, a constraint's basis in
+  user intent is unknown. Attribute it to the record alone until traced to
+  the user's words (scope skill, "Find the originating ask"). Before it limits
+  new work, trace it or treat it as an agent's call.
+  A limit tied to one change or release ends there. Extending it requires
+  a new basis.
 - When you report or combine figures, state the scope, units and basis wherever a reader
   could mistake them: what was counted, over what, and how you know. This names what
   the other rules here already require; it adds no gate, checkpoint or stop.
-- Each constraint, non-goal or settled fact written into a brief, design, plan or scope
-  block marked established ("do not re-derive") names its basis: the user's words with
-  their source (what they `intended` or `authorized`), a recorded ruling naming who made
-  it, or the author's own call, labelled as an agent's. An agent's ruling, and an agent's
-  recommendation that the user asked to have recorded, stay the agent's call, with that
-  ruling or request as the source, until the user adopts it in their own words. A spec or
-  plan review flags each binding constraint that neither traces to the user's words nor
-  is marked as an agent's call. Approval adopts the artifact without making its agent
-  calls the user's requirements: a later session may question one as an agent's call,
-  taking any change to the approved artifact back as the approval rules require. A
-  revision gives bases to the constraints it writes or changes; this rule rewrites no
-  existing document.
+- In a brief, design, plan, established scope block ("do not re-derive") or
+  task body at filing or scoping (including `Why`, `Done` and research `Bound`),
+  give each new or changed constraint, non-goal or settled fact a basis.
+  Cite the user's words and source (`intended` or `authorized`), cite a ruling
+  and who made it, or label your own call as an agent's, including any scope
+  or authority limit. An agent's ruling or recommendation, even one the user
+  asks to record, stays the agent's until the user adopts it in their own
+  words. Cite the ruling or request. Spec and plan reviews flag each binding
+  constraint neither traced to the user's words nor marked as an agent's call.
+  Approval leaves agent calls open to question without making them user
+  requirements. Follow approval rules for changes.

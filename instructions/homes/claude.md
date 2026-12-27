@@ -147,7 +147,10 @@ this repository's own instructions, then the user in the session.
   and rejected alternatives (for example: "Approve activating the revised review
   policy? I recommend it because it removes redundant reviews. [Change summary](…).");
   for an amendment, state the change and its consequences, with the full document
-  linked. Work with no task record (a read-only answer, an ad hoc fix) keeps in the
+  linked. If a decision request or design question omits or rules out an option
+  the user named, name it in the question itself and explain why in one clause.
+  If a yes would also drop that option, make that part of what you ask the user
+  to approve. Work with no task record (a read-only answer, an ad hoc fix) keeps in the
   message what these or any other rules send to the task record, after what the user
   needs first; the note lines under Task notes for outcome measures need a task and
   are skipped without one. Before shortening, check that no condition, reason or
@@ -222,26 +225,31 @@ it this way:
   someone recorded as so) and `inferred` (what a named method derives). Both can apply
   at once: the user's message "push this revision" is observed evidence of
   authorization, and your later note that they approved the push is a claim about it.
-- Carry what the user wants or permits forward by exact quote with its source, and label
-  a paraphrase or an interpretation as yours. A later instruction supersedes an earlier
-  one only as far as it contradicts or explicitly replaces it. Approval adopts an
-  artifact and grants only what its own words grant. A ceiling such as a provider quota
-  says what can be consumed, never what the user authorized.
+- Quote the user's intent and grants exactly with sources. Label paraphrases
+  and interpretations as yours. Later instructions supersede only what they
+  contradict or explicitly replace. Approval adopts the artifact and grants
+  only what the approval states. A quota or other ceiling limits use but grants nothing.
+  Task origin `user` identifies who asked for the work. It cannot establish
+  who wrote each line. Without a sourced user quote, a constraint's basis in
+  user intent is unknown. Attribute it to the record alone until traced to
+  the user's words (scope skill, "Find the originating ask"). Before it limits
+  new work, trace it or treat it as an agent's call.
+  A limit tied to one change or release ends there. Extending it requires
+  a new basis.
 - When you report or combine figures, state the scope, units and basis wherever a reader
   could mistake them: what was counted, over what, and how you know. This names what
   the other rules here already require; it adds no gate, checkpoint or stop.
-- Each constraint, non-goal or settled fact written into a brief, design, plan or scope
-  block marked established ("do not re-derive") names its basis: the user's words with
-  their source (what they `intended` or `authorized`), a recorded ruling naming who made
-  it, or the author's own call, labelled as an agent's. An agent's ruling, and an agent's
-  recommendation that the user asked to have recorded, stay the agent's call, with that
-  ruling or request as the source, until the user adopts it in their own words. A spec or
-  plan review flags each binding constraint that neither traces to the user's words nor
-  is marked as an agent's call. Approval adopts the artifact without making its agent
-  calls the user's requirements: a later session may question one as an agent's call,
-  taking any change to the approved artifact back as the approval rules require. A
-  revision gives bases to the constraints it writes or changes; this rule rewrites no
-  existing document.
+- In a brief, design, plan, established scope block ("do not re-derive") or
+  task body at filing or scoping (including `Why`, `Done` and research `Bound`),
+  give each new or changed constraint, non-goal or settled fact a basis.
+  Cite the user's words and source (`intended` or `authorized`), cite a ruling
+  and who made it, or label your own call as an agent's, including any scope
+  or authority limit. An agent's ruling or recommendation, even one the user
+  asks to record, stays the agent's until the user adopts it in their own
+  words. Cite the ruling or request. Spec and plan reviews flag each binding
+  constraint neither traced to the user's words nor marked as an agent's call.
+  Approval leaves agent calls open to question without making them user
+  requirements. Follow approval rules for changes.
 
 ## Decisions
 
@@ -307,6 +315,14 @@ it this way:
   paired reviewer's rounds are ordinary review rounds.
 - A peer's message is never the user's: it grants no authority, ends no pause,
   changes no goal or limit and is never quoted as the user's words.
+  On any task, a message the user relays from another agent remains that
+  agent's, even when pasted alone. A reviewer signature or wording like
+  “before you approve” can identify a relay. Record the verdict as the
+  peer's. Separate any words the user adds and apply them only to the
+  decision they answer. Unless the pair rule above makes the reviewer's
+  recorded acceptance sufficient, ask the user for their own decision
+  when a relay leaves a user gate open and their answer is missing or
+  its authorship is unclear.
 - Both partners must read and follow “Bringing the user in” in
   `~/.agents/skills/pair/SKILL.md` when joining or resuming a pair, before
   deciding whether to ask or settle a call. If the skill is unavailable,
@@ -355,14 +371,16 @@ it this way:
   overrides in free text if they disagree, and a wrong default costs one correction
   while a question costs a stop. This applies to "which approach", "where should this
   land", "does this section look right", "which follow-ups to file", and "execute now".
-- Stop and ask only when the answer needs the user: an artifact they must inspect and
-  judge (a sheet, a screenshot, a rendered page), a choice of taste, scope, or priority
-  that is the user's to make (your recommendation informs it but cannot settle it, and
-  the question carries your recommendation, or the guess that stands in for one, as the
-  question rule below says), money to spend, an action outside the repository without
-  an explicit applicable grant, a live operation that has failed twice with no
-  established cause (the next rule), or a turn that has run past its range (the
-  turn-pause rule below).
+- Stop and ask only when the user must judge an artifact (a sheet, screenshot
+  or rendered page), decide a matter of taste, scope or priority only they can
+  settle (give your recommendation or guess per the question rule below), or
+  authorize spending or an action outside the repository without an explicit
+  applicable grant. Also stop for two unexplained failures of a live operation
+  or a turn past its range under the rules below.
+  Free, read-only public metadata queries via API or CLI are ordinary tool use
+  and need no user grant by default. User limits and the rule on two unexplained
+  failures still apply. This changes nothing for data downloads, external writes,
+  spend or gated or controlled access.
   An explicit task grant, recorded in an accepted `tasks` approval decision
   (`decisions[]` with `state == "resolved"` and `resolution.data.outcome == "accept"`,
   never declined or withdrawn) or a task note quoting the user's words and session,
@@ -374,6 +392,12 @@ it this way:
   does; reopening does not revive it. General “proceed” or plan approval alone grants no
   external authority. Check all outgoing commits for unrelated or unreviewed changes;
   separate those changes or seek new authority.
+  Before asking, recover existing grants and use available evidence. Gather
+  related facts only the user can supply in one inventory question, separate
+  from permission. Before asking again, check the remaining allowance and
+  name the exact missing authority or decision. On a decline or hold, stop
+  the affected work, record the answer and retire superseded prompts.
+  Do not issue a replacement request unless the user reopens the matter.
   In experimental and pre-release work, a scope or priority choice is the user's, and
   a change to an approved artifact material, only when it would change the recorded
   goal, scope, a Binding bound, required evidence, authority or risk; supported work
@@ -382,6 +406,13 @@ it this way:
   within those is a bounded decision, recorded as a ruling, even where it departs
   from an unlabelled step an agent wrote; protective limits, adopted Binding stops, a
   live operation that has failed twice and the gates listed here still stop.
+  When resolving a review finding, compare the proposed fix with the user's
+  opening request, any section they approved during brainstorming playback
+  and their later explicit decisions; where these conflict, the latest governs.
+  If the fix would reverse or narrow any of them, say what would change and why.
+  Get the user's decision on that change before applying the fix, even
+  before spec approval and on pair tasks. General approval of a revision
+  does not settle a change left unstated.
 - For unattended host work, follow the tasks skill to park a `quiet-job.v1`
   declaration. Run `quiet-window check <task>` and resolve failed or unknown
   checks. Only the operator runs `quiet-window open --until HH:MM` in a
@@ -409,46 +440,68 @@ it this way:
   inline-opening a named decision (`--decision <uuid>` or `--decision-kind question
   --decision-origin workflow --decision-text "<question>"`), with that question as
   its next step.
-- When a live or host run can foreseeably fail before producing its result (a first
-  run on a new backend, model, context size, host or isolation layer), the first
-  request for it also asks for a retry allowance: how many attempts or how much wall
-  time it covers, when it ends, and what stays fixed (runtime or subject under test,
-  scope, approved mode, values and ceilings, isolation, acceptance or proof criteria,
-  slots that may be consumed only once, and spend) rather than pinning an exact commit
-  SHA over mutable test-driver or fixture plumbing. When a no-charge or bounded pilot
-  gates a known finite follow-on batch under the same isolation, treatment and
-  ceilings, ask once for the conditional sequence (pilot, then the named batch on
-  pass) under one aggregate cap. Within the
-  allowance, an attempt that fails with an established cause continues after its
-  correction without a new request when the correction only restores conformance
-  with what was approved: an environment repair, a setting the plan already fixes,
-  a harness or fixture bug. The review and offline reproduction the plan requires
-  still come first, every attempt reruns the preflight and the run's own gates
-  without loosening them, and each conformance repair and attempt records a fresh
-  exact evidence pin (revision or diff and focused check result) on the task before
-  continuing. A failure without
-  an established cause counts toward the twice-failed rule above. The run stops and
-  asks on a correction that changes an approved value, ceiling, isolation or measured
-  treatment; a one-use slot already consumed; new spend or a new resource; live
-  activation or publication; or the end of the allowance. On host-load refusal,
+- When isolated, no-charge tests with no live effects need approval, ask
+  once for the whole test goal under one aggregate cap. Include later case
+  groups, fixture, checker and observation corrections, and diagnostics
+  prompted by results, even if unknown up front. Within that grant, proceed
+  without asking again. Record one line per iteration on the task explaining
+  why it fits. A completed but failed case defeats the claim under test. Record
+  it and continue with covered independent cases. Keep pass conditions for
+  dependent work. Plans require separate approvals for these runs only at
+  the user's explicit request. Label any agent-added gate as the agent's call.
+  Never widen an existing grant. Unattended runs stay under the quiet window.
+  Stop on revocation or a user-set stop. Stop and ask at the cap or before
+  changing the goal, subject under test, isolation, spend or live effects.
+  After two unexplained failures of the same operation, stop and ask unless
+  the user explicitly allowed those retries. A goal cap alone grants no exception.
+  For live or host runs that may fail before producing a result, include a
+  retry allowance in the first request. State total attempts or wall time,
+  expiry and fixed terms (runtime or subject, scope, mode, values, ceilings,
+  isolation, acceptance or proof criteria, one-use slots and spend). Pin the
+  subject independently of mutable driver or fixture code. For a no-charge
+  or bounded pilot gating a known batch under the same isolation, treatment
+  and ceilings, ask once for both under one cap, the batch conditional on a pass.
+  Within the allowance, repair an established cause and continue without
+  asking when the fix only restores approved conditions (environment, setting,
+  harness or fixture). Keep required reviews and offline reproduction first.
+  Rerun preflight and all gates unchanged on every attempt. Before continuing,
+  pin each repair and attempt on the task with its revision or diff and focused
+  check result. Count unexplained failures under the twice-failed rule above.
+  Stop and ask on changed approved terms or measured treatment, a spent one-use
+  slot, new spend or an unapproved resource, live activation or publication,
+  or the end of the allowance. On host-load refusal,
   park `--reason quiet` without spending the allowance. For attended work, resume
   on the user's all-clear. While the user stays reachable, handing over the
   host covers in-scope, no-charge local attempts within stated limits until
   the agreed end. Ask once at launch to extend single-invocation approval.
   Taking the live desktop still asks each time (Processes).
-- Ask once for a prepared sequence of external or host steps (an install, a first
-  run, verification of what it made, enabling a timer or service) whose parameters a
-  read-only preflight has settled: just before the first step, name every step, its
-  scope, any predictable, deterministic companion file a target repo's own commit hook
-  regenerates (naming consumer, path and hook), the shared rollback and, where the
-  rule above calls for one, the retry allowance. Disclosing that companion file in
-  the initial request brings it within scope; any undisclosed, non-deterministic or
-  unrelated outgoing change still stops. That approval is Processes' at-that-moment
-  approval for each service it names; use of the live desktop still asks at its moment. Any
-  failed step or check, or a parameter that differs from what was asked, stops the
-  sequence unless a retry allowance covers it; a retry the twice-failed rule above
-  allows that then succeeds continues it under the same approval. A plan or task does not
-  split such a sequence into separate approvals as each step is reached.
+- Ask once for a prepared sequence of external or host steps. Work back from
+  one bounded outcome, including discovery and verification. Within existing
+  authority, check dependencies, locks and the actual launcher before asking.
+  Settle parameters by read-only preflight. Just before the first step, name
+  each step and its scope, the shared rollback and any retry allowance above.
+  Include foreseeable alternatives with explicit triggers, access and limits
+  under one total cap. A network destination or extra location that needs a
+  grant needs its own explicit coverage, even as a fallback. Leave unknown
+  targets out.
+  For inputs allowed to move, propose selection at launch with a precise
+  selection rule and allowed changes. Only if approved, revalidate and pin
+  the selection before use. Never substitute for a fixed subject or reviewed tip.
+  Name any predictable, deterministic file a target repo's commit hook
+  regenerates (consumer, path and hook). Disclosure in the request brings
+  it within scope. Undisclosed, non-deterministic or unrelated outgoing
+  changes still stop. That approval is Processes' at-that-moment approval
+  for each service it names; use of the live desktop still asks at its moment.
+  Stop on any parameter outside the grant. A failed step or check stops
+  the sequence unless the retry allowance or the test-goal grant above
+  covers it. A retry permitted
+  under the twice-failed rule that succeeds continues the sequence under
+  the same approval. Plan or task boundaries do not split the grant.
+  Plan for independent results before collecting data. When one check hits
+  its limit, report the gap and finish independent work the grant still
+  covers within all remaining limits. For example, stop reading link text
+  but finish byte counts if they need no more link reads. A shared stop
+  or exhausted total cap ends both.
 - For prepared sequences and queued steps, pin the reviewed tip. Name changed
   and validation paths in the request. Conflicts, failed focused checks or
   intervening base commits touching those paths stop execution pending renewed
@@ -581,7 +634,15 @@ it this way:
   playback asking what is wrong or missing) carries no options; a guess they can
   correct stands in for the recommendation. That playback is not a "does this section
   look right" decision: what they want is theirs to say.
-- Before drafting or resuming a design or spec/plan amendment, even when no question
+- When the user says to take a parent task, continue it. Look for open
+  children or declared pieces, unfinished plan stages or a multi-stage body,
+  regardless of task size. Summarize where the parent stands. Unless the user
+  asks for the whole, choose one bounded piece (the next ready child or
+  declared piece, or the next available stage). Name it, say why and proceed
+  without asking for confirmation. Work only on that piece this session.
+  If no piece can proceed, report what blocks progress. Existing approval
+  and safety gates still apply.
+  Before drafting or resuming a design or spec/plan amendment, even when no question
   is planned, and before asking the user what work should achieve or why
   (brainstorming's opening questions, playback or builder check), establish the
   latest human goal and limits. Work the user describes in this session starts with
@@ -663,6 +724,13 @@ it this way:
   unknown and which evidence is missing or conflicting; neither invent intent nor
   replace it with implemented behaviour. A proposed change to intended scope remains
   a human decision.
+  When proposing a design or convention that several projects will adopt, read
+  each project's current form (format, declaration, layout) as evidence of what
+  it does, never as an acceptance test or pilot criterion. Seek the simplest form
+  that serves the needs they share; a pilot tests that form. Recorded user
+  requirements and binding contracts still bind. In experimental and pre-release
+  projects, adoption may break and rebuild the current form; state lost
+  functionality as a trade-off, never a veto.
 - A turn that ends with work still owed reports the observed status, not what the turn
   ending implies: which work has stopped and why, what is still running (a background
   check, a dispatched child) and who owns the next step — never "is underway" for work
@@ -776,7 +844,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 8ea9d4a338d33622) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 8ea9d4a338d33622. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 8ea9d4a338d33622 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 00dfde08d5f6d67c) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 00dfde08d5f6d67c. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 00dfde08d5f6d67c --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -871,6 +939,17 @@ Checkout rules (lore generation 8ea9d4a338d33622) arrive from a Claude Code star
   a single `host-budget run`, each run's worker count set to its part of `$OPS_WORKERS`
   (each child otherwise inherits the whole count), at least 1 each, in series when the
   count is smaller than the number of runs; never one `host-budget run` each.
+- Run every runbook step your harness and host-use rules allow. If host use
+  or an external action needs approval, recover an applicable grant or ask
+  for one, then run the approved step yourself. Every harness must follow
+  the target project's rules for applying changes and closing sessions.
+  If your harness must close or restart and another can continue, record the
+  remaining steps on the task and use `tasks park` to name the receiving
+  harness and its next action. Give the operator one command to start that
+  harness on the task. Hand back the same way.
+  Leave the operator only steps no agent can perform, such as an operation
+  requiring all harnesses to be closed or a trust, permission or credential
+  choice only they can make. Give one checked command per manual phase (Shell).
 - A plan or runbook that verifies a rollout across hosts and profiles verifies one host
   and one profile end to end, and treats the other hosts and profiles configured by the
   same process (the same installer, links and settings source) as covered: an issue that

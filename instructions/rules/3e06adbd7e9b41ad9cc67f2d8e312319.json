@@ -1,0 +1,57 @@
+{
+  "assessments": [],
+  "events": [],
+  "id": "rule:3e06adbd7e9b41ad9cc67f2d8e312319",
+  "impact": {
+    "categories": [],
+    "reason": "Classification not yet reviewed.",
+    "tier": "unknown"
+  },
+  "incidents": [],
+  "purpose": {
+    "basis": "inferred",
+    "sources": [
+      "proposal"
+    ],
+    "text": "Minimize manual commands during a rollout while preserving approvals and target restrictions across harness changes."
+  },
+  "relations": [],
+  "revisions": [
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "df5f9017d3ebaa72fcf045d1000d5900f3233c7a3241eead4d634795ce1220f2",
+      "text": "- Run every runbook step your harness and host-use rules allow. If host use\n  or an external action needs approval, recover an applicable grant or ask\n  for one, then run the approved step yourself. Every harness must follow\n  the target project's rules for applying changes and closing sessions.\n  If your harness must close or restart and another can continue, record the\n  remaining steps on the task and use `tasks park` to name the receiving\n  harness and its next action. Give the operator one command to start that\n  harness on the task. Hand back the same way.\n  Leave the operator only steps no agent can perform, such as an operation\n  requiring all harnesses to be closed or a trust, permission or credential\n  choice only they can make. Give one checked command per manual phase (Shell).\n"
+    }
+  ],
+  "schema": 1,
+  "searches": [],
+  "sources": [
+    {
+      "access": "available",
+      "id": "proposal",
+      "inspected_at": "2026-12-27T18:58:41.416687+00:00",
+      "locator": {
+        "kind": "git",
+        "owner": "lore:records",
+        "path": "tasks/lore-881f7a.md",
+        "reference": "Scoped proposal under Done and the earlier request recorded in the origin note. No approval of this wording.",
+        "revision": "92c699d76eb8aaa647cb0ceb67faf893a9fb2c80"
+      },
+      "preservation": {
+        "kind": "git",
+        "owner": "lore:records",
+        "path": "tasks/lore-881f7a.md",
+        "reference": "Scoped proposal under Done and the earlier request recorded in the origin note. No approval of this wording.",
+        "revision": "92c699d76eb8aaa647cb0ceb67faf893a9fb2c80"
+      },
+      "raw_sha256": null,
+      "representation": "raw",
+      "sha256": "3729c06c64b17a1a4e38e5d7df637cb63e832646c31c719d9bbbb7b3c06a6fb9",
+      "source_time": null,
+      "transformation": null
+    }
+  ],
+  "state": "active",
+  "title": "Runbook step ownership and harness handoffs"
+}

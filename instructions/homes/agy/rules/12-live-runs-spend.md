@@ -1,51 +1,73 @@
 ---
 trigger: model_decision
-description: Read before asking for or running a live, host, external, quiet-window or metered (paid) operation, and before retrying one that failed.
+description: Read before planning, requesting or using approval for isolated test runs, before asking for or running a live, host, external, quiet-window or metered (paid) operation, and before retrying one that failed.
 ---
 ## Decisions
 
 ### Common decisions
 
-- When a live or host run can foreseeably fail before producing its result (a first
-  run on a new backend, model, context size, host or isolation layer), the first
-  request for it also asks for a retry allowance: how many attempts or how much wall
-  time it covers, when it ends, and what stays fixed (runtime or subject under test,
-  scope, approved mode, values and ceilings, isolation, acceptance or proof criteria,
-  slots that may be consumed only once, and spend) rather than pinning an exact commit
-  SHA over mutable test-driver or fixture plumbing. When a no-charge or bounded pilot
-  gates a known finite follow-on batch under the same isolation, treatment and
-  ceilings, ask once for the conditional sequence (pilot, then the named batch on
-  pass) under one aggregate cap. Within the
-  allowance, an attempt that fails with an established cause continues after its
-  correction without a new request when the correction only restores conformance
-  with what was approved: an environment repair, a setting the plan already fixes,
-  a harness or fixture bug. The review and offline reproduction the plan requires
-  still come first, every attempt reruns the preflight and the run's own gates
-  without loosening them, and each conformance repair and attempt records a fresh
-  exact evidence pin (revision or diff and focused check result) on the task before
-  continuing. A failure without
-  an established cause counts toward the twice-failed rule above. The run stops and
-  asks on a correction that changes an approved value, ceiling, isolation or measured
-  treatment; a one-use slot already consumed; new spend or a new resource; live
-  activation or publication; or the end of the allowance. On host-load refusal,
+- When isolated, no-charge tests with no live effects need approval, ask
+  once for the whole test goal under one aggregate cap. Include later case
+  groups, fixture, checker and observation corrections, and diagnostics
+  prompted by results, even if unknown up front. Within that grant, proceed
+  without asking again. Record one line per iteration on the task explaining
+  why it fits. A completed but failed case defeats the claim under test. Record
+  it and continue with covered independent cases. Keep pass conditions for
+  dependent work. Plans require separate approvals for these runs only at
+  the user's explicit request. Label any agent-added gate as the agent's call.
+  Never widen an existing grant. Unattended runs stay under the quiet window.
+  Stop on revocation or a user-set stop. Stop and ask at the cap or before
+  changing the goal, subject under test, isolation, spend or live effects.
+  After two unexplained failures of the same operation, stop and ask unless
+  the user explicitly allowed those retries. A goal cap alone grants no exception.
+  For live or host runs that may fail before producing a result, include a
+  retry allowance in the first request. State total attempts or wall time,
+  expiry and fixed terms (runtime or subject, scope, mode, values, ceilings,
+  isolation, acceptance or proof criteria, one-use slots and spend). Pin the
+  subject independently of mutable driver or fixture code. For a no-charge
+  or bounded pilot gating a known batch under the same isolation, treatment
+  and ceilings, ask once for both under one cap, the batch conditional on a pass.
+  Within the allowance, repair an established cause and continue without
+  asking when the fix only restores approved conditions (environment, setting,
+  harness or fixture). Keep required reviews and offline reproduction first.
+  Rerun preflight and all gates unchanged on every attempt. Before continuing,
+  pin each repair and attempt on the task with its revision or diff and focused
+  check result. Count unexplained failures under the twice-failed rule above.
+  Stop and ask on changed approved terms or measured treatment, a spent one-use
+  slot, new spend or an unapproved resource, live activation or publication,
+  or the end of the allowance. On host-load refusal,
   park `--reason quiet` without spending the allowance. For attended work, resume
   on the user's all-clear. While the user stays reachable, handing over the
   host covers in-scope, no-charge local attempts within stated limits until
   the agreed end. Ask once at launch to extend single-invocation approval.
   Taking the live desktop still asks each time (Processes).
-- Ask once for a prepared sequence of external or host steps (an install, a first
-  run, verification of what it made, enabling a timer or service) whose parameters a
-  read-only preflight has settled: just before the first step, name every step, its
-  scope, any predictable, deterministic companion file a target repo's own commit hook
-  regenerates (naming consumer, path and hook), the shared rollback and, where the
-  rule above calls for one, the retry allowance. Disclosing that companion file in
-  the initial request brings it within scope; any undisclosed, non-deterministic or
-  unrelated outgoing change still stops. That approval is Processes' at-that-moment
-  approval for each service it names; use of the live desktop still asks at its moment. Any
-  failed step or check, or a parameter that differs from what was asked, stops the
-  sequence unless a retry allowance covers it; a retry the twice-failed rule above
-  allows that then succeeds continues it under the same approval. A plan or task does not
-  split such a sequence into separate approvals as each step is reached.
+- Ask once for a prepared sequence of external or host steps. Work back from
+  one bounded outcome, including discovery and verification. Within existing
+  authority, check dependencies, locks and the actual launcher before asking.
+  Settle parameters by read-only preflight. Just before the first step, name
+  each step and its scope, the shared rollback and any retry allowance above.
+  Include foreseeable alternatives with explicit triggers, access and limits
+  under one total cap. A network destination or extra location that needs a
+  grant needs its own explicit coverage, even as a fallback. Leave unknown
+  targets out.
+  For inputs allowed to move, propose selection at launch with a precise
+  selection rule and allowed changes. Only if approved, revalidate and pin
+  the selection before use. Never substitute for a fixed subject or reviewed tip.
+  Name any predictable, deterministic file a target repo's commit hook
+  regenerates (consumer, path and hook). Disclosure in the request brings
+  it within scope. Undisclosed, non-deterministic or unrelated outgoing
+  changes still stop. That approval is Processes' at-that-moment approval
+  for each service it names; use of the live desktop still asks at its moment.
+  Stop on any parameter outside the grant. A failed step or check stops
+  the sequence unless the retry allowance or the test-goal grant above
+  covers it. A retry permitted
+  under the twice-failed rule that succeeds continues the sequence under
+  the same approval. Plan or task boundaries do not split the grant.
+  Plan for independent results before collecting data. When one check hits
+  its limit, report the gap and finish independent work the grant still
+  covers within all remaining limits. For example, stop reading link text
+  but finish byte counts if they need no more link reads. A shared stop
+  or exhausted total cap ends both.
 - For prepared sequences and queued steps, pin the reviewed tip. Name changed
   and validation paths in the request. Conflicts, failed focused checks or
   intervening base commits touching those paths stop execution pending renewed

@@ -162,6 +162,13 @@
   within those is a bounded decision, recorded as a ruling, even where it departs
   from an unlabelled step an agent wrote; protective limits, adopted Binding stops, a
   live operation that has failed twice and the gates listed here still stop.
+  When resolving a review finding, compare the proposed fix with the user's
+  opening request and any section they approved during brainstorming playback.
+  Account for the user's later explicit decisions. If the fix would reverse
+  or narrow either commitment, say what would change and why it matters.
+  Get the user's decision on that change before applying the fix, even
+  before spec approval and on pair tasks. General approval of a revision
+  does not settle a change left unstated.
 <!-- rule:8d52bc64e99b42d78f4219f73c3b375c end -->
 <!-- rule:ffbb9f020f8c41818c1399a2261d2e02 begin -->
 - For unattended host work, follow the tasks skill to park a `quiet-job.v1`

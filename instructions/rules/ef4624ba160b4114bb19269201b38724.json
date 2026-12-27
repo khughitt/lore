@@ -32,6 +32,12 @@
       "locator": null,
       "sha256": "aeaca1975c5513249b301a1064c64d82d7c0aa6ee6c5d14cad21c74b6b3f1fc0",
       "text": "- Give each constraint, non-goal or settled fact a basis in a brief, design, plan,\n  scope block marked established (\"do not re-derive\") or task body at filing or\n  scoping (including `Why`, `Done` and a research task's `Bound`). Cite the user's\n  words and source (what they `intended` or `authorized`), cite a recorded ruling\n  naming who made it, or label your own call as an agent's, including any\n  scope or authority limit you add. An agent's ruling or\n  recommendation, even one the user asked to record, stays the agent's call\n  until the user adopts it in their own words. Cite the ruling or request.\n  Spec and plan reviews flag each binding constraint that neither traces to\n  the user's words nor is marked as an agent's call. Approval adopts the\n  artifact without making agent calls user requirements. Later sessions may\n  question those calls and must follow approval rules for changes. Give bases\n  only for what you write or change. No retroactive edits are required.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "0b403ce99bc254704d25e13505fe41e71fb31203a6a4da2af13b72f84ea72d87",
+      "text": "- In a brief, design, plan, established scope block (\"do not re-derive\") or\n  task body at filing or scoping (including `Why`, `Done` and research `Bound`),\n  give each new or changed constraint, non-goal or settled fact a basis.\n  Cite the user's words and source (`intended` or `authorized`), cite a ruling\n  and who made it, or label your own call as an agent's, including any scope\n  or authority limit. An agent's ruling or recommendation, even one the user\n  asks to record, stays the agent's until the user adopts it in their own\n  words. Cite the ruling or request. Spec and plan reviews flag each binding\n  constraint neither traced to the user's words nor marked as an agent's call.\n  Approval leaves agent calls open to question without making them user\n  requirements. Follow approval rules for changes.\n"
     }
   ],
   "schema": 1,

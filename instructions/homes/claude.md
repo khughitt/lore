@@ -706,14 +706,15 @@ it this way:
   authority. Free CI retains bounded timeouts, backoff and unexplained-failure stops;
   avoid redundant overlapping retries. Paid options stay gated. A tool that launches
   a metered experimental run remains within this rule.
-- In assessments and reviews, distinguish tree-verified current capability from
-  recorded intended direction. Before characterising intended scope, read the relevant
-  goals, authority and task/source records. Code establishes current behaviour, not
-  eventual scope: preserve the recorded goal and any limit's provisional meaning
-  beside what works today. When intent is missing or records conflict, state what is
-  unknown and which evidence is missing or conflicting; neither invent intent nor
-  replace it with implemented behaviour. A proposed change to intended scope remains
-  a human decision.
+- In assessments and reviews, read goals, authority and task/source records
+  before stating intent. Separate recorded goals and provisional limits from
+  verified code behaviour. Never guess intent. Name unknowns and missing
+  or conflicting evidence. Users decide scope changes.
+  For cross-project designs or conventions, current forms show what each does.
+  Seek the simplest form serving shared needs. Pilots test it, never its fit
+  to old forms. Keep user requirements and binding contracts. Experimental
+  and pre-release projects may break and rebuild. State feature loss as a
+  trade-off, never an automatic veto.
 - A turn that ends with work still owed reports the observed status, not what the turn
   ending implies: which work has stopped and why, what is still running (a background
   check, a dispatched child) and who owns the next step — never "is underway" for work
@@ -827,7 +828,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation a2724f0b36905bf1) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation a2724f0b36905bf1. For any other checkout, or with no matching block, run `lore context checkout-rules --generation a2724f0b36905bf1 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation d32ac295685c9690) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation d32ac295685c9690. For any other checkout, or with no matching block, run `lore context checkout-rules --generation d32ac295685c9690 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 

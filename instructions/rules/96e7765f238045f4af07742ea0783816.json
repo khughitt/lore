@@ -243,6 +243,12 @@
       "locator": null,
       "sha256": "273d9411827d975b7639050538d610fc8337b25fc63548578938c14c3fdcfcbb",
       "text": "- In assessments and reviews, distinguish tree-verified current capability from\n  recorded intended direction. Before characterising intended scope, read the relevant\n  goals, authority and task/source records. Code establishes current behaviour, not\n  eventual scope: preserve the recorded goal and any limit's provisional meaning\n  beside what works today. When intent is missing or records conflict, state what is\n  unknown and which evidence is missing or conflicting; neither invent intent nor\n  replace it with implemented behaviour. A proposed change to intended scope remains\n  a human decision.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "023208eafa8c6e721f00a33695cd712bd3003a6fe2e2dff1a9641aadd28102aa",
+      "text": "- In assessments and reviews, read goals, authority and task/source records\n  before stating intent. Separate recorded goals and provisional limits from\n  verified code behaviour. Never guess intent. Name unknowns and missing\n  or conflicting evidence. Users decide scope changes.\n  For cross-project designs or conventions, current forms show what each does.\n  Seek the simplest form serving shared needs. Pilots test it, never its fit\n  to old forms. Keep user requirements and binding contracts. Experimental\n  and pre-release projects may break and rebuild. State feature loss as a\n  trade-off, never an automatic veto.\n"
     }
   ],
   "schema": 1,

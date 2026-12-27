@@ -38,6 +38,18 @@
       "locator": null,
       "sha256": "839f94c17d163554d937537ffbec32bde84eb217f8b93f0017e568e9f58bcb7b",
       "text": "The reviewer effort trial is closed and draws no new assignments. A review of a task\nwithout an `effort: reviewer-effort-1` note needs no lookup. On any task, neither does a\nheadless cross-harness review, or a paired, human, relayed or builder review.\n\nFor a task that has the note, before dispatching an independent native model review, run\n`~/.agents/bin/review-effort <task-id> --harness H --model M` and parse its JSON. With\n`status: assigned`, set the `assigned` level through the native child setting: Codex's\n`model` and `reasoning_effort` in an isolated fork, or Claude Code Agent's `effort` on a\nnon-fork child. Any other status keeps the ordinary review policy. A nonzero exit, a\nmissing helper or invalid JSON is an error to resolve, never read as a level.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "0df9f765322b49fb4f89af33e6e763a06071f2407904522525c9e310d24a5447",
+      "text": "The reviewer effort trial is closed and draws no new assignments. A review of a task\nwithout an `effort: reviewer-effort-1` note needs no lookup. On any task, neither does a\nheadless review process of any harness, or a paired, human, relayed or\nbuilder review.\n\nFor a task that has the note, before dispatching an independent native model review, run\n`~/.agents/bin/review-effort <task-id> --harness H --model M` and parse its JSON. With\n`status: assigned`, set the `assigned` level through the native child setting: Codex's\n`model` and `reasoning_effort` in an isolated fork, or Claude Code Agent's `effort` on a\nnon-fork child. If the level cannot be set, resolve that before launching; prompt wording\ndoes not set it. Any other status keeps the ordinary review policy. A nonzero exit, a\nmissing helper or invalid JSON is an error to resolve, never read as a level.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "28603980dbe605edde35c37fcddda814928716fbdab4294067e8b1f225af3f6c",
+      "text": "The reviewer effort trial is closed and draws no new assignments. A review of a task\nwithout an `effort: reviewer-effort-1` note needs no lookup. On any task, neither does a\nheadless review process of any harness, or a paired, human, relayed or builder review.\n\nFor a task that has the note, before dispatching an independent native model review, run\n`~/.agents/bin/review-effort <task-id> --harness H --model M` and parse its JSON. With\n`status: assigned`, set the `assigned` level through the native child setting: Codex's\n`model` and `reasoning_effort` in an isolated fork, or Claude Code Agent's `effort` on a\nnon-fork child. If the level cannot be set, resolve that before launching; prompt wording\ndoes not set it. Any other status keeps the ordinary review policy. A nonzero exit, a\nmissing helper or invalid JSON is an error to resolve, never read as a level.\n"
     }
   ],
   "schema": 1,

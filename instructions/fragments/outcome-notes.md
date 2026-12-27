@@ -30,12 +30,13 @@ in this form.
   the brief. The subagent saves its JSON outside the reviewed checkout and returns the
   path and no session, and the controller records it, before acting on findings, with
   `~/.agents/bin/review record <task> <file> --fallback-for claude-code:<agentId>`, the id
-  its Agent result gives. A reviewer with a session of its own (a pair partner, a Codex
-  or agy child, a shell-launched `claude -p`) records its own round.
-  When such a reviewer could not run the command, it saves its JSON outside the reviewed
-  checkout (where the dispatch names, when it names a place) and returns the file's path,
-  its own `<harness>:<session>` and why it did not record it. The controller (or the
-  recipient when there is no controller) records that file with
+  its Agent result gives. Such a subagent gives no session, in this or any other review;
+  the controller adds its agent id. A reviewer with a session of its own (a pair partner,
+  a Codex or agy child, a shell-launched `claude -p`) records its own round.
+  When a reviewer with its own session could not run the command, it saves its JSON
+  outside the reviewed checkout (where the dispatch names, when it names a place) and
+  returns the file's path, its own `<harness>:<session>` and why it did not record it. The
+  controller (or the recipient when there is no controller) records that file with
   `~/.agents/bin/review record <task> <file> --fallback-for <harness>:<session>`,
   naming the reviewer's session, before acting on findings, and notes why.
   A controller that has a task for a review names it in the request. A review that has no
@@ -45,9 +46,10 @@ in this form.
   `CODEX_THREAD_ID`, `ANTIGRAVITY_CONVERSATION_ID`, `PI_SESSION_ID` or, outside a
   subagent, `CLAUDE_CODE_SESSION_ID`. It states a model or effort only if it already
   knows it, and otherwise says unknown. A reviewer never prints the environment, by any
-  command (`env`, a bare `printenv`, `set`, `export` or `declare`, `/proc/*/environ`) or
-  for any purpose, filtered or redacted output included, and a brief never asks it to. It
-  reads only named variables that hold no credential.
+  command or for any purpose, filtered or redacted output included, and a brief never asks
+  it to. That covers `env`, `/proc/*/environ`, and `printenv`, `set`, `export` or `declare`
+  without a variable name, whatever the options. It reads only named variables that hold no
+  credential.
   A worker handed review findings (resumed or freshly dispatched) records nothing; when a
   round is missing, it says so in its report for the controller to record. A session
   reviewing its own work records the round itself.

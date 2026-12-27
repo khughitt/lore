@@ -1134,12 +1134,13 @@ in this form.
   the brief. The subagent saves its JSON outside the reviewed checkout and returns the
   path and no session, and the controller records it, before acting on findings, with
   `~/.agents/bin/review record <task> <file> --fallback-for claude-code:<agentId>`, the id
-  its Agent result gives. A reviewer with a session of its own (a pair partner, a Codex
-  or agy child, a shell-launched `claude -p`) records its own round.
-  When such a reviewer could not run the command, it saves its JSON outside the reviewed
-  checkout (where the dispatch names, when it names a place) and returns the file's path,
-  its own `<harness>:<session>` and why it did not record it. The controller (or the
-  recipient when there is no controller) records that file with
+  its Agent result gives. Such a subagent gives no session, in this or any other review;
+  the controller adds its agent id. A reviewer with a session of its own (a pair partner,
+  a Codex or agy child, a shell-launched `claude -p`) records its own round.
+  When a reviewer with its own session could not run the command, it saves its JSON
+  outside the reviewed checkout (where the dispatch names, when it names a place) and
+  returns the file's path, its own `<harness>:<session>` and why it did not record it. The
+  controller (or the recipient when there is no controller) records that file with
   `~/.agents/bin/review record <task> <file> --fallback-for <harness>:<session>`,
   naming the reviewer's session, before acting on findings, and notes why.
   A controller that has a task for a review names it in the request. A review that has no
@@ -1149,9 +1150,10 @@ in this form.
   `CODEX_THREAD_ID`, `ANTIGRAVITY_CONVERSATION_ID`, `PI_SESSION_ID` or, outside a
   subagent, `CLAUDE_CODE_SESSION_ID`. It states a model or effort only if it already
   knows it, and otherwise says unknown. A reviewer never prints the environment, by any
-  command (`env`, a bare `printenv`, `set`, `export` or `declare`, `/proc/*/environ`) or
-  for any purpose, filtered or redacted output included, and a brief never asks it to. It
-  reads only named variables that hold no credential.
+  command or for any purpose, filtered or redacted output included, and a brief never asks
+  it to. That covers `env`, `/proc/*/environ`, and `printenv`, `set`, `export` or `declare`
+  without a variable name, whatever the options. It reads only named variables that hold no
+  credential.
   A worker handed review findings (resumed or freshly dispatched) records nothing; when a
   round is missing, it says so in its report for the controller to record. A session
   reviewing its own work records the round itself.
@@ -1199,13 +1201,14 @@ If it exits non-zero, show the user its error and do not choose flow on or off u
 
 The reviewer effort trial is closed and draws no new assignments. A review of a task
 without an `effort: reviewer-effort-1` note needs no lookup. On any task, neither does a
-headless cross-harness review, or a paired, human, relayed or builder review.
+headless review process of any harness, or a paired, human, relayed or builder review.
 
 For a task that has the note, before dispatching an independent native model review, run
 `~/.agents/bin/review-effort <task-id> --harness H --model M` and parse its JSON. With
 `status: assigned`, set the `assigned` level through the native child setting: Codex's
 `model` and `reasoning_effort` in an isolated fork, or Claude Code Agent's `effort` on a
-non-fork child. Any other status keeps the ordinary review policy. A nonzero exit, a
+non-fork child. If the level cannot be set, resolve that before launching; prompt wording
+does not set it. Any other status keeps the ordinary review policy. A nonzero exit, a
 missing helper or invalid JSON is an error to resolve, never read as a level.
 
 ### Review briefs and regime
@@ -1215,8 +1218,8 @@ the applicable safeguards and the named consumer obligations. Confirm the
 review is needed and choose the rubric before dispatching it. A cross-project
 review grades each affected part using that project's obligations.
 
-Prefer an independent reviewer from a different model family than the author's, where
-the workflow's reviewer route offers one and its launch is authorized. This preference
+Prefer an independent reviewer that runs a different model from the author's, ideally of
+another model family, where one is available and its launch is authorized. This preference
 authorizes no launch.
 
 - `rubric: early-1`. Grade a defect or a missed explicit obligation. In

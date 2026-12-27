@@ -350,12 +350,16 @@ def test_closed_effort_trial_rule():
     assert len(effort.split()) <= 150
     assert 'draws no new assignments' in effort
     assert 'without an `effort: reviewer-effort-1` note needs no lookup' in effort
-    assert 'headless cross-harness review' in effort
+    assert 'headless review process of any harness' in effort
+    assert 'before dispatching an independent native model review' in effort
+    assert '`effort` on a non-fork child' in effort
+    assert 'If the level cannot be set, resolve that before launching' in effort
     assert 'never read as a level' in effort
     briefs = delivered_rule('rule:6e47fe41e61e4fa4a39e084d05e7a8a1')
-    assert 'different model family' in briefs and 'authorizes no launch' in briefs
+    assert "different model from the author's" in briefs and 'authorizes no launch' in briefs
+    assert 'where one is available and its launch is authorized' in briefs
     pair = delivered_rule('rule:f261417fd1e34bf596f041a7437bf023')
-    artifact = (ROOT / 'instructions/AGENTS.md').read_text()
+    artifact = ' '.join((ROOT / 'instructions/AGENTS.md').read_text().split())
     for gone in ('effort draw', 'reviewer-effort arms', 'draws no reviewer', 'review-effort compute',
                  'observed identity/effort'):
         assert gone not in artifact
@@ -367,18 +371,24 @@ def test_reviewer_identity_rule():
     recording = delivered_rule('rule:96745a06cd69497b8ffe0511c66bda2f')
     fallback = delivered_rule('rule:c7937306f4db45d889f8b03b97b7424a')
     assert 'Agent-tool subagent' in recording and 'Agent-tool subagent' in fallback
+    assert 'subagent does not run the command' in fallback
+    assert 'subagent gives no session, in this or any other review' in fallback
+    assert 'or, outside a subagent, `CLAUDE_CODE_SESSION_ID`' in fallback
     assert '--fallback-for claude-code:<agentId>' in fallback
     assert '`claude -p`' in fallback
     for variable in ('CODEX_THREAD_ID', 'ANTIGRAVITY_CONVERSATION_ID', 'PI_SESSION_ID',
                      'CLAUDE_CODE_SESSION_ID'):
         assert variable in fallback
     never = fallback[fallback.index('never prints the environment'):]
-    for route in ('`env`', 'bare `printenv`', '`set`', '`export`', '`declare`', '`/proc/*/environ`'):
+    for route in ('`env`', '`printenv`', '`set`', '`export`', '`declare`', '`/proc/*/environ`'):
         assert route in never
     assert 'for any purpose' in never and 'filtered or redacted' in never
+    assert 'without a variable name, whatever the options' in never
     # A review with no task has no JSON route: the command and the schema both need a task.
     assert 'its request named no task' not in fallback
     assert 'no round is recorded' in fallback
     saved = delivered_rule('rule:046dfb8c365f454a86390b6b4167e487')
     assert 'Agent-tool subagent' in saved
     assert 'verified reviewer identity' not in saved
+    critic = ' '.join((ROOT / 'skills/curate-code/SKILL.md').read_text().split())
+    assert 'verified reviewer identity' not in critic

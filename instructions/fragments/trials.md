@@ -19,13 +19,14 @@ If it exits non-zero, show the user its error and do not choose flow on or off u
 <!-- rule:00bc708d91bf4a1b80ce498d206479e4 begin -->
 The reviewer effort trial is closed and draws no new assignments. A review of a task
 without an `effort: reviewer-effort-1` note needs no lookup. On any task, neither does a
-headless cross-harness review, or a paired, human, relayed or builder review.
+headless review process of any harness, or a paired, human, relayed or builder review.
 
 For a task that has the note, before dispatching an independent native model review, run
 `~/.agents/bin/review-effort <task-id> --harness H --model M` and parse its JSON. With
 `status: assigned`, set the `assigned` level through the native child setting: Codex's
 `model` and `reasoning_effort` in an isolated fork, or Claude Code Agent's `effort` on a
-non-fork child. Any other status keeps the ordinary review policy. A nonzero exit, a
+non-fork child. If the level cannot be set, resolve that before launching; prompt wording
+does not set it. Any other status keeps the ordinary review policy. A nonzero exit, a
 missing helper or invalid JSON is an error to resolve, never read as a level.
 <!-- rule:00bc708d91bf4a1b80ce498d206479e4 end -->
 
@@ -37,8 +38,8 @@ the applicable safeguards and the named consumer obligations. Confirm the
 review is needed and choose the rubric before dispatching it. A cross-project
 review grades each affected part using that project's obligations.
 
-Prefer an independent reviewer from a different model family than the author's, where
-the workflow's reviewer route offers one and its launch is authorized. This preference
+Prefer an independent reviewer that runs a different model from the author's, ideally of
+another model family, where one is available and its launch is authorized. This preference
 authorizes no launch.
 
 - `rubric: early-1`. Grade a defect or a missed explicit obligation. In

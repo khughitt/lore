@@ -147,7 +147,10 @@ this repository's own instructions, then the user in the session.
   and rejected alternatives (for example: "Approve activating the revised review
   policy? I recommend it because it removes redundant reviews. [Change summary](…).");
   for an amendment, state the change and its consequences, with the full document
-  linked. Work with no task record (a read-only answer, an ad hoc fix) keeps in the
+  linked. If a decision request or design question omits or rules out an option
+  the user named, name it in the question itself and explain why in one clause.
+  If a yes would also drop that option, make that part of what you ask the user
+  to approve. Work with no task record (a read-only answer, an ad hoc fix) keeps in the
   message what these or any other rules send to the task record, after what the user
   needs first; the note lines under Task notes for outcome measures need a task and
   are skipped without one. Before shortening, check that no condition, reason or
@@ -820,7 +823,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 7197bfa5efcec447) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 7197bfa5efcec447. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 7197bfa5efcec447 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 5591a328775f4dc3) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 5591a328775f4dc3. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 5591a328775f4dc3 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 

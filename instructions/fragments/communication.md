@@ -56,7 +56,10 @@
   and rejected alternatives (for example: "Approve activating the revised review
   policy? I recommend it because it removes redundant reviews. [Change summary](…).");
   for an amendment, state the change and its consequences, with the full document
-  linked. Work with no task record (a read-only answer, an ad hoc fix) keeps in the
+  linked. If a decision request or design question omits or rules out an option
+  the user named, name it in the question itself and explain why in one clause.
+  If a yes would also drop that option, make that part of what you ask the user
+  to approve. Work with no task record (a read-only answer, an ad hoc fix) keeps in the
   message what these or any other rules send to the task record, after what the user
   needs first; the note lines under Task notes for outcome measures need a task and
   are skipped without one. Before shortening, check that no condition, reason or

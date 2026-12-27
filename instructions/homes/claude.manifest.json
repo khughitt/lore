@@ -3,9 +3,9 @@
   "home": "claude",
   "inputs": {
     "home_context": "10e32da914da3be2404949e6ec939e81df3135b7451db9905fcd44e0e2ea43eb",
-    "artifact": "a66fbef96d6f0f43b9d6a6ee5893bfbadd064aee063301b625ca7df8cce4b27f",
-    "manifest": "27e91d583620ab68ef30880dd4bbac7c56494daf80180db222eea73dc1bea95c",
-    "applicability": "efb2d347427df248a01e0fa756ccbd8cd1867d446f6e6ac7c81ce98e07542092"
+    "artifact": "b3b41ba3b2153b26e094c1b8063694d86bf2d7a74bd6205cb8d63625bad483b1",
+    "manifest": "86bbae5eab147514b039a7b3bed7799eabc7bc40b600a4274571c06ecc885fd5",
+    "applicability": "d13c6913fe6d6a390e8c7097c4a31316423bc63b97da3eeea4bf5bfe80d9b646"
   },
   "routed": [
     {
@@ -40,8 +40,8 @@
     }
   ],
   "home_file": {
-    "sha256": "d28f2e0462889da689b9abb18058a02be15a76c8f919dd319a5148c2e9a01a55",
-    "bytes": 108956
+    "sha256": "01bb2b23021cfb648d17d9ea2cf4d90cc51185915ffe9c169fe8a0bff1c851c5",
+    "bytes": 109200
   },
-  "generation": "7197bfa5efcec447"
+  "generation": "5591a328775f4dc3"
 }

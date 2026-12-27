@@ -97,7 +97,7 @@ rules = [
 [[file]]
 name = "14-reviews"
 trigger = "model_decision"
-description = "Read before requesting, running, recording or acting on a review of a spec, plan or implementation, before pairing with another session, and before merging a reviewed branch."
+description = "Read before interpreting relayed agent messages, before requesting, running, recording or acting on a review of a spec, plan or implementation, before pairing with another session, and before merging a reviewed branch."
 fragments = ["outcome-notes"]
 rules = [
     "rule:f261417fd1e34bf596f041a7437bf023",  # decisions: Pair tasks: peer acceptance and escalation setting

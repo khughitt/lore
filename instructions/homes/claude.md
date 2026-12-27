@@ -823,7 +823,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 5591a328775f4dc3) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 5591a328775f4dc3. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 5591a328775f4dc3 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 16201f10d373001e) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 16201f10d373001e. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 16201f10d373001e --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -918,6 +918,17 @@ Checkout rules (lore generation 5591a328775f4dc3) arrive from a Claude Code star
   a single `host-budget run`, each run's worker count set to its part of `$OPS_WORKERS`
   (each child otherwise inherits the whole count), at least 1 each, in series when the
   count is smaller than the number of runs; never one `host-budget run` each.
+- Run every runbook step your harness and host-use rules allow. If host use
+  or an external action needs approval, recover an applicable grant or ask
+  for one, then run the approved step yourself. Every harness must follow
+  the target project's rules for applying changes and closing sessions.
+  If your harness must close or restart and another can continue, record the
+  remaining steps on the task and use `tasks park` to name the receiving
+  harness and its next action. Give the operator one command to start that
+  harness on the task. Hand back the same way.
+  Leave the operator only steps no agent can perform, such as an operation
+  requiring all harnesses to be closed or a trust, permission or credential
+  choice only they can make. Give one checked command per manual phase (Shell).
 - A plan or runbook that verifies a rollout across hosts and profiles verifies one host
   and one profile end to end, and treats the other hosts and profiles configured by the
   same process (the same installer, links and settings source) as covered: an issue that

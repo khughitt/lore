@@ -70,7 +70,7 @@ rules = [
 [[file]]
 name = "11-processes"
 trigger = "model_decision"
-description = "Read before starting a background, detached, long-running or persistent process, a run over a few minutes, or anything on the live desktop; and before tasks done or park."
+description = "Read before writing or running a runbook, handing work to another harness, starting a background, detached, long-running or persistent process, a run over a few minutes, or anything on the live desktop, and before tasks done or park."
 fragments = ["processes"]
 
 [[file]]

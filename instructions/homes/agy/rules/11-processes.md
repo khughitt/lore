@@ -1,6 +1,6 @@
 ---
 trigger: model_decision
-description: Read before starting a background, detached, long-running or persistent process, a run over a few minutes, or anything on the live desktop; and before tasks done or park.
+description: Read before writing or running a runbook, handing work to another harness, starting a background, detached, long-running or persistent process, a run over a few minutes, or anything on the live desktop, and before tasks done or park.
 ---
 ## Processes
 
@@ -95,6 +95,17 @@ description: Read before starting a background, detached, long-running or persis
   a single `host-budget run`, each run's worker count set to its part of `$OPS_WORKERS`
   (each child otherwise inherits the whole count), at least 1 each, in series when the
   count is smaller than the number of runs; never one `host-budget run` each.
+- Run every runbook step your harness and host-use rules allow. If host use
+  or an external action needs approval, recover an applicable grant or ask
+  for one, then run the approved step yourself. Every harness must follow
+  the target project's rules for applying changes and closing sessions.
+  If your harness must close or restart and another can continue, record the
+  remaining steps on the task and use `tasks park` to name the receiving
+  harness and its next action. Give the operator one command to start that
+  harness on the task. Hand back the same way.
+  Leave the operator only steps no agent can perform, such as an operation
+  requiring all harnesses to be closed or a trust, permission or credential
+  choice only they can make. Give one checked command per manual phase (Shell).
 - A plan or runbook that verifies a rollout across hosts and profiles verifies one host
   and one profile end to end, and treats the other hosts and profiles configured by the
   same process (the same installer, links and settings source) as covered: an issue that

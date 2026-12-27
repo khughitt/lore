@@ -170,7 +170,15 @@ trigger: always_on
   playback asking what is wrong or missing) carries no options; a guess they can
   correct stands in for the recommendation. That playback is not a "does this section
   look right" decision: what they want is theirs to say.
-- Before drafting or resuming a design or spec/plan amendment, even when no question
+- When the user says to take a parent task, continue it. Look for open
+  children or declared pieces, unfinished plan stages or a multi-stage body,
+  regardless of task size. Summarize where the parent stands. Unless the user
+  asks for the whole, choose one bounded piece (the next ready child or
+  declared piece, or the next available stage). Name it, say why and proceed
+  without asking for confirmation. Work only on that piece this session.
+  If no piece can proceed, report what blocks progress. Existing approval
+  and safety gates still apply.
+  Before drafting or resuming a design or spec/plan amendment, even when no question
   is planned, and before asking the user what work should achieve or why
   (brainstorming's opening questions, playback or builder check), establish the
   latest human goal and limits. Work the user describes in this session starts with

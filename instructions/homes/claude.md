@@ -599,7 +599,15 @@ it this way:
   playback asking what is wrong or missing) carries no options; a guess they can
   correct stands in for the recommendation. That playback is not a "does this section
   look right" decision: what they want is theirs to say.
-- Before drafting or resuming a design or spec/plan amendment, even when no question
+- When the user says to take a parent task, continue it. Look for open
+  children or declared pieces, unfinished plan stages or a multi-stage body,
+  regardless of task size. Summarize where the parent stands. Unless the user
+  asks for the whole, choose one bounded piece (the next ready child or
+  declared piece, or the next available stage). Name it, say why and proceed
+  without asking for confirmation. Work only on that piece this session.
+  If no piece can proceed, report what blocks progress. Existing approval
+  and safety gates still apply.
+  Before drafting or resuming a design or spec/plan amendment, even when no question
   is planned, and before asking the user what work should achieve or why
   (brainstorming's opening questions, playback or builder check), establish the
   latest human goal and limits. Work the user describes in this session starts with
@@ -794,7 +802,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation f9337ec3446947b3) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation f9337ec3446947b3. For any other checkout, or with no matching block, run `lore context checkout-rules --generation f9337ec3446947b3 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 3cc75f41ec8fbab2) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 3cc75f41ec8fbab2. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 3cc75f41ec8fbab2 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 

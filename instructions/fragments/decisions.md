@@ -385,7 +385,15 @@
   look right" decision: what they want is theirs to say.
 <!-- rule:2c5785f136ca4ee590e1c69406276623 end -->
 <!-- rule:c165eee5aa0a4b819061b34386c78c23 begin -->
-- Before drafting or resuming a design or spec/plan amendment, even when no question
+- When the user says to take a parent task, continue it. Look for open
+  children or declared pieces, unfinished plan stages or a multi-stage body,
+  regardless of task size. Summarize where the parent stands. Unless the user
+  asks for the whole, choose one bounded piece (the next ready child or
+  declared piece, or the next available stage). Name it, say why and proceed
+  without asking for confirmation. Work only on that piece this session.
+  If no piece can proceed, report what blocks progress. Existing approval
+  and safety gates still apply.
+  Before drafting or resuming a design or spec/plan amendment, even when no question
   is planned, and before asking the user what work should achieve or why
   (brainstorming's opening questions, playback or builder check), establish the
   latest human goal and limits. Work the user describes in this session starts with

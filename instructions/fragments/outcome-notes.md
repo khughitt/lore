@@ -10,7 +10,8 @@ in this form.
   anyone acts on it, as a typed round: the reviewer writes its review as JSON in the
   submitted shape of flows' `flow/schemas/review-record.schema.json` (flows
   `docs/flow-machine.md`, Review records and decisions) and, as its last step, runs
-  `~/.agents/bin/review record <task> <file>`, then returns the handoff it prints.
+  `~/.agents/bin/review record <task> <file>`, then returns the handoff it prints. A
+  Claude Code Agent-tool subagent returns its file instead (below).
   The command reserves the round number from every writer's records, observes the
   reviewer's identity, attaches the record and its rendered report, and writes the
   round's `review:` note, with the `review regime:` companion when the document
@@ -22,14 +23,32 @@ in this form.
   (`review: plan round 2 — verdict: revise; findings: P1 1, P2 3; reviewer: codex/gpt-6.1-sol`).
 <!-- rule:96745a06cd69497b8ffe0511c66bda2f end -->
 <!-- rule:c7937306f4db45d889f8b03b97b7424a begin -->
-  When the reviewer could not run the command, or its request named no task, it
-  saves its JSON outside the reviewed checkout (where the dispatch names, when it
-  names a place) and returns the file's path, its own `<harness>:<session>` and why
-  it did not record it. The controller (or the recipient when there is no
-  controller) records that file with
+  The command observes the reviewer's identity, so a brief asks a reviewer for no
+  harness, session, model or effort, and a reviewer whose command runs looks none up.
+  A Claude Code Agent-tool subagent does not run the command: it carries its parent's
+  session, which would be credited with the round. The dispatching controller says so in
+  the brief. The subagent saves its JSON outside the reviewed checkout and returns the
+  path and no session, and the controller records it, before acting on findings, with
+  `~/.agents/bin/review record <task> <file> --fallback-for claude-code:<agentId>`, the id
+  its Agent result gives. A reviewer with a session of its own (a pair partner, a Codex
+  or agy child, a shell-launched `claude -p`) records its own round.
+  When such a reviewer could not run the command, it saves its JSON outside the reviewed
+  checkout (where the dispatch names, when it names a place) and returns the file's path,
+  its own `<harness>:<session>` and why it did not record it. The controller (or the
+  recipient when there is no controller) records that file with
   `~/.agents/bin/review record <task> <file> --fallback-for <harness>:<session>`,
-  naming the reviewer's session, before acting on findings, and notes why. A worker
-  handed review findings (resumed or freshly dispatched) records nothing; when a
+  naming the reviewer's session, before acting on findings, and notes why.
+  A controller that has a task for a review names it in the request. A review that has no
+  task is written as prose by the route Decisions gives for a review the command does not
+  take, and no round is recorded.
+  A reviewer that must give its session prints only its own harness's variable:
+  `CODEX_THREAD_ID`, `ANTIGRAVITY_CONVERSATION_ID`, `PI_SESSION_ID` or, outside a
+  subagent, `CLAUDE_CODE_SESSION_ID`. It states a model or effort only if it already
+  knows it, and otherwise says unknown. A reviewer never prints the environment, by any
+  command (`env`, a bare `printenv`, `set`, `export` or `declare`, `/proc/*/environ`) or
+  for any purpose, filtered or redacted output included, and a brief never asks it to. It
+  reads only named variables that hold no credential.
+  A worker handed review findings (resumed or freshly dispatched) records nothing; when a
   round is missing, it says so in its report for the controller to record. A session
   reviewing its own work records the round itself.
 <!-- rule:c7937306f4db45d889f8b03b97b7424a end -->

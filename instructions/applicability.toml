@@ -91,8 +91,8 @@ rule_sha256 = "8b278d29640abdeef040b6272c02b3c9935cf2eec9a12c8ad5691c6cdc5509f9"
 [rule.00bc708d91bf4a1b80ce498d206479e4]  # Assign independent reviewer effort through native settings
 reviewed = "f1c0aaecd924fb9f610e388b324b76d31d9186b03c2985fb320d6aa9974dd92b"
 governs = ["run-reviews"]
-note = "Drawing effort, launching reviewers and keeping assignments: running review rounds."
-rule_sha256 = "71ef391cee22f02915ffdeeacadb4743e5cea36219e7b36168686ccc11f0230d"
+note = "Looking up a recorded effort level and launching reviewers with it: running review rounds."
+rule_sha256 = "839f94c17d163554d937537ffbec32bde84eb217f8b93f0017e568e9f58bcb7b"
 
 [rule.6e47fe41e61e4fa4a39e084d05e7a8a1]  # Brief reviewers and record rubric regimes
 reviewed = "039bdba714544e169478ddf252091c31f139dac4049ff4c8d647d387f6e20166"
@@ -101,7 +101,7 @@ any = [
   { governs = ["run-reviews", "dispatch"] },
 ]
 note = "\"Every brief\" may be read as every dispatch brief, not only a reviewer's, so dispatch is governed too; the reviewer writes the regime into its review document, and the controller adds a missing companion note."
-rule_sha256 = "c275192bdd373a1c06defe86a3ba0d874deca3a2d1917f173ac37436e2c8d456"
+rule_sha256 = "9935dc7ff44230d1321f46be1a47f6b5f4b416db09a9d374d394c24c26456b35"
 
 [rule.046dfb8c365f454a86390b6b4167e487]  # Read-only reviewers and saved reports
 reviewed = "e3590c3483713cf634ce777b8f87b4e3392d6384302e6b4c7d317e8e694c008e"
@@ -110,7 +110,7 @@ any = [
   { governs = ["run-reviews"] },
 ]
 note = "Binds the reviewer (its role) and the controller that dispatches it and checks its report (run-reviews)."
-rule_sha256 = "70a4001147873bd353c9419945414a22e82de2c21a58bdaae619c333cf39e10b"
+rule_sha256 = "afd44e84e355676e733eaca24b306791bca95d8100fcd4913d325b3fed14861c"
 
 # --- Feedback
 

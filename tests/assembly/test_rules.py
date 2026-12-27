@@ -331,3 +331,54 @@ def test_research_pickup_missing_data_checklist():
 
     review = ' '.join(guide[guide.index('## Brief or review the work'):].split())
     assert 'search checklist' in review and '"permanently blocked"' in review
+
+
+def delivered_rule(identity):
+    """One rule's whitespace-normalised text, checked to reach the Claude and agy homes whole."""
+    corpus = load(ROOT, view='working')
+    rule, = [r for r in corpus.rules if r.id == identity]
+    text = corpus.artifact[rule.offset:rule.offset + rule.length].decode()
+    homes = ROOT / 'instructions/homes'
+    assert (homes / 'claude.md').read_text().count(text) == 1
+    assert (homes / 'agy/rules/14-reviews.md').read_text().count(text) == 1
+    return ' '.join(text.split())
+
+
+def test_closed_effort_trial_rule():
+    """Only a task that already holds an assignment looks one up, and only for a native child."""
+    effort = delivered_rule('rule:00bc708d91bf4a1b80ce498d206479e4')
+    assert len(effort.split()) <= 150
+    assert 'draws no new assignments' in effort
+    assert 'without an `effort: reviewer-effort-1` note needs no lookup' in effort
+    assert 'headless cross-harness review' in effort
+    assert 'never read as a level' in effort
+    briefs = delivered_rule('rule:6e47fe41e61e4fa4a39e084d05e7a8a1')
+    assert 'different model family' in briefs and 'authorizes no launch' in briefs
+    pair = delivered_rule('rule:f261417fd1e34bf596f041a7437bf023')
+    artifact = (ROOT / 'instructions/AGENTS.md').read_text()
+    for gone in ('effort draw', 'reviewer-effort arms', 'draws no reviewer', 'review-effort compute',
+                 'observed identity/effort'):
+        assert gone not in artifact
+    assert "paired reviewer's rounds are ordinary review rounds." in pair
+
+
+def test_reviewer_identity_rule():
+    """Who records a round, where a session id comes from, and what a reviewer never prints."""
+    recording = delivered_rule('rule:96745a06cd69497b8ffe0511c66bda2f')
+    fallback = delivered_rule('rule:c7937306f4db45d889f8b03b97b7424a')
+    assert 'Agent-tool subagent' in recording and 'Agent-tool subagent' in fallback
+    assert '--fallback-for claude-code:<agentId>' in fallback
+    assert '`claude -p`' in fallback
+    for variable in ('CODEX_THREAD_ID', 'ANTIGRAVITY_CONVERSATION_ID', 'PI_SESSION_ID',
+                     'CLAUDE_CODE_SESSION_ID'):
+        assert variable in fallback
+    never = fallback[fallback.index('never prints the environment'):]
+    for route in ('`env`', 'bare `printenv`', '`set`', '`export`', '`declare`', '`/proc/*/environ`'):
+        assert route in never
+    assert 'for any purpose' in never and 'filtered or redacted' in never
+    # A review with no task has no JSON route: the command and the schema both need a task.
+    assert 'its request named no task' not in fallback
+    assert 'no round is recorded' in fallback
+    saved = delivered_rule('rule:046dfb8c365f454a86390b6b4167e487')
+    assert 'Agent-tool subagent' in saved
+    assert 'verified reviewer identity' not in saved

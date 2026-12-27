@@ -140,6 +140,12 @@
   does; reopening does not revive it. General “proceed” or plan approval alone grants no
   external authority. Check all outgoing commits for unrelated or unreviewed changes;
   separate those changes or seek new authority.
+  Before asking, recover existing grants and use available evidence. Gather
+  related facts only the user can supply in one inventory question, separate
+  from permission. Before asking again, check the remaining allowance and
+  name the exact missing authority or decision. On a decline or hold, stop
+  the affected work, record the answer and retire superseded prompts.
+  Do not issue a replacement request unless the user reopens the matter.
   In experimental and pre-release work, a scope or priority choice is the user's, and
   a change to an approved artifact material, only when it would change the recorded
   goal, scope, a Binding bound, required evidence, authority or risk; supported work
@@ -201,7 +207,7 @@
   continuing. A failure without
   an established cause counts toward the twice-failed rule above. The run stops and
   asks on a correction that changes an approved value, ceiling, isolation or measured
-  treatment; a one-use slot already consumed; new spend or a new resource; live
+  treatment; a one-use slot already consumed; new spend or an unapproved resource; live
   activation or publication; or the end of the allowance. On host-load refusal,
   park `--reason quiet` without spending the allowance. For attended work, resume
   on the user's all-clear. While the user stays reachable, handing over the
@@ -210,19 +216,31 @@
   Taking the live desktop still asks each time (Processes).
 <!-- rule:656c6752932246e7a7089a214e7f98f6 end -->
 <!-- rule:e6d33b7f0a9f4c52a5f34f745ea2dc19 begin -->
-- Ask once for a prepared sequence of external or host steps (an install, a first
-  run, verification of what it made, enabling a timer or service) whose parameters a
-  read-only preflight has settled: just before the first step, name every step, its
-  scope, any predictable, deterministic companion file a target repo's own commit hook
-  regenerates (naming consumer, path and hook), the shared rollback and, where the
-  rule above calls for one, the retry allowance. Disclosing that companion file in
-  the initial request brings it within scope; any undisclosed, non-deterministic or
-  unrelated outgoing change still stops. That approval is Processes' at-that-moment
-  approval for each service it names; use of the live desktop still asks at its moment. Any
-  failed step or check, or a parameter that differs from what was asked, stops the
-  sequence unless a retry allowance covers it; a retry the twice-failed rule above
-  allows that then succeeds continues it under the same approval. A plan or task does not
-  split such a sequence into separate approvals as each step is reached.
+- Ask once for a prepared sequence of external or host steps. Work back from
+  one bounded outcome, including discovery and verification. Within existing
+  authority, check dependencies, locks and the actual launcher before asking.
+  Settle parameters by read-only preflight. Just before the first step, name
+  each step and its scope, the shared rollback and any retry allowance above.
+  Include foreseeable alternatives with explicit triggers, access and limits
+  under one total cap. A network destination or extra location needs its own
+  explicit coverage even as a fallback. Leave unknown targets out.
+  For inputs allowed to move, propose selection at launch with a precise
+  selection rule and allowed changes. Only if approved, revalidate and pin
+  the selection before use. Never substitute for a fixed subject or reviewed tip.
+  Name any predictable, deterministic file a target repo's commit hook
+  regenerates (consumer, path and hook). Disclosure in the request brings
+  it within scope. Undisclosed, non-deterministic or unrelated outgoing
+  changes still stop. Approval covers each named service at that moment
+  (Processes). Live desktop use still asks at its moment.
+  Stop on any parameter outside the grant. A failed step or check stops
+  the sequence unless the retry allowance covers it. A retry permitted
+  under the twice-failed rule that succeeds continues the sequence under
+  the same approval. Plan or task boundaries do not split the grant.
+  Plan for independent results before collecting data. When one check hits
+  its limit, report the gap and finish independent work the grant still
+  covers within all remaining limits. For example, stop reading link text
+  but finish byte counts if they need no more link reads. A shared stop
+  or exhausted total cap ends both.
 <!-- rule:e6d33b7f0a9f4c52a5f34f745ea2dc19 end -->
 <!-- rule:2a9504952fac4b83b913f1df27f5453d begin -->
 - For prepared sequences and queued steps, pin the reviewed tip. Name changed

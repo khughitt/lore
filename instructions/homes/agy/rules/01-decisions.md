@@ -111,6 +111,12 @@ trigger: always_on
   does; reopening does not revive it. General “proceed” or plan approval alone grants no
   external authority. Check all outgoing commits for unrelated or unreviewed changes;
   separate those changes or seek new authority.
+  Before asking, recover existing grants and use available evidence. Gather
+  related facts only the user can supply in one inventory question, separate
+  from permission. Before asking again, check the remaining allowance and
+  name the exact missing authority or decision. On a decline or hold, stop
+  the affected work, record the answer and retire superseded prompts.
+  Do not issue a replacement request unless the user reopens the matter.
   In experimental and pre-release work, a scope or priority choice is the user's, and
   a change to an approved artifact material, only when it would change the recorded
   goal, scope, a Binding bound, required evidence, authority or risk; supported work

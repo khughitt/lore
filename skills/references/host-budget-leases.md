@@ -30,6 +30,18 @@ or rerun. Leave mode changes and recovery to the window.
 
 ## Attended work
 
+- Another running container (`docker ps`) or active lease (`host-budget show`) does
+  not by itself make the host busy: never gate a run on either list being empty.
+  `host-budget preview <task-id> --cpus N --memory SIZE` (adding `--container` as for
+  `lease`) says whether the request fits now, changes nothing and exits as `lease`
+  would (below); only `lease` grants it. Check separately what a lease does not cover:
+  a port, subnet or name the run shares with something already running, and measured
+  load (`host-load`) that leaves less than the run needs. Judge a condition such as
+  "no concurrent heavy load" by the load measured now and the load a listed container
+  or lease is expected to add during the run, not by its presence. Require an
+  otherwise idle host only when the work needs one, as sensitive timing does, or an
+  applicable instruction calls for it. Before parking or asking the user to wait for a
+  free host, state the CPUs, memory and duration needed and what stands in the way.
 - Where `host-budget` is installed, a CPU-heavy run the pilot puts at more
   than about an hour takes a lease sized to what it needs with
   `host-budget lease <task-id> --cpus N --memory SIZE`

@@ -844,7 +844,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 00dfde08d5f6d67c) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 00dfde08d5f6d67c. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 00dfde08d5f6d67c --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 79b12ab6e3deb8a5) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 79b12ab6e3deb8a5. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 79b12ab6e3deb8a5 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -928,8 +928,11 @@ Checkout rules (lore generation 00dfde08d5f6d67c) arrive from a Claude Code star
   one run. Stop that step if the guide is unavailable. Containers require a
   lease. For those long CPU runs only confirmed `ungoverned` or `observing`
   permits running without one, within the guide's limits.
+  Another container or lease does not by itself make the host busy.
   Outside a window, park for quiet (`tasks park --reason quiet`) on lease
-  exit 75 with no other lease held or when the whole host is needed.
+  exit 75 with no other lease held or when the whole host is needed. Any
+  park or request to wait names the CPUs, memory and duration needed and
+  the conflict observed or the isolation required.
   Use a quiet window for unattended work. For attended work, once the
   user confirms availability, run `host-budget mode night`, then take the lease
   or use the permitted plain run. If `mode` exits 1, wait for night mode by the clock.

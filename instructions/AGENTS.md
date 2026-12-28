@@ -959,8 +959,11 @@ it this way:
   one run. Stop that step if the guide is unavailable. Containers require a
   lease. For those long CPU runs only confirmed `ungoverned` or `observing`
   permits running without one, within the guide's limits.
+  Another container or lease does not by itself make the host busy.
   Outside a window, park for quiet (`tasks park --reason quiet`) on lease
-  exit 75 with no other lease held or when the whole host is needed.
+  exit 75 with no other lease held or when the whole host is needed. Any
+  park or request to wait names the CPUs, memory and duration needed and
+  the conflict observed or the isolation required.
   Use a quiet window for unattended work. For attended work, once the
   user confirms availability, run `host-budget mode night`, then take the lease
   or use the permitted plain run. If `mode` exits 1, wait for night mode by the clock.

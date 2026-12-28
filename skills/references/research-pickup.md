@@ -90,6 +90,9 @@ Science root, and the `part` beside it, before the first look. The research
 procedure runs beside the task flow and the project's software stage. Neither
 replaces the other.
 
+Download approved data files by following `skills/research-handoffs/downloads.md`
+under the Science root, not with a script of your own.
+
 ### Sketch
 Map the question from catalogs, metadata, literature and existing records. Read no
 measured values and fix nothing. Leave Sketch before choosing any cutoff.

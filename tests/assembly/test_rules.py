@@ -248,6 +248,11 @@ def test_research_pickup_procedure():
     assert 'no freeze' in ' '.join(stages['Explore'].split())
     assert 'read list' in stages['Explore']
 
+    # Every stage that takes files gets the one download route, and only for approved files.
+    every_stage = ' '.join(guide[guide.index('## Follow the visit'):guide.index('### Sketch')].split())
+    assert ('Download approved data files by following `skills/research-handoffs/downloads.md` '
+            'under the Science root, not with a script of your own.') in every_stage
+
 
 def test_research_pickup_choice():
     """Which visit an unrecorded task gets, in the order the procedure applies."""

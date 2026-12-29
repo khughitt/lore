@@ -310,12 +310,12 @@ After `tasks start`, run `~/.agents/bin/trial-arm <id>` and follow what it print
 `flow on` runs the task under the flow skill and `flow off` without it, whatever else
 would choose it; `not enrolled` lines end with the routing. `flow on (continuing: …)`
 keeps a task under flow to closure, whatever the default.
-`flow on (default; scope: code)` runs a task that changes a code checkout under flow.
-A planned task delivering only its reviewed design document may also run under flow,
-its spec declaring that (flows `docs/flow-machine.md`, Document close). Any other task
+`flow on (default; scope: code)` runs a task that changes a code checkout under flow;
+a planned task delivering only its reviewed design document may also use it, and its
+spec then declares that (flows `docs/flow-machine.md`, Document close); any other task
 runs as before. Under flow, its states replace the superpowers process skills
 (brainstorming, writing-plans, executing-plans, subagent-driven-development,
 finishing-a-development-branch); their implementation skills stay usable. A unit's
 tasks share its arm, and neither arm changes a task's `process`. Only the user
 overrides an arm: record it with `tasks note <id> "arm: <trial> — override: <why>"`.
-If it exits non-zero, show the user its error and choose neither until they answer.
+If it exits non-zero, show the user its error and choose no arm until they answer.

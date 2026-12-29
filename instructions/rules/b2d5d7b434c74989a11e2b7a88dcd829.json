@@ -312,15 +312,15 @@
           "id": "clause:451bf8813ba44bdfae7281e9ee907e42",
           "offset": 0,
           "overlaps": [],
-          "parent_sha256": "cb2ee67eaf02af856604ca7199b3f03fef29cd330203dd1da79577eeb9f40156",
-          "sha256": "51e4f95114d4479ea1d05d598692763cbd5eff61ab9925999bdd83f4a2456803",
-          "text": "After `tasks start`, run `~/.agents/bin/trial-arm <id>` and follow what it prints.\n`flow on` runs the task under the flow skill and `flow off` without it, whatever else\nwould choose it; `not enrolled` lines end with the routing. `flow on (continuing: \u2026)`\nkeeps a task under flow to closure, whatever the default.\n`flow on (default; scope: code)` runs a task that changes a code checkout under flow.\nA planned task delivering only its reviewed design document may also run under flow,\nits spec declaring that (flows `docs/flow-machine.md`, Document close). Any other task\nruns as before. Under flow, its states replace the superpowers process skills\n(brainstorming, writing-plans, executing-plans, subagent-driven-development,\nfinishing-a-development-branch); their implementation skills stay usable. A unit's\ntasks share its arm, and neither arm changes a task's `process`. "
+          "parent_sha256": "9eff3fde672855666f9a01339f70941efe18c290038db73b39616a22dca37ace",
+          "sha256": "aa1d6edeb9d7f57db92e00b8f3331c25be9515019b07c3bbe64bff5f4b140ec9",
+          "text": "After `tasks start`, run `~/.agents/bin/trial-arm <id>` and follow what it prints.\n`flow on` runs the task under the flow skill and `flow off` without it, whatever else\nwould choose it; `not enrolled` lines end with the routing. `flow on (continuing: \u2026)`\nkeeps a task under flow to closure, whatever the default.\n`flow on (default; scope: code)` runs a task that changes a code checkout under flow;\na planned task delivering only its reviewed design document may also use it, and its\nspec then declares that (flows `docs/flow-machine.md`, Document close); any other task\nruns as before. Under flow, its states replace the superpowers process skills\n(brainstorming, writing-plans, executing-plans, subagent-driven-development,\nfinishing-a-development-branch); their implementation skills stay usable. A unit's\ntasks share its arm, and neither arm changes a task's `process`. "
         },
         {
           "id": "clause:efd40cef1cb5463dac6eeb0312a05f98",
           "offset": 876,
           "overlaps": [],
-          "parent_sha256": "cb2ee67eaf02af856604ca7199b3f03fef29cd330203dd1da79577eeb9f40156",
+          "parent_sha256": "9eff3fde672855666f9a01339f70941efe18c290038db73b39616a22dca37ace",
           "sha256": "116e1e1707032e2e5567b01930dbbf0ba7cf95c31243d18929cad698d35a25a2",
           "text": "Only the user\noverrides an arm: record it with `tasks note <id> \"arm: <trial> \u2014 override: <why>\"`.\n"
         },
@@ -328,14 +328,14 @@
           "id": "clause:7cafe6d6f24d43628143458b09205fc1",
           "offset": 977,
           "overlaps": [],
-          "parent_sha256": "cb2ee67eaf02af856604ca7199b3f03fef29cd330203dd1da79577eeb9f40156",
-          "sha256": "bb1b6e1ee3d53309488ceab0702beb91339d076a8c7f230b58edde58c577d98d",
-          "text": "If it exits non-zero, show the user its error and choose neither until they answer.\n"
+          "parent_sha256": "9eff3fde672855666f9a01339f70941efe18c290038db73b39616a22dca37ace",
+          "sha256": "4d390da0555af4c9d8fec0053cd568524c7b8386fac3a5a787df48d4a299e82c",
+          "text": "If it exits non-zero, show the user its error and choose no arm until they answer.\n"
         }
       ],
       "locator": null,
-      "sha256": "cb2ee67eaf02af856604ca7199b3f03fef29cd330203dd1da79577eeb9f40156",
-      "text": "After `tasks start`, run `~/.agents/bin/trial-arm <id>` and follow what it prints.\n`flow on` runs the task under the flow skill and `flow off` without it, whatever else\nwould choose it; `not enrolled` lines end with the routing. `flow on (continuing: \u2026)`\nkeeps a task under flow to closure, whatever the default.\n`flow on (default; scope: code)` runs a task that changes a code checkout under flow.\nA planned task delivering only its reviewed design document may also run under flow,\nits spec declaring that (flows `docs/flow-machine.md`, Document close). Any other task\nruns as before. Under flow, its states replace the superpowers process skills\n(brainstorming, writing-plans, executing-plans, subagent-driven-development,\nfinishing-a-development-branch); their implementation skills stay usable. A unit's\ntasks share its arm, and neither arm changes a task's `process`. Only the user\noverrides an arm: record it with `tasks note <id> \"arm: <trial> \u2014 override: <why>\"`.\nIf it exits non-zero, show the user its error and choose neither until they answer.\n"
+      "sha256": "9eff3fde672855666f9a01339f70941efe18c290038db73b39616a22dca37ace",
+      "text": "After `tasks start`, run `~/.agents/bin/trial-arm <id>` and follow what it prints.\n`flow on` runs the task under the flow skill and `flow off` without it, whatever else\nwould choose it; `not enrolled` lines end with the routing. `flow on (continuing: \u2026)`\nkeeps a task under flow to closure, whatever the default.\n`flow on (default; scope: code)` runs a task that changes a code checkout under flow;\na planned task delivering only its reviewed design document may also use it, and its\nspec then declares that (flows `docs/flow-machine.md`, Document close); any other task\nruns as before. Under flow, its states replace the superpowers process skills\n(brainstorming, writing-plans, executing-plans, subagent-driven-development,\nfinishing-a-development-branch); their implementation skills stay usable. A unit's\ntasks share its arm, and neither arm changes a task's `process`. Only the user\noverrides an arm: record it with `tasks note <id> \"arm: <trial> \u2014 override: <why>\"`.\nIf it exits non-zero, show the user its error and choose no arm until they answer.\n"
     }
   ],
   "schema": 1,

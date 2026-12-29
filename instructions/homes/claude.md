@@ -387,7 +387,7 @@ it this way:
   carries through stages, fixes and handoffs within its goal, repository,
   destination/ref and limits; recover it without re-asking. Its artifact pin
   records what the user saw; a correction that keeps the goal needs no new one.
-  Record it on the task that owns the work, never on a task opened only to ask.
+  Given on a gate task, it covers the work that gate releases and outlives it.
   Checkpoints, new commit IDs and a turn pause or its recovery do not expire it.
   Closing the owning task, revocation or retargeting does; reopening does not
   revive it. General “proceed” or plan approval alone grants no
@@ -828,7 +828,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation a14974492cb3dd4a) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation a14974492cb3dd4a. For any other checkout, or with no matching block, run `lore context checkout-rules --generation a14974492cb3dd4a --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation b06709ac0098eebf) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation b06709ac0098eebf. For any other checkout, or with no matching block, run `lore context checkout-rules --generation b06709ac0098eebf --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 

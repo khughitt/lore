@@ -387,7 +387,7 @@ it this way:
   carries through stages, fixes and handoffs within its goal, repository,
   destination/ref and limits; recover it without re-asking. Its artifact pin
   records what the user saw; a correction that keeps the goal needs no new one.
-  Record it on the task that owns the work, never on a task opened only to ask.
+  Given on a gate task, it covers the work that gate releases and outlives it.
   Checkpoints, new commit IDs and a turn pause or its recovery do not expire it.
   Closing the owning task, revocation or retargeting does; reopening does not
   revive it. General “proceed” or plan approval alone grants no

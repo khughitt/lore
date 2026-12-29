@@ -107,7 +107,7 @@ trigger: always_on
   never declined or withdrawn) or a task note quoting the user's words and session,
   carries through stages, fixes and handoffs within its goal, repository,
   destination/ref and limits; recover it without re-asking. Its artifact pin
-  records what the user saw; a correction that keeps the goal needs no new one.
+  records what the user saw; an immaterial correction (below) needs no new one.
   Given on a gate task, it covers the work that gate releases and outlives it.
   Checkpoints, new commit IDs and a turn pause or its recovery do not expire it.
   Closing the owning task, revocation or retargeting does; reopening does not

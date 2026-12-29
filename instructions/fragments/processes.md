@@ -80,7 +80,7 @@
   phase no harness limit can cover as the rule above says: an outer limit never stops a
   healthy phase that is still within its own. When a long run is refused or
   aborted partway, analyze the parts it completed before changing the environment and
-  retrying; a second failure with no established cause goes to the user (Decisions).
+  retrying; Decisions says when a repeated failure goes to the user.
   When asking for the machine, name the pilot and what it showed.
 - Where `host-budget` is installed, read and follow
   `~/.agents/skills/references/host-budget-leases.md` before planning or

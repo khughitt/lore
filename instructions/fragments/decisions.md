@@ -144,7 +144,7 @@
   never declined or withdrawn) or a task note quoting the user's words and session,
   carries through stages, fixes and handoffs within its goal, repository,
   destination/ref and limits; recover it without re-asking. Its artifact pin
-  records what the user saw; a correction that keeps the goal needs no new one.
+  records what the user saw; an immaterial correction (below) needs no new one.
   Given on a gate task, it covers the work that gate releases and outlives it.
   Checkpoints, new commit IDs and a turn pause or its recovery do not expire it.
   Closing the owning task, revocation or retargeting does; reopening does not
@@ -210,16 +210,19 @@
   cleanup and the corrections you cannot name yet. State the goal, the hosts
   and data it uses, its isolation, and one total cap (hours or compute) with
   room for failed attempts. Write no other stop into the request, attempt
-  counts included. Commits, image IDs, checksums (and any check that they
-  match), host mode and case lists are facts to record as they change, not
-  terms, even in a request already accepted; an attempt or time limit it
-  states still binds.
+  counts included. Commits, image IDs, checksums (and checks that a
+  rebuild repeats them), host mode and case lists are facts to record as
+  they change, not terms, even in a request already accepted; an attempt or
+  time limit it states still binds.
   Ask again only when the next step would cross one of these boundaries:
   - pass the cap, or spend money the approval does not cover;
   - publish, activate, or touch a live surface, host, account or network
-    destination the approval does not cover;
-  - read private or controlled data, or overwrite irreplaceable data, that
-    the approval does not cover;
+    destination the approval does not cover, or materially change what an
+    approved activation or publication delivers;
+  - read private or controlled data, or delete or overwrite irreplaceable
+    data, that the approval does not cover;
+  - pass a gate another rule keeps for the user: an artifact to judge, a spec
+    or plan, a research approval, a merge the profile does not allow;
   - change the goal, the question or what is measured, or loosen isolation
     or a pass condition;
   - cross a stop the user set in their own words.

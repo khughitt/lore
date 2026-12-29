@@ -386,7 +386,7 @@ it this way:
   never declined or withdrawn) or a task note quoting the user's words and session,
   carries through stages, fixes and handoffs within its goal, repository,
   destination/ref and limits; recover it without re-asking. Its artifact pin
-  records what the user saw; a correction that keeps the goal needs no new one.
+  records what the user saw; an immaterial correction (below) needs no new one.
   Given on a gate task, it covers the work that gate releases and outlives it.
   Checkpoints, new commit IDs and a turn pause or its recovery do not expire it.
   Closing the owning task, revocation or retargeting does; reopening does not
@@ -446,16 +446,19 @@ it this way:
   cleanup and the corrections you cannot name yet. State the goal, the hosts
   and data it uses, its isolation, and one total cap (hours or compute) with
   room for failed attempts. Write no other stop into the request, attempt
-  counts included. Commits, image IDs, checksums (and any check that they
-  match), host mode and case lists are facts to record as they change, not
-  terms, even in a request already accepted; an attempt or time limit it
-  states still binds.
+  counts included. Commits, image IDs, checksums (and checks that a
+  rebuild repeats them), host mode and case lists are facts to record as
+  they change, not terms, even in a request already accepted; an attempt or
+  time limit it states still binds.
   Ask again only when the next step would cross one of these boundaries:
   - pass the cap, or spend money the approval does not cover;
   - publish, activate, or touch a live surface, host, account or network
-    destination the approval does not cover;
-  - read private or controlled data, or overwrite irreplaceable data, that
-    the approval does not cover;
+    destination the approval does not cover, or materially change what an
+    approved activation or publication delivers;
+  - read private or controlled data, or delete or overwrite irreplaceable
+    data, that the approval does not cover;
+  - pass a gate another rule keeps for the user: an artifact to judge, a spec
+    or plan, a research approval, a merge the profile does not allow;
   - change the goal, the question or what is measured, or loosen isolation
     or a pass condition;
   - cross a stop the user set in their own words.
@@ -828,7 +831,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation b06709ac0098eebf) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation b06709ac0098eebf. For any other checkout, or with no matching block, run `lore context checkout-rules --generation b06709ac0098eebf --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 0ad66f10da30bb3e) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 0ad66f10da30bb3e. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 0ad66f10da30bb3e --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -903,7 +906,7 @@ Checkout rules (lore generation b06709ac0098eebf) arrive from a Claude Code star
   phase no harness limit can cover as the rule above says: an outer limit never stops a
   healthy phase that is still within its own. When a long run is refused or
   aborted partway, analyze the parts it completed before changing the environment and
-  retrying; a second failure with no established cause goes to the user (Decisions).
+  retrying; Decisions says when a repeated failure goes to the user.
   When asking for the machine, name the pilot and what it showed.
 - Where `host-budget` is installed, read and follow
   `~/.agents/skills/references/host-budget-leases.md` before planning or

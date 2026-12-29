@@ -38,6 +38,12 @@
       "locator": null,
       "sha256": "6eaab89fec63a8ba16ec7cb120b789285bc6ebe626540ae0ea8510d984ccfc0e",
       "text": "- For prepared sequences and queued steps, pin the reviewed tip. Name changed\n  and validation paths in the request. Conflicts, failed focused checks or\n  intervening base commits touching those paths stop execution pending renewed\n  review or user decision. Otherwise existing approval covers a checked\n  merge onto a descendant base. Record the refreshed pin on the task.\n  Request a fixed base only when needed. Name blocked changes in the park.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "a44c0bee936f2d633ecb3b0306b832e1bef389da1238244cd14248b4b898d190",
+      "text": "- For prepared sequences and queued steps, pin the reviewed tip and name its\n  changed and validation paths. When the base moves without touching those\n  paths, merge, rerun the focused checks and continue. When it touches them,\n  conflicts or fails a check, fix it and get a fresh independent review of the\n  result; that review clears the step, and the user is asked only if a boundary\n  above is crossed. Record the refreshed pin on the task. Request a fixed base\n  only when needed, and name blocked changes in the park.\n"
     }
   ],
   "schema": 1,

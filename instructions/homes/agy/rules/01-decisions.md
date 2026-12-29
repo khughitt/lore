@@ -105,19 +105,20 @@ trigger: always_on
   An explicit task grant, recorded in an accepted `tasks` approval decision
   (`decisions[]` with `state == "resolved"` and `resolution.data.outcome == "accept"`,
   never declined or withdrawn) or a task note quoting the user's words and session,
-  carries through stages, fixes and handoffs within its action scope, repository,
-  destination/ref, limits and pinned subject; recover that decision or note and
-  accepted revisions without re-asking.
-  Checkpoints, new commit IDs and a turn pause with its recovery, including one caused
-  by a limits change, do not expire it. Closure, revocation or retargeting
-  does; reopening does not revive it. General “proceed” or plan approval alone grants no
+  carries through stages, fixes and handoffs within its goal, repository,
+  destination/ref and limits; recover it without re-asking. Its artifact pin
+  records what the user saw; a correction that keeps the goal needs no new one.
+  Record it on the task that owns the work, never on a task opened only to ask.
+  Checkpoints, new commit IDs and a turn pause or its recovery do not expire it.
+  Closing the owning task, revocation or retargeting does; reopening does not
+  revive it. General “proceed” or plan approval alone grants no
   external authority. Check all outgoing commits for unrelated or unreviewed changes;
   separate those changes or seek new authority.
-  Before asking, recover existing grants and use available evidence. Gather
-  related facts only the user can supply in one inventory question, separate
-  from permission. Before asking again, check the remaining allowance and
-  name the exact missing authority or decision. On a decline or hold, stop
-  the affected work, record the answer and retire superseded prompts.
+  Before asking, use available evidence, and gather related facts only the user
+  can supply in one inventory question, separate from permission. A second
+  approval request for the same goal names the boundary it crosses (see “An
+  approval covers a goal”); if none is crossed, proceed. On a decline or hold,
+  stop the affected work, record the answer and retire superseded prompts.
   Do not issue a replacement request unless the user reopens the matter.
   In experimental and pre-release work, a scope or priority choice is the user's, and
   a change to an approved artifact material, only when it would change the recorded

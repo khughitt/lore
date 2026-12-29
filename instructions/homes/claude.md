@@ -831,7 +831,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 0ad66f10da30bb3e) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 0ad66f10da30bb3e. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 0ad66f10da30bb3e --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 46792e908ca10363) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 46792e908ca10363. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 46792e908ca10363 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -1175,18 +1175,18 @@ in this form.
 ## Trials
 
 After `tasks start`, run `~/.agents/bin/trial-arm <id>` and follow what it prints.
-`flow on` runs the task under the flow skill; `flow off` runs it without flow,
-whatever else would choose it; `not enrolled` lines end with the routing to follow.
-`flow on (continuing: …)` means the task is already under flow: keep it under flow to
-closure, whatever the default. `flow on (default; scope: code)` runs a task that
-changes a code checkout under flow; a task that changes no code checkout runs as
-before. `flow off` runs it without flow. Under flow, flow's states replace the
-superpowers process skills (brainstorming, writing-plans, executing-plans,
-subagent-driven-development, finishing-a-development-branch); their implementation
-skills stay usable inside a state. Every task in a unit has the unit's arm, and the
-task's `process` is unchanged in both arms. Only the user
+`flow on` runs the task under the flow skill and `flow off` without it, whatever else
+would choose it; `not enrolled` lines end with the routing. `flow on (continuing: …)`
+keeps a task under flow to closure, whatever the default.
+`flow on (default; scope: code)` runs a task that changes a code checkout under flow;
+a planned task delivering only its reviewed design document may also use it, and its
+spec then declares that (flows `docs/flow-machine.md`, Document close); any other task
+runs as before. Under flow, its states replace the superpowers process skills
+(brainstorming, writing-plans, executing-plans, subagent-driven-development,
+finishing-a-development-branch); their implementation skills stay usable. A unit's
+tasks share its arm, and neither arm changes a task's `process`. Only the user
 overrides an arm: record it with `tasks note <id> "arm: <trial> — override: <why>"`.
-If it exits non-zero, show the user its error and do not choose flow on or off until they answer.
+If it exits non-zero, show the user its error and choose no arm until they answer.
 
 The reviewer effort trial is closed and draws no new assignments. A review of a task
 without an `effort: reviewer-effort-1` note needs no lookup. On any task, neither does a

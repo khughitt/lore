@@ -2,18 +2,18 @@
 
 <!-- rule:b2d5d7b434c74989a11e2b7a88dcd829 begin -->
 After `tasks start`, run `~/.agents/bin/trial-arm <id>` and follow what it prints.
-`flow on` runs the task under the flow skill; `flow off` runs it without flow,
-whatever else would choose it; `not enrolled` lines end with the routing to follow.
-`flow on (continuing: …)` means the task is already under flow: keep it under flow to
-closure, whatever the default. `flow on (default; scope: code)` runs a task that
-changes a code checkout under flow; a task that changes no code checkout runs as
-before. `flow off` runs it without flow. Under flow, flow's states replace the
-superpowers process skills (brainstorming, writing-plans, executing-plans,
-subagent-driven-development, finishing-a-development-branch); their implementation
-skills stay usable inside a state. Every task in a unit has the unit's arm, and the
-task's `process` is unchanged in both arms. Only the user
+`flow on` runs the task under the flow skill and `flow off` without it, whatever else
+would choose it; `not enrolled` lines end with the routing. `flow on (continuing: …)`
+keeps a task under flow to closure, whatever the default.
+`flow on (default; scope: code)` runs a task that changes a code checkout under flow;
+a planned task delivering only its reviewed design document may also use it, and its
+spec then declares that (flows `docs/flow-machine.md`, Document close); any other task
+runs as before. Under flow, its states replace the superpowers process skills
+(brainstorming, writing-plans, executing-plans, subagent-driven-development,
+finishing-a-development-branch); their implementation skills stay usable. A unit's
+tasks share its arm, and neither arm changes a task's `process`. Only the user
 overrides an arm: record it with `tasks note <id> "arm: <trial> — override: <why>"`.
-If it exits non-zero, show the user its error and do not choose flow on or off until they answer.
+If it exits non-zero, show the user its error and choose no arm until they answer.
 <!-- rule:b2d5d7b434c74989a11e2b7a88dcd829 end -->
 
 <!-- rule:00bc708d91bf4a1b80ce498d206479e4 begin -->

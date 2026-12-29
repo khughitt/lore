@@ -1,7 +1,7 @@
 {
   "artifact": {
     "path": "instructions/AGENTS.md",
-    "sha256": "cdd377cf8aaf1b0b84df7f8b75c39d228541483965ed272b8ba528c5165eebbd"
+    "sha256": "51e90ad3a75daf5cf725a96977808b0b60fc8f7adecfc03392370bcfe485b2f3"
   },
   "assembler": {
     "path": "bin/assemble-instructions",
@@ -1748,35 +1748,35 @@
       "owner": "lore",
       "provenance_date": "2026-10-05",
       "rationale": "Preserve explicit trial assignment and override rules.",
-      "rendered_sha256": "ff0df383b1dd70288ee0a8973e9e5921a3d4586cd43e823e2eefdd800696576d",
-      "revision": "a309ab23fad9fcb4fa16de5ce6d8ddd7ac82aef7",
+      "rendered_sha256": "b366d4bd19532fbe5ae3e15089f9b6044b99a12e1deada32df77d28901e4887e",
+      "revision": "4824008a4e0640dee7cb08aa5d2bbc43de9b3685",
       "rules": [
         {
           "clauses": [
             {
               "id": "clause:451bf8813ba44bdfae7281e9ee907e42",
-              "length": 861,
+              "length": 876,
               "offset": 101136,
-              "sha256": "2ecbc39c59e139518cb8f8ee8cdc6d5202d7c961ac561be9620a42da9114be3b"
+              "sha256": "aa1d6edeb9d7f57db92e00b8f3331c25be9515019b07c3bbe64bff5f4b140ec9"
             },
             {
               "id": "clause:efd40cef1cb5463dac6eeb0312a05f98",
               "length": 101,
-              "offset": 101997,
+              "offset": 102012,
               "sha256": "116e1e1707032e2e5567b01930dbbf0ba7cf95c31243d18929cad698d35a25a2"
             },
             {
               "id": "clause:7cafe6d6f24d43628143458b09205fc1",
-              "length": 98,
-              "offset": 102098,
-              "sha256": "9298eb97b22054746c50b6ef2d50452891b2d5f1fec9ed7ec19c45b04b4db348"
+              "length": 83,
+              "offset": 102113,
+              "sha256": "4d390da0555af4c9d8fec0053cd568524c7b8386fac3a5a787df48d4a299e82c"
             }
           ],
           "id": "rule:b2d5d7b434c74989a11e2b7a88dcd829",
           "length": 1060,
           "offset": 101136,
           "record": "instructions/rules/b2d5d7b434c74989a11e2b7a88dcd829.json",
-          "sha256": "2d2a98304ad6c395fb6ece78d8fc90c0a5c7d3b5b4b4c2aff3f25f70904a8b23"
+          "sha256": "9eff3fde672855666f9a01339f70941efe18c290038db73b39616a22dca37ace"
         },
         {
           "clauses": [],
@@ -1795,7 +1795,7 @@
           "sha256": "53b6803ad3cdbe46fb123a86d2deb7c65701f470c48bdd8000afb5c7c41bfc2b"
         }
       ],
-      "sha256": "823ac1b7d3bbbb69c98b551af5fb8c3590210d4470100b476a1aced87de95d52",
+      "sha256": "e999c0d51705761f3c341af816f9791e1a2edf8498e4fe15ae3b60cddb9496a2",
       "source": "instructions/fragments/trials.md"
     },
     {

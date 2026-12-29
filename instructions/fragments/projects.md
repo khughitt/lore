@@ -10,6 +10,7 @@ to read one of them from anywhere.
 - `atoms` — atoms — A recoverable filesystem effect engine: the crash-safe substrate
 - `autonomy` — autonomy — The envelope and orchestrator of verifiably: what may run unattended
 - `band` — band — Single-agent and multi-agent orchestration across harnesses and domains
+- `bc` — breast-cancer — Breast cancer cohorts, curation and comparison across studies
 - `beliefs` — beliefs — The epistemic kernel of verifiably: recording scientific belief
 - `bm` — bone-marrow — Study how evolving cell populations interact with marrow niches and the host
 - `crc` — crc — Colorectal cancer cohorts, curation, and exploratory multi-endpoint releases

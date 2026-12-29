@@ -142,19 +142,20 @@
   An explicit task grant, recorded in an accepted `tasks` approval decision
   (`decisions[]` with `state == "resolved"` and `resolution.data.outcome == "accept"`,
   never declined or withdrawn) or a task note quoting the user's words and session,
-  carries through stages, fixes and handoffs within its action scope, repository,
-  destination/ref, limits and pinned subject; recover that decision or note and
-  accepted revisions without re-asking.
-  Checkpoints, new commit IDs and a turn pause with its recovery, including one caused
-  by a limits change, do not expire it. Closure, revocation or retargeting
-  does; reopening does not revive it. General “proceed” or plan approval alone grants no
+  carries through stages, fixes and handoffs within its goal, repository,
+  destination/ref and limits; recover it without re-asking. Its artifact pin
+  records what the user saw; an immaterial correction (below) needs no new one.
+  Given on a gate task, it covers the work that gate releases and outlives it.
+  Checkpoints, new commit IDs and a turn pause or its recovery do not expire it.
+  Closing the owning task, revocation or retargeting does; reopening does not
+  revive it. General “proceed” or plan approval alone grants no
   external authority. Check all outgoing commits for unrelated or unreviewed changes;
   separate those changes or seek new authority.
-  Before asking, recover existing grants and use available evidence. Gather
-  related facts only the user can supply in one inventory question, separate
-  from permission. Before asking again, check the remaining allowance and
-  name the exact missing authority or decision. On a decline or hold, stop
-  the affected work, record the answer and retire superseded prompts.
+  Before asking, use available evidence, and gather related facts only the user
+  can supply in one inventory question, separate from permission. A second
+  approval request for the same goal names the boundary it crosses (see “An
+  approval covers a goal”); if none is crossed, proceed. On a decline or hold,
+  stop the affected work, record the answer and retire superseded prompts.
   Do not issue a replacement request unless the user reopens the matter.
   In experimental and pre-release work, a scope or priority choice is the user's, and
   a change to an approved artifact material, only when it would change the recorded
@@ -204,78 +205,64 @@
   its next step.
 <!-- rule:052f6da8885c4d2f81b11c0602eb6e92 end -->
 <!-- rule:656c6752932246e7a7089a214e7f98f6 begin -->
-- When isolated, no-charge tests with no live effects need approval, ask
-  once for the whole test goal under one aggregate cap. Include later case
-  groups, fixture, checker and observation corrections, and diagnostics
-  prompted by results, even if unknown up front. Within that grant, proceed
-  without asking again. Record one line per iteration on the task explaining
-  why it fits. A completed but failed case defeats the claim under test. Record
-  it and continue with covered independent cases. Keep pass conditions for
-  dependent work. Plans require separate approvals for these runs only at
-  the user's explicit request. Label any agent-added gate as the agent's call.
-  Never widen an existing grant. Unattended runs stay under the quiet window.
-  Stop on revocation or a user-set stop. Stop and ask at the cap or before
-  changing the goal, subject under test, isolation, spend or live effects.
-  After two unexplained failures of the same operation, stop and ask unless
-  the user explicitly allowed those retries. A goal cap alone grants no exception.
-  For live or host runs that may fail before producing a result, include a
-  retry allowance in the first request. State total attempts or wall time,
-  expiry and fixed terms (runtime or subject, scope, mode, values, ceilings,
-  isolation, acceptance or proof criteria, one-use slots and spend). Pin the
-  subject independently of mutable driver or fixture code. For a no-charge
-  or bounded pilot gating a known batch under the same isolation, treatment
-  and ceilings, ask once for both under one cap, the batch conditional on a pass.
-  Within the allowance, repair an established cause and continue without
-  asking when the fix only restores approved conditions (environment, setting,
-  harness or fixture). Keep required reviews and offline reproduction first.
-  Rerun preflight and all gates unchanged on every attempt. Before continuing,
-  pin each repair and attempt on the task with its revision or diff and focused
-  check result. Count unexplained failures under the twice-failed rule above.
-  Stop and ask on changed approved terms or measured treatment, a spent one-use
-  slot, new spend or an unapproved resource, live activation or publication,
-  or the end of the allowance. On host-load refusal,
-  park `--reason quiet` without spending the allowance. For attended work, resume
-  on the user's all-clear. While the user stays reachable, handing over the
-  host covers in-scope, no-charge local attempts within stated limits until
-  the agreed end. Ask once at launch to extend single-invocation approval.
-  Taking the live desktop still asks each time (Processes).
+- An approval covers a goal, not an attempt. When a run needs approval, ask
+  once for the whole goal: pilot, later cases or batch, diagnostics, reruns,
+  cleanup and the corrections you cannot name yet. State the goal, the hosts
+  and data it uses, its isolation, and one total cap (hours or compute) with
+  room for failed attempts. Write no other stop into the request, attempt
+  counts included. Commits, image IDs, checksums (and checks that a
+  rebuild repeats them), host mode and case lists are facts to record as
+  they change, not terms, even in a request already accepted; an attempt or
+  time limit it states still binds.
+  Ask again only when the next step would cross one of these boundaries:
+  - pass the cap, or spend money the approval does not cover;
+  - publish, activate, or touch a live surface, host, account or network
+    destination the approval does not cover, or materially change what an
+    approved activation or publication delivers;
+  - read private or controlled data, or delete or overwrite irreplaceable
+    data, that the approval does not cover;
+  - pass a gate another rule keeps for the user: an artifact to judge, a spec
+    or plan, a research approval, a merge the profile does not allow;
+  - change the goal, the question or what is measured, or loosen isolation
+    or a pass condition;
+  - cross a stop the user set in their own words.
+  Otherwise fix the cause, record one line on the task saying what changed,
+  and continue. Keep required reviews, and rerun preflight and the run's own
+  checks unchanged on every attempt. A completed but failed case defeats the
+  claim under test: record it and continue with independent cases. A local
+  run, build or rehearsal that keeps failing is debugging within the cap;
+  the twice-failed rule above is for live and external operations.
+  A plan splits this approval only at the user's explicit request.
+  Approval of attended work also says the host is free. If a load check
+  refuses, park `--reason quiet`; the wait uses none of the cap and needs no
+  new approval. Unattended runs stay under the quiet window. Taking the live
+  desktop still asks each time (Processes).
 <!-- rule:656c6752932246e7a7089a214e7f98f6 end -->
 <!-- rule:e6d33b7f0a9f4c52a5f34f745ea2dc19 begin -->
-- Ask once for a prepared sequence of external or host steps. Work back from
-  one bounded outcome, including discovery and verification. Within existing
-  authority, check dependencies, locks and the actual launcher before asking.
-  Settle parameters by read-only preflight. Just before the first step, name
-  each step and its scope, the shared rollback and any retry allowance above.
-  Include foreseeable alternatives with explicit triggers, access and limits
-  under one total cap. A network destination or extra location that needs a
-  grant needs its own explicit coverage, even as a fallback. Leave unknown
-  targets out.
-  For inputs allowed to move, propose selection at launch with a precise
-  selection rule and allowed changes. Only if approved, revalidate and pin
-  the selection before use. Never substitute for a fixed subject or reviewed tip.
-  Name any predictable, deterministic file a target repo's commit hook
-  regenerates (consumer, path and hook). Disclosure in the request brings
-  it within scope. Undisclosed, non-deterministic or unrelated outgoing
-  changes still stop. That approval is Processes' at-that-moment approval
-  for each service it names; use of the live desktop still asks at its moment.
-  Stop on any parameter outside the grant. A failed step or check stops
-  the sequence unless the retry allowance or the test-goal grant above
-  covers it. A retry permitted
-  under the twice-failed rule that succeeds continues the sequence under
-  the same approval. Plan or task boundaries do not split the grant.
-  Plan for independent results before collecting data. When one check hits
-  its limit, report the gap and finish independent work the grant still
-  covers within all remaining limits. For example, stop reading link text
-  but finish byte counts if they need no more link reads. A shared stop
-  or exhausted total cap ends both.
+- Ask once for a prepared sequence of external or host steps, from discovery
+  through verification. First settle what read-only preflight can: dependencies,
+  locks, the actual launcher. Then name each step, each external or live target
+  and what it changes there, the foreseeable alternatives, the shared rollback
+  and one total cap. Leave unknown targets out. Name any file a target repo's
+  commit hook regenerates; undisclosed or unrelated outgoing changes still stop.
+  If an input may move before launch, say how it will be chosen and record the
+  one used; never substitute unreviewed content for reviewed content.
+  That approval is Processes' at-that-moment approval for each service it
+  names; use of the live desktop still asks at its moment.
+  The boundaries above decide when to ask again, whatever plan or task the
+  step belongs to. A failed step with an established cause is repaired and
+  the sequence continues; without one, the twice-failed rule governs retries.
+  When one check reaches its own limit, report the gap and finish the
+  independent work.
 <!-- rule:e6d33b7f0a9f4c52a5f34f745ea2dc19 end -->
 <!-- rule:2a9504952fac4b83b913f1df27f5453d begin -->
-- For prepared sequences and queued steps, pin the reviewed tip. Name changed
-  and validation paths in the request. Conflicts, failed focused checks or
-  intervening base commits touching those paths stop execution pending renewed
-  review or user decision. Otherwise existing approval covers a checked
-  merge onto a descendant base. Record the refreshed pin on the task.
-  Request a fixed base only when needed. Name blocked changes in the park.
+- For prepared sequences and queued steps, pin the reviewed tip and name its
+  changed and validation paths. When the base moves without touching those
+  paths, merge, rerun the focused checks and continue. When it touches them,
+  conflicts or fails a check, fix it and get a fresh independent review of the
+  result; that review clears the step, and the user is asked only if a boundary
+  above is crossed. Record the refreshed pin on the task. Request a fixed base
+  only when needed, and name blocked changes in the park.
 <!-- rule:2a9504952fac4b83b913f1df27f5453d end -->
 <!-- rule:98820d6e8efd4a1c93c3e988143fadaf begin -->
 - Before requesting quiet time, consider existing evidence, authorized shared

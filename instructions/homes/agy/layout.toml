@@ -80,7 +80,7 @@ name = "12-live-runs-spend"
 trigger = "model_decision"
 description = "Read before planning, requesting or using approval for isolated test runs, before asking for or running a live, host, external, quiet-window or metered (paid) operation, and before retrying one that failed."
 rules = [
-    "rule:656c6752932246e7a7089a214e7f98f6",  # decisions: Retry allowance for foreseeable run failures
+    "rule:656c6752932246e7a7089a214e7f98f6",  # decisions: One approval covers the whole goal
     "rule:e6d33b7f0a9f4c52a5f34f745ea2dc19",  # decisions: Ask once for a prepared external or host sequence
     "rule:2a9504952fac4b83b913f1df27f5453d",  # decisions: Queued steps pin the reviewed change, not a base commit
     "rule:98820d6e8efd4a1c93c3e988143fadaf",  # decisions: Rehearse quiet runs and recheck the inputs each phase uses

@@ -75,5 +75,12 @@ or rerun. Leave mode changes and recovery to the window.
   `HOST_BUDGET_CGROUP_PARENT` that `run --job` sets in its command's environment to
   `docker run --cpus --memory --cgroup-parent`, so the command expands them itself (a
   script, or a quoted shell), and never runs under a plain `host-budget run`, which sets
-  `OPS_BUDGET` as a worker hint only and gives no lease, no memory limit and no cgroup
-  parent.
+  `OPS_BUDGET` as a worker hint only and gives the container no lease, no memory limit
+  and no cgroup parent.
+- A policy can limit the memory of each plain `host-budget run` (`burst_memory` in
+  `host-budget show --json`; `null` means no limit). A job that reaches `max` is killed
+  whole and exits 137, with no message from `host-budget`; the scope's line in
+  `journalctl --user` names the OOM killer. Do not rerun it unchanged. Find out whether
+  it should need that much memory. If it should, take a lease with `--memory`, however
+  short the job, and run it with `run --job`. Never move it to `run --no-scope` or
+  straight into the session to avoid the limit, since neither has one.

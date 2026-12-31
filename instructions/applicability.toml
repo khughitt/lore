@@ -104,13 +104,13 @@ note = "\"Every brief\" may be read as every dispatch brief, not only a reviewer
 rule_sha256 = "53b6803ad3cdbe46fb123a86d2deb7c65701f470c48bdd8000afb5c7c41bfc2b"
 
 [rule.046dfb8c365f454a86390b6b4167e487]  # Read-only reviewers and saved reports
-reviewed = "ae932a9ff25b0ab740cb6c92f8fefb2e983187db47dce7634bd861079ec9090e"
+reviewed = "01b7d8884603935d19ea9bdc0ae5759a3c67290d63405700c407a689bceaf2e3"
 any = [
   { when = [{ fact = "actor.role", in = ["reviewer"] }] },
   { governs = ["run-reviews"] },
 ]
 note = "Binds the reviewer (its role) and the controller that dispatches it and checks its report (run-reviews)."
-rule_sha256 = "afd44e84e355676e733eaca24b306791bca95d8100fcd4913d325b3fed14861c"
+rule_sha256 = "aa159cc238da4e2b20dc1062ef68c0e425f71070d2583677dc96ebd75cf43b72"
 
 # --- Feedback
 

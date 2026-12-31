@@ -6,9 +6,10 @@ in this form.
 <!-- rule:986dd690d14b42a1a7ca315e475ff7c2 end -->
 
 <!-- rule:96745a06cd69497b8ffe0511c66bda2f begin -->
-- Each review of a spec, plan, or implementation is recorded on its task once, before
-  anyone acts on it, as a typed round: the reviewer writes its review as JSON in the
-  submitted shape of flows' `flow/schemas/review-record.schema.json` (flows
+- Each review of a spec, plan, implementation or other file deliverable (kind `report`)
+  is recorded on its task once, before anyone acts on it, as a typed round: the reviewer
+  writes its review as JSON in the submitted shape of flows'
+  `flow/schemas/review-record.schema.json` (flows
   `docs/flow-machine.md`, Review records and decisions) and, as its last step, runs
   `~/.agents/bin/review record <task> <file>`, then returns the handoff it prints. A
   Claude Code Agent-tool subagent returns its file instead (below).
@@ -21,6 +22,8 @@ in this form.
   shape:
   `review: <spec|plan|impl> round <n> — verdict: <revise|accept>; findings: <label> <count>, … | none; reviewer: <harness/model@effort | harness/model | harness | human>`
   (`review: plan round 2 — verdict: revise; findings: P1 1, P2 3; reviewer: codex/gpt-6.1-sol`).
+  A `report` round's note begins `report review:` instead and counts toward no gate or
+  measure.
 <!-- rule:96745a06cd69497b8ffe0511c66bda2f end -->
 <!-- rule:c7937306f4db45d889f8b03b97b7424a begin -->
   The command observes the reviewer's identity, so a brief asks a reviewer for no
@@ -40,8 +43,8 @@ in this form.
   `~/.agents/bin/review record <task> <file> --fallback-for <harness>:<session>`,
   naming the reviewer's session, before acting on findings, and notes why.
   A controller that has a task for a review names it in the request. A review that has no
-  task is written as prose by the route Decisions gives for a review the command does not
-  take, and no round is recorded.
+  task is written as prose by the route Decisions gives for a review with no task, and
+  no round is recorded.
   A reviewer that must give its session prints only its own harness's variable:
   `CODEX_THREAD_ID`, `ANTIGRAVITY_CONVERSATION_ID`, `PI_SESSION_ID` or, outside a
   subagent, `CLAUDE_CODE_SESSION_ID`. It states a model or effort only if it already
@@ -72,8 +75,8 @@ in this form.
   it as a round of its own with `verdict: accept`, counting any conditions in `findings`
   (`findings: condition 2`). When it follows a peer's `revise`, the peer's round stays
   as recorded. Never repeat by hand a round a flow gate wrote. This shape measures only
-  spec, plan and implementation reviews; record a review of any other artifact (a scope
-  brief or research note) as a plain task note that does not begin with `review:`.
+  spec, plan and implementation reviews; a person's review of anything else is a plain
+  task note that does not begin with `review:`.
 <!-- rule:f8ca50a059d941f2a8ee677a59d71f7c end -->
 <!-- rule:86172e9df3bc47369bde0a298b8a292a begin -->
 - When you file a task because work closed as `done` fell short, changed, or grew,
@@ -83,3 +86,12 @@ in this form.
   `extension`: new scope built on it. A finding before close is a review finding,
   not a concern.
 <!-- rule:86172e9df3bc47369bde0a298b8a292a end -->
+<!-- rule:ec43a27bb01f433c987c440ffd2e82cc begin -->
+- A task that fixes an agent behaviour already seen to recur (the user says it repeats,
+  or an earlier fix for it closed as `done`) states in its body, before the fix lands,
+  what is counted, the level it must fall to and how long it must stay there. The fix may
+  close once it is live. An open task at the same priority, deferred to its check date if
+  need be but never shelved, holds the goal until that is met. Where nothing counts the
+  behaviour, a dated hand check of a stated number of later sessions serves; no new
+  metric or tool is required. Ordinary bug fixes and first reports are outside this rule.
+<!-- rule:ec43a27bb01f433c987c440ffd2e82cc end -->

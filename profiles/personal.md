@@ -47,8 +47,10 @@ the owner and declare the exact output before writing. Preserve the original
 date and handle on edits.
 
 Typed reviews use `review record` attachments. Other reviews with a required
-workspace keep their unique report there. For standalone reviews the controller
-saves a returned report once in the authorized home (v1 kind `review`).
+workspace keep their unique report there. For adopters, a review outside both is
+saved once in the authorized home (v1 kind `review`) and linked on its task with
+`--ref`. Elsewhere, one whose request names a task is attached to it (global
+Decisions).
 Keep dispatch naming rules. Before adoption and every commit affecting either
 new directory, the committer follows the tasks skill's `commits.md`, runs ops
 `bin/check-working-docs` and records command and result on the owning task.

@@ -1,0 +1,36 @@
+{
+  "assessments": [],
+  "events": [],
+  "id": "rule:ec43a27bb01f433c987c440ffd2e82cc",
+  "impact": {
+    "categories": [],
+    "reason": "Classification not yet reviewed.",
+    "tier": "unknown"
+  },
+  "incidents": [],
+  "purpose": {
+    "basis": "unknown",
+    "sources": [],
+    "text": "Purpose not yet recorded."
+  },
+  "relations": [],
+  "revisions": [
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "035d025642c66a3d2187bea7e1e8b5bbbff9c6300850d58210d55eee260993d0",
+      "text": "- A task that fixes an agent behaviour already seen to recur (the user says it repeats,\n  or an earlier fix for it closed as `done`) states, before the fix lands, what is\n  counted and how long the count must stay down. The fix may close once it is live. An\n  open task at the same priority, deferred to its check date if need be but never\n  shelved, holds the goal until the count is met. Where nothing counts the behaviour, a\n  dated hand check of a stated number of later sessions serves; no new metric or tool is\n  required. Ordinary bug fixes and first reports are outside this rule.\n"
+    },
+    {
+      "clauses": [],
+      "locator": null,
+      "sha256": "0a092031b2dfbfd91e00009f03e818e10c0adfd2d49d604cbf65284681929745",
+      "text": "- A task that fixes an agent behaviour already seen to recur (the user says it repeats,\n  or an earlier fix for it closed as `done`) states in its body, before the fix lands,\n  what is counted and how long the count must stay down. The fix may close once it is\n  live. An open task at the same priority, deferred to its check date if need be but never\n  shelved, holds the goal until the count is met. Where nothing counts the behaviour, a\n  dated hand check of a stated number of later sessions serves; no new metric or tool is\n  required. Ordinary bug fixes and first reports are outside this rule.\n"
+    }
+  ],
+  "schema": 1,
+  "searches": [],
+  "sources": [],
+  "state": "active",
+  "title": "Hold recurring-behaviour fixes to a count"
+}

@@ -574,17 +574,28 @@
 - Reviewers inspecting retained evidence read “Inspect retained evidence” in
   `~/.agents/skills/references/retained-item-card.md`.
   Reviewers do not modify reviewed code, input evidence, task records or the ledger,
-  except that a reviewer whose request names a task records its round with
-  `~/.agents/bin/review record` (Task notes for outcome measures), which attaches the
-  round's files and writes its notes, or, as a Claude Code Agent-tool subagent, returns
-  its JSON for the controller to record. A round recorded either way is the persisted full
-  review: `review-<kind>-<n>.json` holds the typed review and `review-<kind>-<n>.md`
-  renders its verdict, reviewed revision, findings, prior rechecks, consequences,
-  limits and identity, so it needs no separate report file. The reviewer returns the
+  with one exception: a review whose request names a task is saved on that task. The
+  reviewer saves it, whether asked by a person or dispatched by a controller; a Claude
+  Code Agent-tool subagent returns its file for the controller to save.
+  When `~/.agents/bin/review record` takes the artifact (a spec, plan or implementation,
+  or any other file as kind `report`), it is saved as a typed round (Task notes for
+  outcome measures): the command attaches the round's files and writes its notes. A round
+  recorded by either is the persisted full review: `review-<kind>-<n>.json` holds the
+  typed review and `review-<kind>-<n>.md` renders its verdict, reviewed revision,
+  findings, prior rechecks, consequences, limits and identity, so it needs no separate
+  report file. The reviewer returns the
   handoff the command prints, or what Task notes for outcome measures asks for when the
   reviewer does not record the round itself, and the controller reads the round with
   `~/.agents/bin/review show <task>`.
-  For a review the command does not take, when a plan workspace already exists, the
+  When the command has no kind for what was reviewed, the full review, naming its
+  reviewer and the reviewed revision, is written outside the reviewed code and inputs as
+  `<slug>-report.md`, a name no earlier round used, and saved with
+  `tasks attach <id> <file> --name <slug>-report.md --caption "<verdict>: <artifact>" --note "<reviewed revision, verdict, finding counts>" --stamp`.
+  That note does not begin with `review:`. If the command fails, the reviewer returns the
+  file's path and the error, and the recipient attaches it. A review that a project or
+  skill rule places in a dated document stays there, linked on its task with
+  `tasks edit <id> --ref` instead.
+  For a review whose request names no task, when a plan workspace already exists, the
   dispatch names one unique `<slug>-report.md` there, outside the reviewed code and
   inputs; the reviewer may write only that report. It saves the full review, reviewed
   revision and reviewer identity (found only as Task notes for outcome measures allows),

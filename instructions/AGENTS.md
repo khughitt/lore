@@ -780,17 +780,28 @@ it this way:
 - Reviewers inspecting retained evidence read “Inspect retained evidence” in
   `~/.agents/skills/references/retained-item-card.md`.
   Reviewers do not modify reviewed code, input evidence, task records or the ledger,
-  except that a reviewer whose request names a task records its round with
-  `~/.agents/bin/review record` (Task notes for outcome measures), which attaches the
-  round's files and writes its notes, or, as a Claude Code Agent-tool subagent, returns
-  its JSON for the controller to record. A round recorded either way is the persisted full
-  review: `review-<kind>-<n>.json` holds the typed review and `review-<kind>-<n>.md`
-  renders its verdict, reviewed revision, findings, prior rechecks, consequences,
-  limits and identity, so it needs no separate report file. The reviewer returns the
+  with one exception: a review whose request names a task is saved on that task. The
+  reviewer saves it, whether asked by a person or dispatched by a controller; a Claude
+  Code Agent-tool subagent returns its file for the controller to save.
+  When `~/.agents/bin/review record` takes the artifact (a spec, plan or implementation,
+  or any other file as kind `report`), it is saved as a typed round (Task notes for
+  outcome measures): the command attaches the round's files and writes its notes. A round
+  recorded by either is the persisted full review: `review-<kind>-<n>.json` holds the
+  typed review and `review-<kind>-<n>.md` renders its verdict, reviewed revision,
+  findings, prior rechecks, consequences, limits and identity, so it needs no separate
+  report file. The reviewer returns the
   handoff the command prints, or what Task notes for outcome measures asks for when the
   reviewer does not record the round itself, and the controller reads the round with
   `~/.agents/bin/review show <task>`.
-  For a review the command does not take, when a plan workspace already exists, the
+  When the command has no kind for what was reviewed, the full review, naming its
+  reviewer and the reviewed revision, is written outside the reviewed code and inputs as
+  `<slug>-report.md`, a name no earlier round used, and saved with
+  `tasks attach <id> <file> --name <slug>-report.md --caption "<verdict>: <artifact>" --note "<reviewed revision, verdict, finding counts>" --stamp`.
+  That note does not begin with `review:`. If the command fails, the reviewer returns the
+  file's path and the error, and the recipient attaches it. A review that a project or
+  skill rule places in a dated document stays there, linked on its task with
+  `tasks edit <id> --ref` instead.
+  For a review whose request names no task, when a plan workspace already exists, the
   dispatch names one unique `<slug>-report.md` there, outside the reviewed code and
   inputs; the reviewer may write only that report. It saves the full review, reviewed
   revision and reviewer identity (found only as Task notes for outcome measures allows),
@@ -1182,9 +1193,10 @@ output itself.
 Two note shapes are read by obs's outcome measures; each lands on its task exactly
 in this form.
 
-- Each review of a spec, plan, or implementation is recorded on its task once, before
-  anyone acts on it, as a typed round: the reviewer writes its review as JSON in the
-  submitted shape of flows' `flow/schemas/review-record.schema.json` (flows
+- Each review of a spec, plan, implementation or other file deliverable (kind `report`)
+  is recorded on its task once, before anyone acts on it, as a typed round: the reviewer
+  writes its review as JSON in the submitted shape of flows'
+  `flow/schemas/review-record.schema.json` (flows
   `docs/flow-machine.md`, Review records and decisions) and, as its last step, runs
   `~/.agents/bin/review record <task> <file>`, then returns the handoff it prints. A
   Claude Code Agent-tool subagent returns its file instead (below).
@@ -1197,6 +1209,8 @@ in this form.
   shape:
   `review: <spec|plan|impl> round <n> — verdict: <revise|accept>; findings: <label> <count>, … | none; reviewer: <harness/model@effort | harness/model | harness | human>`
   (`review: plan round 2 — verdict: revise; findings: P1 1, P2 3; reviewer: codex/gpt-6.1-sol`).
+  A `report` round's note begins `report review:` instead and counts toward no gate or
+  measure.
   The command observes the reviewer's identity, so a brief asks a reviewer for no
   harness, session, model or effort, and a reviewer whose command runs looks none up.
   A Claude Code Agent-tool subagent does not run the command: it carries its parent's
@@ -1214,8 +1228,8 @@ in this form.
   `~/.agents/bin/review record <task> <file> --fallback-for <harness>:<session>`,
   naming the reviewer's session, before acting on findings, and notes why.
   A controller that has a task for a review names it in the request. A review that has no
-  task is written as prose by the route Decisions gives for a review the command does not
-  take, and no round is recorded.
+  task is written as prose by the route Decisions gives for a review with no task, and
+  no round is recorded.
   A reviewer that must give its session prints only its own harness's variable:
   `CODEX_THREAD_ID`, `ANTIGRAVITY_CONVERSATION_ID`, `PI_SESSION_ID` or, outside a
   subagent, `CLAUDE_CODE_SESSION_ID`. It states a model or effort only if it already
@@ -1244,14 +1258,21 @@ in this form.
   it as a round of its own with `verdict: accept`, counting any conditions in `findings`
   (`findings: condition 2`). When it follows a peer's `revise`, the peer's round stays
   as recorded. Never repeat by hand a round a flow gate wrote. This shape measures only
-  spec, plan and implementation reviews; record a review of any other artifact (a scope
-  brief or research note) as a plain task note that does not begin with `review:`.
+  spec, plan and implementation reviews; a person's review of anything else is a plain
+  task note that does not begin with `review:`.
 - When you file a task because work closed as `done` fell short, changed, or grew,
   note it on the new task at filing: `concerns: <task-id> <defect|change|extension> — <one line>`.
   `defect`: the closed work did not do what its task asked or broke something that
   worked; `change`: it did what was asked and something different is now wanted;
   `extension`: new scope built on it. A finding before close is a review finding,
   not a concern.
+- A task that fixes an agent behaviour already seen to recur (the user says it repeats,
+  or an earlier fix for it closed as `done`) states in its body, before the fix lands,
+  what is counted and how long the count must stay down. The fix may close once it is
+  live. An open task at the same priority, deferred to its check date if need be but never
+  shelved, holds the goal until the count is met. Where nothing counts the behaviour, a
+  dated hand check of a stated number of later sessions serves; no new metric or tool is
+  required. Ordinary bug fixes and first reports are outside this rule.
 
 ## Trials
 

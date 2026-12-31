@@ -114,7 +114,9 @@ Follow the installed tasks skill's `references.md` for dated names, ownership
 and exact output declarations before writing. Follow its `commits.md` for the
 committer's check and task evidence before each affected commit.
 Keep typed reviews in `review record` attachments and other required workspace
-reports in their workspaces. Only standalone reviews use the document route.
+reports in their workspaces. A review outside both that names a task is attached
+to that task. It uses the document route only where that project's guidance or a
+skill prescribes a dated document, and is then linked on the task with `--ref`.
 
 A named reference navigates to the current document. Pin exact historical review
 and checkpoint versions separately. Reference kinds are descriptive and confer

@@ -397,3 +397,40 @@ def test_reviewer_identity_rule():
     assert 'verified reviewer identity' not in saved
     critic = ' '.join((ROOT / 'skills/curate-code/SKILL.md').read_text().split())
     assert 'verified reviewer identity' not in critic
+
+
+def test_review_document_reaches_its_task():
+    saved = delivered_rule('rule:046dfb8c365f454a86390b6b4167e487')
+    # Asked directly or dispatched, a review that names a task ends on that task.
+    assert 'a review whose request names a task is saved on that task' in saved
+    assert 'asked by a person or dispatched by a controller' in saved
+    assert 'any other file as kind `report`' in saved
+    # The second route is keyed on what the command refuses, never on a list of kinds.
+    attach = saved[saved.index('has no kind for what was reviewed'):]
+    assert attach.index('tasks attach') < attach.index('names no task')
+    for part in ('--name <slug>-report.md', '--caption', '--note', '--stamp', '--ref'):
+        assert part in attach
+    assert 'naming its reviewer and the reviewed revision' in attach
+    assert 'does not begin with `review:`' in attach
+    rounds = delivered_rule('rule:96745a06cd69497b8ffe0511c66bda2f')
+    assert 'other file deliverable (kind `report`)' in rounds
+    assert '`report review:`' in rounds
+    assert 'record a review of any other artifact' not in delivered_rule(
+        'rule:f8ca50a059d941f2a8ee677a59d71f7c')
+
+
+def test_agy_opens_the_review_rules_for_any_artifact():
+    text = (ROOT / 'instructions/homes/agy/rules/14-reviews.md').read_text()
+    description = text.split('description: ', 1)[1].split('\n', 1)[0]
+    assert 'a review of any artifact' in description
+    assert 'fell short or a behaviour recurred' in description
+
+
+def test_recurring_behaviour_fix_rule():
+    text = ' '.join((ROOT / 'instructions/fragments/outcome-notes.md').read_text().split())
+    rule = text[text.index('A task that fixes an agent behaviour'):]
+    assert 'before the fix lands, what is counted' in rule
+    assert 'may close once it is live' in rule
+    assert 'same priority' in rule and 'never shelved' in rule
+    assert 'no new metric or tool' in rule
+    assert 'Ordinary bug fixes and first reports are outside' in rule

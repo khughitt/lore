@@ -89,9 +89,9 @@ in this form.
 <!-- rule:ec43a27bb01f433c987c440ffd2e82cc begin -->
 - A task that fixes an agent behaviour already seen to recur (the user says it repeats,
   or an earlier fix for it closed as `done`) states in its body, before the fix lands,
-  what is counted and how long the count must stay down. The fix may close once it is
-  live. An open task at the same priority, deferred to its check date if need be but never
-  shelved, holds the goal until the count is met. Where nothing counts the behaviour, a
-  dated hand check of a stated number of later sessions serves; no new metric or tool is
-  required. Ordinary bug fixes and first reports are outside this rule.
+  what is counted, the level it must fall to and how long it must stay there. The fix may
+  close once it is live. An open task at the same priority, deferred to its check date if
+  need be but never shelved, holds the goal until that is met. Where nothing counts the
+  behaviour, a dated hand check of a stated number of later sessions serves; no new
+  metric or tool is required. Ordinary bug fixes and first reports are outside this rule.
 <!-- rule:ec43a27bb01f433c987c440ffd2e82cc end -->

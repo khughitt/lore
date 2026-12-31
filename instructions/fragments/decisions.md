@@ -580,21 +580,23 @@
   When `~/.agents/bin/review record` takes the artifact (a spec, plan or implementation,
   or any other file as kind `report`), it is saved as a typed round (Task notes for
   outcome measures): the command attaches the round's files and writes its notes. A round
-  recorded by either is the persisted full review: `review-<kind>-<n>.json` holds the
-  typed review and `review-<kind>-<n>.md` renders its verdict, reviewed revision,
-  findings, prior rechecks, consequences, limits and identity, so it needs no separate
-  report file. The reviewer returns the
-  handoff the command prints, or what Task notes for outcome measures asks for when the
-  reviewer does not record the round itself, and the controller reads the round with
+  recorded by the reviewer or the controller is the persisted full review:
+  `review-<kind>-<n>.json` holds the typed review and `review-<kind>-<n>.md` renders its
+  verdict, reviewed revision, findings, prior rechecks, consequences, limits and
+  identity, so it needs no separate report file. The reviewer returns the handoff the
+  command prints, or what Task notes for outcome measures asks for when the reviewer does
+  not record the round itself, and the controller reads the round with
   `~/.agents/bin/review show <task>`.
-  When the command has no kind for what was reviewed, the full review, naming its
-  reviewer and the reviewed revision, is written outside the reviewed code and inputs as
+  When `review record` has no kind for what was reviewed, or refuses to bind it (a file
+  outside every registered project), the full review, naming its reviewer and the
+  reviewed revision, is written outside the reviewed code and inputs as
   `<slug>-report.md`, a name no earlier round used, and saved with
   `tasks attach <id> <file> --name <slug>-report.md --caption "<verdict>: <artifact>" --note "<reviewed revision, verdict, finding counts>" --stamp`.
-  That note does not begin with `review:`. If the command fails, the reviewer returns the
-  file's path and the error, and the recipient attaches it. A review that a project or
-  skill rule places in a dated document stays there, linked on its task with
-  `tasks edit <id> --ref` instead.
+  That note does not begin with `review:`. If the attach fails, the reviewer returns the
+  file's path and the error, and the recipient attaches it.
+  A dated document replaces both routes where a skill prescribes one for that review, and
+  replaces the attachment where the project's own guidance does. It is linked on its task
+  with `tasks edit <id> --ref` and not attached.
   For a review whose request names no task, when a plan workspace already exists, the
   dispatch names one unique `<slug>-report.md` there, outside the reviewed code and
   inputs; the reviewer may write only that report. It saves the full review, reviewed

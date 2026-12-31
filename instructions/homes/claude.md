@@ -786,21 +786,23 @@ it this way:
   When `~/.agents/bin/review record` takes the artifact (a spec, plan or implementation,
   or any other file as kind `report`), it is saved as a typed round (Task notes for
   outcome measures): the command attaches the round's files and writes its notes. A round
-  recorded by either is the persisted full review: `review-<kind>-<n>.json` holds the
-  typed review and `review-<kind>-<n>.md` renders its verdict, reviewed revision,
-  findings, prior rechecks, consequences, limits and identity, so it needs no separate
-  report file. The reviewer returns the
-  handoff the command prints, or what Task notes for outcome measures asks for when the
-  reviewer does not record the round itself, and the controller reads the round with
+  recorded by the reviewer or the controller is the persisted full review:
+  `review-<kind>-<n>.json` holds the typed review and `review-<kind>-<n>.md` renders its
+  verdict, reviewed revision, findings, prior rechecks, consequences, limits and
+  identity, so it needs no separate report file. The reviewer returns the handoff the
+  command prints, or what Task notes for outcome measures asks for when the reviewer does
+  not record the round itself, and the controller reads the round with
   `~/.agents/bin/review show <task>`.
-  When the command has no kind for what was reviewed, the full review, naming its
-  reviewer and the reviewed revision, is written outside the reviewed code and inputs as
+  When `review record` has no kind for what was reviewed, or refuses to bind it (a file
+  outside every registered project), the full review, naming its reviewer and the
+  reviewed revision, is written outside the reviewed code and inputs as
   `<slug>-report.md`, a name no earlier round used, and saved with
   `tasks attach <id> <file> --name <slug>-report.md --caption "<verdict>: <artifact>" --note "<reviewed revision, verdict, finding counts>" --stamp`.
-  That note does not begin with `review:`. If the command fails, the reviewer returns the
-  file's path and the error, and the recipient attaches it. A review that a project or
-  skill rule places in a dated document stays there, linked on its task with
-  `tasks edit <id> --ref` instead.
+  That note does not begin with `review:`. If the attach fails, the reviewer returns the
+  file's path and the error, and the recipient attaches it.
+  A dated document replaces both routes where a skill prescribes one for that review, and
+  replaces the attachment where the project's own guidance does. It is linked on its task
+  with `tasks edit <id> --ref` and not attached.
   For a review whose request names no task, when a plan workspace already exists, the
   dispatch names one unique `<slug>-report.md` there, outside the reviewed code and
   inputs; the reviewer may write only that report. It saves the full review, reviewed
@@ -842,7 +844,7 @@ it this way:
   `tasks start <id>`. The fix owner releases it with `tasks done` or `tasks park`
   before reporting. Such a correction stays a review finding; a `concerns:` task is
   filed only for work that fell short after its branch landed.
-Checkout rules (lore generation 26bb1ee46db4279a) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 26bb1ee46db4279a. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 26bb1ee46db4279a --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
+Checkout rules (lore generation 191d7feb2fdc1aa6) arrive from a Claude Code start hook in a block headed `Checkout rules for … (lore generation …):`. Before you review, brief or dispatch work for, run tests or builds in, or change a checkout, hold its block. The start hook's block counts only when it names generation 191d7feb2fdc1aa6. For any other checkout, or with no matching block, run `lore context checkout-rules --generation 191d7feb2fdc1aa6 --path <checkout>` and follow what it prints. If that command is unavailable, read the full instructions, `instructions/AGENTS.md` in lore's registered checkout (`tasks resolve lore --json`, `results[0].root`).
 
 ## Processes
 
@@ -1187,11 +1189,11 @@ in this form.
   not a concern.
 - A task that fixes an agent behaviour already seen to recur (the user says it repeats,
   or an earlier fix for it closed as `done`) states in its body, before the fix lands,
-  what is counted and how long the count must stay down. The fix may close once it is
-  live. An open task at the same priority, deferred to its check date if need be but never
-  shelved, holds the goal until the count is met. Where nothing counts the behaviour, a
-  dated hand check of a stated number of later sessions serves; no new metric or tool is
-  required. Ordinary bug fixes and first reports are outside this rule.
+  what is counted, the level it must fall to and how long it must stay there. The fix may
+  close once it is live. An open task at the same priority, deferred to its check date if
+  need be but never shelved, holds the goal until that is met. Where nothing counts the
+  behaviour, a dated hand check of a stated number of later sessions serves; no new
+  metric or tool is required. Ordinary bug fixes and first reports are outside this rule.
 
 ## Trials
 

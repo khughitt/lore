@@ -110,7 +110,7 @@ any = [
   { governs = ["run-reviews"] },
 ]
 note = "Binds the reviewer (its role) and the controller that dispatches it and checks its report (run-reviews)."
-rule_sha256 = "afd44e84e355676e733eaca24b306791bca95d8100fcd4913d325b3fed14861c"
+rule_sha256 = "1350dbbb83e190774e76611f9b6c8fbe143044eb48d4aa7afdf9eae518b7dbeb"
 
 # --- Feedback
 
